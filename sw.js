@@ -1,4 +1,4 @@
-const CACHE = "ks-v118";
+const CACHE = "ks-v119";
 self.addEventListener("install", e => {
   // Sadece HTML'i önbelleğe al — JS her zaman ağdan gelecek (cache sorunlarını önler)
   e.waitUntil(caches.open(CACHE).then(c => c.add("/")).catch(() => {}));
