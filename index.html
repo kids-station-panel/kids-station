@@ -3,528 +3,637 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Kids Station Ataşehir – Çocuk Spor Merkezi</title>
-  <meta name="description" content="Çocuğunuzun spor yolculuğu burada başlar. Futbol, jimnastik, basketbol ve daha fazlası. Ücretsiz deneme dersi için hemen yazılın!">
+  <title>Kids Station Ataşehir</title>
+  <meta name="description" content="Çocuğunuzun spor yolculuğu burada başlar. Futbol, jimnastik, basketbol ve daha fazlası.">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <meta name="theme-color" content="#06112b">
-  <meta property="og:title" content="Kids Station Ataşehir – Çocuk Spor Merkezi">
-  <meta property="og:description" content="Çocuğunuzun spor yolculuğu burada başlar.">
-  <meta property="og:image" content="logo.jpg">
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#ffffff">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    :root {
-      --navy: #06112b;
-      --blue: #1e5cb3;
-      --electric: #4f8ef7;
-      --gold: #f59e0b;
-      --green: #22c55e;
-      --white: #ffffff;
-    }
-
     html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito', sans-serif; overflow-x: hidden; background: #fff; color: #0a0a0a; }
 
-    body {
-      font-family: 'Nunito', sans-serif;
-      background: var(--navy);
-      color: var(--white);
-      overflow-x: hidden;
-    }
-
-    /* ── NAVBAR ── */
+    /* ── NAV ── */
     nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 999;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 36px;
-      background: rgba(6,17,43,0.7);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(255,255,255,0.07);
-      transition: padding 0.3s;
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 40px;
+      transition: background 0.4s, padding 0.4s, box-shadow 0.4s;
     }
-    .nav-brand {
-      display: flex; align-items: center; gap: 12px;
-      text-decoration: none; color: white;
+    nav.scrolled {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      padding: 12px 40px;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.08);
     }
-    .nav-brand img {
-      width: 38px; height: 38px; border-radius: 10px;
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .nav-logo img {
+      width: 40px; height: 40px; border-radius: 10px;
       object-fit: contain; background: white; padding: 4px;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
     }
-    .nav-brand-text { line-height: 1.2; }
-    .nav-brand-name { font-weight: 900; font-size: 14px; }
-    .nav-brand-sub { font-size: 11px; opacity: 0.5; font-weight: 600; }
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-logo-name { font-weight: 900; font-size: 14px; line-height: 1.2; color: #0a0a0a; }
+    .nav-logo-sub { font-size: 10px; color: #888; font-weight: 700; }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
     .nav-wa {
       display: flex; align-items: center; gap: 7px;
       background: #25d366; color: white; text-decoration: none;
-      padding: 9px 18px; border-radius: 100px;
+      padding: 10px 20px; border-radius: 100px;
       font-weight: 800; font-size: 13px; transition: all 0.2s;
     }
-    .nav-wa:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,0.4); }
+    .nav-wa:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37,211,102,0.4); }
     .nav-staff {
-      display: flex; align-items: center; gap: 6px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
-      color: rgba(255,255,255,0.45); text-decoration: none;
-      padding: 8px 14px; border-radius: 100px;
+      display: flex; align-items: center; gap: 5px;
+      background: rgba(0,0,0,0.05); border: 1px solid rgba(0,0,0,0.08);
+      color: #aaa; text-decoration: none;
+      padding: 9px 15px; border-radius: 100px;
       font-weight: 700; font-size: 11px; transition: all 0.2s;
     }
-    .nav-staff:hover { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.8); }
-    .nav-staff .label { display: none; }
-    @media(min-width:600px){ .nav-staff .label { display: inline; } }
+    .nav-staff:hover { color: #555; background: rgba(0,0,0,0.08); }
+    .nav-staff .lbl { display: none; }
+    @media(min-width:600px) { .nav-staff .lbl { display: inline; } }
+    @media(max-width:500px) { nav, nav.scrolled { padding: 12px 16px; } }
 
     /* ── HERO ── */
     .hero {
-      position: relative; min-height: 100vh;
+      position: relative; height: 100vh; min-height: 600px;
       display: flex; flex-direction: column;
       align-items: center; justify-content: center;
-      text-align: center;
-      padding: 100px 24px 80px;
-      overflow: hidden;
+      text-align: center; overflow: hidden;
+      background: #06112b;
     }
-    .hero-aurora {
-      position: absolute; inset: 0; pointer-events: none;
+    .hero-bg {
+      position: absolute; inset: 0;
       background:
-        radial-gradient(ellipse 80% 60% at 15% 60%, rgba(30,92,179,0.5) 0%, transparent 60%),
-        radial-gradient(ellipse 60% 50% at 85% 20%, rgba(79,142,247,0.35) 0%, transparent 55%),
-        radial-gradient(ellipse 50% 40% at 55% 85%, rgba(245,158,11,0.2) 0%, transparent 55%);
-      animation: aurora 10s ease-in-out infinite alternate;
-    }
-    @keyframes aurora {
-      0% { opacity: 1; transform: scale(1); }
-      100% { opacity: 0.75; transform: scale(1.05); }
-    }
-    .hero-grid {
-      position: absolute; inset: 0; pointer-events: none;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 60px 60px;
-      mask-image: radial-gradient(ellipse at 50% 50%, black 30%, transparent 70%);
-      -webkit-mask-image: radial-gradient(ellipse at 50% 50%, black 30%, transparent 70%);
-    }
-    .hero-particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-    .p { position: absolute; opacity: 0; animation: pfloat linear infinite; }
-    @keyframes pfloat {
-      0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
-      5% { opacity: 0.18; }
-      95% { opacity: 0.18; }
-      100% { transform: translateY(-15vh) rotate(720deg); opacity: 0; }
+        radial-gradient(ellipse 70% 60% at 20% 60%, rgba(30,92,179,0.55) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 45% at 80% 25%, rgba(79,142,247,0.4) 0%, transparent 55%),
+        radial-gradient(ellipse 40% 35% at 60% 85%, rgba(245,158,11,0.18) 0%, transparent 50%);
     }
     .hero-logo {
-      width: 110px; height: 110px; border-radius: 26px;
-      object-fit: contain; background: white; padding: 10px;
-      box-shadow: 0 24px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.1);
+      width: 100px; height: 100px; border-radius: 24px;
+      background: white; padding: 10px; object-fit: contain;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
       margin-bottom: 28px; position: relative;
       animation: logoin 1s cubic-bezier(.34,1.56,.64,1) both;
     }
-    @keyframes logoin { from { opacity:0; transform:scale(.5) translateY(24px); } to { opacity:1; transform:none; } }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(79,142,247,0.15); border: 1px solid rgba(79,142,247,0.35);
-      color: #93c5fd; padding: 7px 18px; border-radius: 100px;
-      font-size: 13px; font-weight: 800; letter-spacing: .3px;
-      margin-bottom: 22px; position: relative;
-      animation: fadeup .9s .3s both;
-    }
-    @keyframes fadeup { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:none; } }
+    @keyframes logoin { from { opacity:0; transform:scale(.4) translateY(30px); } to { opacity:1; transform:none; } }
     .hero-title {
-      font-size: clamp(32px, 6.5vw, 76px);
-      font-weight: 900; line-height: 1.08; letter-spacing: -1.5px;
-      margin-bottom: 20px; position: relative;
-      animation: fadeup .9s .5s both;
+      font-size: clamp(32px, 6vw, 80px); font-weight: 900;
+      line-height: 1.08; letter-spacing: -2px; color: white;
+      position: relative; animation: fadeup 1s .4s both;
     }
-    .hero-title .grad {
-      background: linear-gradient(130deg, #93c5fd 0%, #4f8ef7 40%, #f59e0b 100%);
+    .hero-title span {
+      background: linear-gradient(130deg, #93c5fd, #60a5fa, #fbbf24);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
+    @keyframes fadeup { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:none; } }
     .hero-sub {
-      font-size: clamp(15px, 2.2vw, 19px); color: rgba(255,255,255,0.6);
-      font-weight: 600; max-width: 580px; line-height: 1.65;
-      margin-bottom: 38px; position: relative;
-      animation: fadeup .9s .7s both;
+      font-size: clamp(14px, 2vw, 18px); color: rgba(255,255,255,0.55);
+      font-weight: 600; max-width: 520px; line-height: 1.65;
+      margin: 18px auto 36px; animation: fadeup 1s .6s both;
     }
-    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; animation: fadeup .9s .9s both; }
-    .btn-p {
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; animation: fadeup 1s .8s both; }
+    .btn-cta {
       display: inline-flex; align-items: center; gap: 10px;
-      background: linear-gradient(130deg, #1e5cb3, #4f8ef7);
-      color: white; text-decoration: none;
-      padding: 16px 32px; border-radius: 100px;
-      font-weight: 900; font-size: 16px; border: none; cursor: pointer;
-      box-shadow: 0 10px 36px rgba(30,92,179,0.55); transition: all 0.25s;
-      font-family: inherit;
+      background: white; color: #06112b;
+      text-decoration: none; padding: 16px 32px; border-radius: 100px;
+      font-weight: 900; font-size: 15px; transition: all 0.25s;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
     }
-    .btn-p:hover { transform: translateY(-3px); box-shadow: 0 18px 48px rgba(30,92,179,0.65); }
-    .btn-s {
+    .btn-cta:hover { transform: translateY(-3px); box-shadow: 0 16px 48px rgba(0,0,0,0.4); }
+    .btn-ghost {
       display: inline-flex; align-items: center; gap: 10px;
-      background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.18);
-      color: white; text-decoration: none;
-      padding: 14px 28px; border-radius: 100px;
-      font-weight: 800; font-size: 16px; cursor: pointer; transition: all 0.25s;
-      font-family: inherit;
+      background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2);
+      color: white; text-decoration: none; padding: 14px 28px; border-radius: 100px;
+      font-weight: 800; font-size: 15px; transition: all 0.25s;
     }
-    .btn-s:hover { background: rgba(255,255,255,0.14); transform: translateY(-3px); }
-    .scroll-hint {
-      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
-      display: flex; flex-direction: column; align-items: center; gap: 5px;
-      opacity: 0.4; animation: bounce 2.2s infinite;
+    .btn-ghost:hover { background: rgba(255,255,255,0.18); transform: translateY(-3px); }
+    .hero-scroll {
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      opacity: 0.4; animation: bounce 2s 2s infinite both;
     }
-    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0);} 55%{transform:translateX(-50%) translateY(9px);} }
-    .scroll-hint span { font-size: 10px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0);} 55%{transform:translateX(-50%) translateY(10px);} }
+    .hero-scroll span { font-size: 10px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: white; }
+
+    /* ── SCROLL SCENES ── */
+    .scene {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center;
+      overflow: hidden; padding: 80px 40px;
+    }
+    .scene-inner {
+      max-width: 1200px; margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+      position: relative; z-index: 2;
+    }
+    .scene-bg-num {
+      position: absolute; font-size: clamp(180px, 25vw, 320px);
+      font-weight: 900; line-height: 1; opacity: 0.045; letter-spacing: -10px;
+      pointer-events: none; z-index: 1; user-select: none;
+    }
+    .scene-tag {
+      display: inline-block; font-size: 11px; font-weight: 800;
+      letter-spacing: 2.5px; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 100px; margin-bottom: 16px;
+    }
+    .scene-title {
+      font-size: clamp(36px, 5vw, 72px); font-weight: 900;
+      line-height: 1.08; letter-spacing: -1.5px; margin-bottom: 20px;
+    }
+    .scene-desc {
+      font-size: 16px; font-weight: 600; line-height: 1.75; opacity: 0.65; max-width: 440px;
+    }
+    .scene-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 28px; font-weight: 900; font-size: 14px;
+      text-decoration: none; padding: 12px 24px; border-radius: 100px;
+      transition: all 0.2s;
+    }
+    .scene-visual {
+      display: flex; align-items: center; justify-content: center;
+      position: relative; min-height: 380px;
+    }
+
+    /* Scene 1 - white */
+    .s1 { background: #ffffff; color: #0a0a0a; }
+    .s1 .scene-bg-num { color: #0a0a0a; right: -2%; top: 50%; transform: translateY(-50%); }
+    .s1 .scene-tag { background: #eff6ff; color: #1e5cb3; }
+    .s1 .scene-cta { background: #06112b; color: white; }
+    .s1 .scene-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(6,17,43,0.3); }
+
+    /* Scene 2 - green */
+    .s2 { background: #f0fdf4; color: #052e16; }
+    .s2 .scene-bg-num { color: #052e16; left: -2%; top: 50%; transform: translateY(-50%); }
+    .s2 .scene-tag { background: #dcfce7; color: #16a34a; }
+    .s2 .scene-cta { background: #15803d; color: white; }
+    .s2 .scene-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(21,128,61,0.3); }
+
+    /* Scene 3 - purple */
+    .s3 { background: #fdf4ff; color: #3b0764; }
+    .s3 .scene-bg-num { color: #3b0764; right: -2%; top: 50%; transform: translateY(-50%); }
+    .s3 .scene-tag { background: #f3e8ff; color: #9333ea; }
+    .s3 .scene-cta { background: #7e22ce; color: white; }
+    .s3 .scene-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(126,34,206,0.3); }
+
+    /* Scene 4 - orange */
+    .s4 { background: #fff7ed; color: #431407; }
+    .s4 .scene-bg-num { color: #431407; left: -2%; top: 50%; transform: translateY(-50%); }
+    .s4 .scene-tag { background: #ffedd5; color: #ea580c; }
+    .s4 .scene-cta { background: #c2410c; color: white; }
+    .s4 .scene-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(194,65,12,0.3); }
+
+    /* Scene 5 - dark triumph */
+    .s5 { background: #06112b; color: white; }
+    .s5 .scene-bg-num { color: white; right: -2%; top: 50%; transform: translateY(-50%); }
+    .s5 .scene-tag { background: rgba(245,158,11,0.15); color: #fbbf24; }
+    .s5 .scene-desc { opacity: 0.6; }
+    .s5 .scene-cta { background: #f59e0b; color: #0a0a0a; }
+    .s5 .scene-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,158,11,0.4); }
+
+    /* Scene reverse alternation */
+    .s2 .scene-inner, .s4 .scene-inner { direction: rtl; }
+    .s2 .scene-inner > *, .s4 .scene-inner > * { direction: ltr; }
+
+    /* ── SVG ILLUSTRATIONS ── */
+    .illo { width: 100%; max-width: 420px; }
 
     /* ── STATS ── */
-    .stats-row {
+    .stats {
+      background: #0a0a0a; color: white;
       display: flex; justify-content: center; flex-wrap: wrap;
-      background: rgba(255,255,255,0.03);
-      border-top: 1px solid rgba(255,255,255,0.07);
-      border-bottom: 1px solid rgba(255,255,255,0.07);
     }
-    .stat {
-      flex: 1; min-width: 130px; padding: 28px 20px;
-      text-align: center; border-right: 1px solid rgba(255,255,255,0.07);
+    .stat-cell {
+      flex: 1; min-width: 140px; padding: 36px 24px;
+      text-align: center; border-right: 1px solid rgba(255,255,255,0.08);
     }
-    .stat:last-child { border-right: none; }
+    .stat-cell:last-child { border-right: none; }
     .stat-n {
-      display: block; font-size: 38px; font-weight: 900; line-height: 1;
-      background: linear-gradient(135deg, var(--electric), var(--gold));
+      display: block; font-size: 46px; font-weight: 900; line-height: 1;
+      background: linear-gradient(135deg, #60a5fa, #fbbf24);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
-    .stat-l { font-size: 12px; color: rgba(255,255,255,0.45); font-weight: 700; margin-top: 5px; }
-
-    /* ── JOURNEY ── */
-    #journey { position: relative; }
-    .j-sticky {
-      position: sticky; top: 0; height: 100vh;
-      display: flex; align-items: center; justify-content: center; overflow: hidden;
-    }
-    .j-bg {
-      position: absolute; inset: 0;
-      background: radial-gradient(ellipse at 30% 50%, rgba(30,92,179,0.4) 0%, transparent 65%);
-      transition: background 0.9s ease;
-    }
-    .j-inner {
-      position: relative; z-index: 2;
-      max-width: 980px; width: 100%; padding: 0 24px;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
-    }
-    .j-visual { position: relative; height: 300px; display: flex; align-items: center; justify-content: center; }
-    .j-scene {
-      position: absolute; inset: 0;
-      display: flex; align-items: center; justify-content: center;
-      opacity: 0; transform: scale(0.85);
-      transition: opacity 0.55s, transform 0.55s;
-    }
-    .j-scene.on { opacity: 1; transform: scale(1); }
-    .j-emoji {
-      font-size: 130px; line-height: 1;
-      filter: drop-shadow(0 20px 60px rgba(0,0,0,0.5));
-      animation: pulse 3s ease-in-out infinite;
-    }
-    @keyframes pulse { 0%,100%{transform:scale(1) rotate(-2deg);} 50%{transform:scale(1.06) rotate(2deg);} }
-    .j-texts { position: relative; min-height: 240px; }
-    .j-text {
-      position: absolute; top: 0; left: 0; right: 0;
-      opacity: 0; transform: translateY(18px);
-      transition: opacity 0.55s, transform 0.55s;
-    }
-    .j-text.on { opacity: 1; transform: translateY(0); }
-    .j-num { font-size: 90px; font-weight: 900; opacity: 0.06; line-height: 1; margin-bottom: -16px; }
-    .j-title {
-      font-size: clamp(26px, 3.5vw, 44px); font-weight: 900;
-      line-height: 1.12; margin-bottom: 16px;
-    }
-    .j-desc { font-size: 15px; color: rgba(255,255,255,0.6); font-weight: 600; line-height: 1.75; }
-    .j-dots {
-      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
-      display: flex; gap: 8px; z-index: 3;
-    }
-    .j-dot {
-      width: 8px; height: 8px; border-radius: 100px;
-      background: rgba(255,255,255,0.2); transition: all 0.35s; cursor: pointer;
-    }
-    .j-dot.on { width: 26px; background: var(--electric); }
-
-    /* Mobile journey */
-    @media(max-width:680px){
-      .j-inner { grid-template-columns: 1fr; gap: 20px; text-align: center; }
-      .j-visual { height: 180px; }
-      .j-emoji { font-size: 90px; }
-      .j-texts { min-height: 200px; }
-      .j-num { font-size: 60px; }
-    }
-
-    /* ── SECTIONS COMMON ── */
-    .sec { padding: 90px 24px; }
-    .sec-inner { max-width: 1100px; margin: 0 auto; }
-    .sec-tag {
-      display: inline-block;
-      background: rgba(79,142,247,0.14); border: 1px solid rgba(79,142,247,0.28);
-      color: #93c5fd; padding: 6px 16px; border-radius: 100px;
-      font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-    .sec-title { font-size: clamp(28px, 4vw, 50px); font-weight: 900; line-height: 1.12; margin-bottom: 14px; }
-    .sec-sub { font-size: 16px; color: rgba(255,255,255,0.55); font-weight: 600; max-width: 580px; line-height: 1.65; }
+    .stat-l { font-size: 12px; color: rgba(255,255,255,0.4); font-weight: 700; margin-top: 6px; letter-spacing: 1px; text-transform: uppercase; }
 
     /* ── BRANCHES ── */
-    .branches-grid {
+    .branches { background: #0f172a; color: white; padding: 100px 40px; }
+    .branches-inner { max-width: 1200px; margin: 0 auto; }
+    .section-header { margin-bottom: 60px; }
+    .stag { font-size: 11px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; color: #60a5fa; margin-bottom: 12px; }
+    .stitle { font-size: clamp(32px, 4vw, 56px); font-weight: 900; letter-spacing: -1px; line-height: 1.1; }
+    .bgrid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%,260px), 1fr));
-      gap: 18px; margin-top: 50px;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%,220px), 1fr));
+      gap: 2px; border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px; overflow: hidden;
     }
     .bc {
-      background: rgba(255,255,255,0.055);
-      border: 1px solid rgba(255,255,255,0.09);
-      border-radius: 20px; padding: 28px 22px;
-      transition: all 0.3s;
-      opacity: 0; transform: translateY(28px);
+      padding: 32px 26px; background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: all 0.3s; cursor: default;
     }
-    .bc.vis { opacity: 1; transform: translateY(0); }
-    .bc:hover {
-      background: rgba(255,255,255,0.1);
-      border-color: rgba(79,142,247,0.4);
-      transform: translateY(-6px);
-      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-    }
-    .bc-emoji { font-size: 46px; display: block; margin-bottom: 14px; }
-    .bc-name { font-size: 20px; font-weight: 900; margin-bottom: 8px; }
-    .bc-age {
-      display: inline-block; background: rgba(79,142,247,0.18); color: #93c5fd;
-      border-radius: 100px; padding: 3px 12px; font-size: 11px; font-weight: 800; margin-bottom: 10px;
-    }
-    .bc-desc { font-size: 13px; color: rgba(255,255,255,0.5); font-weight: 600; line-height: 1.65; }
-
-    /* ── BENEFITS ── */
-    .bens-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%,230px), 1fr));
-      gap: 18px; margin-top: 50px;
-    }
-    .ben {
-      text-align: center; padding: 36px 22px;
-      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 20px; transition: all 0.3s;
-      opacity: 0; transform: translateY(28px);
-    }
-    .ben.vis { opacity: 1; transform: translateY(0); }
-    .ben:hover { background: rgba(79,142,247,0.1); border-color: rgba(79,142,247,0.3); transform: translateY(-4px); }
-    .ben-icon { font-size: 50px; display: block; margin-bottom: 16px; }
-    .ben-title { font-size: 18px; font-weight: 900; margin-bottom: 10px; }
-    .ben-text { font-size: 13px; color: rgba(255,255,255,0.5); font-weight: 600; line-height: 1.65; }
+    .bc:hover { background: rgba(255,255,255,0.08); transform: scale(1.02); z-index: 1; }
+    .bc-e { font-size: 44px; display: block; margin-bottom: 14px; }
+    .bc-n { font-size: 18px; font-weight: 900; margin-bottom: 6px; }
+    .bc-a { font-size: 11px; color: #60a5fa; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
 
     /* ── CTA ── */
-    .cta-sec {
-      padding: 90px 24px;
-      background: linear-gradient(135deg, rgba(30,92,179,0.25), rgba(79,142,247,0.15));
-      border-top: 1px solid rgba(79,142,247,0.18);
-      border-bottom: 1px solid rgba(79,142,247,0.18);
-      text-align: center;
+    .cta-block {
+      background: #06112b; color: white;
+      padding: 100px 40px; text-align: center;
+      position: relative; overflow: hidden;
     }
-    .cta-title { font-size: clamp(28px, 5vw, 54px); font-weight: 900; margin-bottom: 14px; }
-    .cta-sub { font-size: 17px; color: rgba(255,255,255,0.6); font-weight: 600; margin-bottom: 36px; }
-    .cta-info {
-      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 36px;
+    .cta-bg {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 60% at 30% 50%, rgba(30,92,179,0.4) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 70% 50%, rgba(245,158,11,0.2) 0%, transparent 60%);
     }
-    .cta-chip {
+    .cta-title { font-size: clamp(32px, 5vw, 64px); font-weight: 900; letter-spacing: -1.5px; line-height: 1.1; position: relative; margin-bottom: 16px; }
+    .cta-sub { font-size: 17px; color: rgba(255,255,255,0.55); font-weight: 600; margin-bottom: 40px; position: relative; }
+    .cta-chips { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 36px; position: relative; }
+    .chip {
       display: flex; align-items: center; gap: 8px;
       background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
       border-radius: 12px; padding: 12px 20px;
-      font-size: 14px; font-weight: 700; color: rgba(255,255,255,0.75);
+      font-size: 14px; font-weight: 700; color: rgba(255,255,255,0.7);
     }
 
     /* ── FOOTER ── */
     footer {
-      padding: 36px 24px; border-top: 1px solid rgba(255,255,255,0.07); text-align: center;
+      background: #030b1a; padding: 36px 40px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+      border-top: 1px solid rgba(255,255,255,0.05);
     }
-    .foot-brand {
-      display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 14px;
-    }
-    .foot-brand img {
-      width: 30px; height: 30px; border-radius: 8px; background: white; padding: 3px; object-fit: contain;
-    }
-    .foot-brand span { font-weight: 900; font-size: 14px; }
-    .foot-copy { font-size: 12px; color: rgba(255,255,255,0.28); font-weight: 600; }
+    .foot-brand { display: flex; align-items: center; gap: 10px; }
+    .foot-brand img { width: 28px; height: 28px; border-radius: 7px; background: white; padding: 3px; object-fit: contain; }
+    .foot-brand span { font-weight: 900; font-size: 13px; color: rgba(255,255,255,0.7); }
+    .foot-copy { font-size: 11px; color: rgba(255,255,255,0.25); font-weight: 600; }
 
-    /* ── REVEAL ── */
-    .rev { opacity: 0; transform: translateY(28px); transition: opacity .7s, transform .7s; }
-    .rev.vis { opacity: 1; transform: none; }
+    /* ── PROGRESS BAR ── */
+    .progress-bar {
+      position: fixed; right: 24px; top: 50%; transform: translateY(-50%);
+      display: flex; flex-direction: column; gap: 10px; z-index: 50;
+    }
+    .pb-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: rgba(0,0,0,0.2); transition: all 0.4s; cursor: pointer;
+    }
+    .pb-dot.on { height: 24px; border-radius: 3px; background: #1e5cb3; }
+    .pb-dot.dark { background: rgba(255,255,255,0.25); }
+    .pb-dot.dark.on { background: #60a5fa; }
 
-    /* ── MOBILE NAV ── */
-    @media(max-width:500px){
-      nav { padding: 12px 16px; }
-      .nav-wa span.txt { display: none; }
+    /* ── ANIMATE ON SCROLL ── */
+    .aos { opacity: 0; transition: opacity 0.8s, transform 0.8s; }
+    .aos-left { transform: translateX(-50px); }
+    .aos-right { transform: translateX(50px); }
+    .aos-up { transform: translateY(40px); }
+    .aos.in { opacity: 1; transform: none; }
+
+    /* ── MOBILE ── */
+    @media(max-width:768px) {
+      .scene { padding: 80px 20px; }
+      .scene-inner { grid-template-columns: 1fr !important; gap: 40px; direction: ltr !important; }
+      .scene-visual { min-height: 260px; }
+      .s2 .scene-inner > *, .s4 .scene-inner > * { direction: ltr; }
+      .scene-desc { font-size: 15px; }
+      .branches { padding: 70px 20px; }
+      .cta-block { padding: 70px 20px; }
+      footer { padding: 24px 20px; }
+      .progress-bar { display: none; }
+    }
+    @media(max-width:500px) {
+      .illo { max-width: 280px; }
     }
   </style>
 </head>
 <body>
 
-<!-- NAVBAR -->
+<!-- ── NAV ── -->
 <nav id="nav">
-  <a href="#" class="nav-brand">
+  <a href="#" class="nav-logo">
     <img src="logo.jpg" alt="Kids Station">
-    <div class="nav-brand-text">
-      <div class="nav-brand-name">Kids Station</div>
-      <div class="nav-brand-sub">Ataşehir Spor Merkezi</div>
+    <div>
+      <div class="nav-logo-name">Kids Station</div>
+      <div class="nav-logo-sub">Ataşehir Spor Merkezi</div>
     </div>
   </a>
-  <div class="nav-actions">
+  <div class="nav-right">
     <a href="https://wa.me/905XXXXXXXXX?text=Merhaba%2C%20deneme%20dersi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" class="nav-wa">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.994 1.994C6.479 1.994 2 6.473 2 11.988c0 1.76.459 3.413 1.261 4.845L2 22.007l5.335-1.397A9.955 9.955 0 0011.994 22c5.515 0 9.994-4.479 9.994-9.994s-4.479-10.012-9.994-10.012zm0 18.206a8.182 8.182 0 01-4.17-1.141l-.299-.178-3.096.811.825-3.015-.196-.311A8.153 8.153 0 013.812 11.988c0-4.516 3.672-8.188 8.182-8.188s8.188 3.672 8.188 8.188-3.672 8.212-8.188 8.212z"/></svg>
-      <span class="txt">WhatsApp</span>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.994 1.994C6.479 1.994 2 6.473 2 11.988c0 1.76.459 3.413 1.261 4.845L2 22.007l5.335-1.397A9.955 9.955 0 0011.994 22c5.515 0 9.994-4.479 9.994-9.994s-4.479-10.012-9.994-10.012zm0 18.206a8.182 8.182 0 01-4.17-1.141l-.299-.178-3.096.811.825-3.015-.196-.311A8.153 8.153 0 013.812 11.988c0-4.516 3.672-8.188 8.182-8.188s8.188 3.672 8.188 8.188-3.672 8.212-8.188 8.212z"/></svg>
+      WhatsApp
     </a>
     <a href="panel.html" class="nav-staff">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-      <span class="label">Personel Girişi</span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+      <span class="lbl">Personel</span>
     </a>
   </div>
 </nav>
 
-<!-- HERO -->
+<!-- ── HERO ── -->
 <section class="hero">
-  <div class="hero-aurora"></div>
-  <div class="hero-grid"></div>
-  <div class="hero-particles" id="ptcl"></div>
+  <div class="hero-bg"></div>
   <img src="logo.jpg" alt="Kids Station Ataşehir" class="hero-logo">
-  <div class="hero-badge">⭐ Ataşehir'in Çocuk Spor Merkezi</div>
-  <h1 class="hero-title">Çocuğunuzun Spor<br><span class="grad">Yolculuğu Burada</span> Başlar</h1>
-  <p class="hero-sub">Futbol, jimnastik, basketbol ve daha pek çok branşta uzman antrenörlerimizle çocuğunuzun fiziksel ve sosyal gelişimine katkı sağlıyoruz.</p>
+  <h1 class="hero-title">Çocuğunuzun<br><span>Spor Yolculuğu</span><br>Burada Başlar</h1>
+  <p class="hero-sub">Ataşehir'in en sevilen çocuk spor merkezi. Uzman antrenörler, 9 branş, sınırsız potansiyel.</p>
   <div class="hero-btns">
-    <a href="https://wa.me/905XXXXXXXXX?text=Merhaba%2C%20%C3%BCcretsiz%20deneme%20dersi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" class="btn-p">
-      🎯 Ücretsiz Deneme Dersi
+    <a href="https://wa.me/905XXXXXXXXX?text=Merhaba%2C%20%C3%BCcretsiz%20deneme%20dersi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" class="btn-cta">
+      🎯 Ücretsiz Deneme Dersi Al
     </a>
-    <a href="#branches" class="btn-s">Branşlarımız →</a>
+    <a href="#s1" class="btn-ghost">Hikayemiz ↓</a>
   </div>
-  <div class="scroll-hint">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-    <span>Keşfet</span>
+  <div class="hero-scroll">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    <span>Kaydır</span>
   </div>
 </section>
 
-<!-- STATS -->
-<div class="stats-row">
-  <div class="stat rev"><span class="stat-n" data-to="150">0</span><div class="stat-l">Aktif Öğrenci</div></div>
-  <div class="stat rev"><span class="stat-n" data-to="9">0</span><div class="stat-l">Branş</div></div>
-  <div class="stat rev"><span class="stat-n" data-to="10">0</span><div class="stat-l">Uzman Antrenör</div></div>
-  <div class="stat rev"><span class="stat-n" data-to="5">0</span><div class="stat-l">Yıl Deneyim</div></div>
+<!-- ── SCENE 1: BAŞLANGIÇ ── -->
+<section class="scene s1" id="s1" data-scene="0">
+  <div class="scene-bg-num">01</div>
+  <div class="scene-inner">
+    <div class="scene-text">
+      <div class="scene-tag aos aos-up">Hikayemiz</div>
+      <h2 class="scene-title aos aos-up" style="transition-delay:.1s">Her Çocuk<br>Özeldir</h2>
+      <p class="scene-desc aos aos-up" style="transition-delay:.2s">Kids Station Ataşehir'de her çocuğun kendi potansiyelini keşfetmesine destek oluyoruz. Spor sadece hareket değil — bir karakter inşasıdır.</p>
+      <a href="https://wa.me/905XXXXXXXXX" target="_blank" class="scene-cta aos aos-up" style="transition-delay:.3s">Tanışalım →</a>
+    </div>
+    <div class="scene-visual">
+      <svg class="illo aos aos-right" style="transition-delay:.2s" viewBox="0 0 400 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Glow circle -->
+        <circle cx="200" cy="210" r="160" fill="#eff6ff"/>
+        <!-- Child silhouette - arms raised in triumph -->
+        <circle cx="200" cy="100" r="52" fill="#1e5cb3"/>
+        <ellipse cx="200" cy="100" rx="52" ry="52" fill="url(#grad1)"/>
+        <!-- Body -->
+        <path d="M168 148 Q200 168 232 148 L232 240 Q200 260 168 240 Z" fill="#1e5cb3"/>
+        <!-- Left arm up -->
+        <line x1="172" y1="165" x2="108" y2="90" stroke="#1e5cb3" stroke-width="24" stroke-linecap="round"/>
+        <circle cx="108" cy="90" r="16" fill="#1e5cb3"/>
+        <!-- Right arm up -->
+        <line x1="228" y1="165" x2="292" y2="90" stroke="#1e5cb3" stroke-width="24" stroke-linecap="round"/>
+        <circle cx="292" cy="90" r="16" fill="#1e5cb3"/>
+        <!-- Left leg -->
+        <line x1="184" y1="240" x2="162" y2="330" stroke="#1e5cb3" stroke-width="22" stroke-linecap="round"/>
+        <ellipse cx="158" cy="338" rx="24" ry="12" fill="#1e5cb3"/>
+        <!-- Right leg -->
+        <line x1="216" y1="240" x2="238" y2="330" stroke="#1e5cb3" stroke-width="22" stroke-linecap="round"/>
+        <ellipse cx="242" cy="338" rx="24" ry="12" fill="#1e5cb3"/>
+        <!-- Stars around -->
+        <text x="52" y="72" font-size="36">⭐</text>
+        <text x="302" y="68" font-size="36">⭐</text>
+        <text x="150" y="405" font-size="36">🌟</text>
+        <defs>
+          <radialGradient id="grad1" cx="40%" cy="35%">
+            <stop offset="0%" stop-color="#4f8ef7"/>
+            <stop offset="100%" stop-color="#1e5cb3"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ── SCENE 2: FUTBOL ── -->
+<section class="scene s2" id="s2" data-scene="1">
+  <div class="scene-bg-num">02</div>
+  <div class="scene-inner">
+    <div class="scene-text">
+      <div class="scene-tag aos aos-up">Branş 01</div>
+      <h2 class="scene-title aos aos-up" style="transition-delay:.1s">Futbol ile<br>Takım Ruhu</h2>
+      <p class="scene-desc aos aos-up" style="transition-delay:.2s">Futbol sahasında sadece top koşturmuyoruz. Çocuklarımız takım çalışmasını, iletişimi ve disiplini öğreniyor. 5–14 yaş arası, haftada 2–3 antrenman.</p>
+      <a href="https://wa.me/905XXXXXXXXX" target="_blank" class="scene-cta aos aos-up" style="transition-delay:.3s">Kayıt Ol →</a>
+    </div>
+    <div class="scene-visual">
+      <svg class="illo aos aos-left" style="transition-delay:.2s" viewBox="0 0 420 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Field -->
+        <rect x="10" y="30" width="400" height="320" rx="20" fill="#16a34a"/>
+        <rect x="10" y="30" width="400" height="320" rx="20" fill="url(#fieldGrad)"/>
+        <!-- Stripes -->
+        <rect x="10" y="30" width="50" height="320" fill="rgba(0,0,0,0.04)"/>
+        <rect x="110" y="30" width="50" height="320" fill="rgba(0,0,0,0.04)"/>
+        <rect x="210" y="30" width="50" height="320" fill="rgba(0,0,0,0.04)"/>
+        <rect x="310" y="30" width="50" height="320" fill="rgba(0,0,0,0.04)"/>
+        <!-- Center line -->
+        <line x1="210" y1="30" x2="210" y2="350" stroke="rgba(255,255,255,0.6)" stroke-width="3"/>
+        <!-- Center circle -->
+        <circle cx="210" cy="190" r="58" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="3"/>
+        <circle cx="210" cy="190" r="6" fill="rgba(255,255,255,0.8)"/>
+        <!-- Goal left -->
+        <rect x="10" y="140" width="52" height="100" rx="4" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="3"/>
+        <!-- Goal right -->
+        <rect x="358" y="140" width="52" height="100" rx="4" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="3"/>
+        <!-- Penalty boxes -->
+        <rect x="10" y="110" width="100" height="160" rx="4" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+        <rect x="310" y="110" width="100" height="160" rx="4" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+        <!-- Football -->
+        <circle cx="210" cy="190" r="28" fill="white" stroke="#222" stroke-width="2"/>
+        <polygon points="210,165 221,174 216,187 203,187 199,174" fill="#111"/>
+        <polygon points="234,181 226,190 230,203 221,207 213,200" fill="#111"/>
+        <polygon points="186,181 194,190 190,203 199,207 206,200" fill="#111"/>
+        <defs>
+          <linearGradient id="fieldGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(22,163,74,0)" />
+            <stop offset="100%" stop-color="rgba(5,46,22,0.3)"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ── SCENE 3: JİMNASTİK ── -->
+<section class="scene s3" id="s3" data-scene="2">
+  <div class="scene-bg-num">03</div>
+  <div class="scene-inner">
+    <div class="scene-text">
+      <div class="scene-tag aos aos-up">Branş 02</div>
+      <h2 class="scene-title aos aos-up" style="transition-delay:.1s">Jimnastik ile<br>Esneklik</h2>
+      <p class="scene-desc aos aos-up" style="transition-delay:.2s">Koordinasyon, denge ve esneklik küçük yaşta temellenir. Jimnastik, bedenin en doğal gelişim yoludur. 4–10 yaş arası başlamak büyük avantaj sağlar.</p>
+      <a href="https://wa.me/905XXXXXXXXX" target="_blank" class="scene-cta aos aos-up" style="transition-delay:.3s">Kayıt Ol →</a>
+    </div>
+    <div class="scene-visual">
+      <svg class="illo aos aos-right" style="transition-delay:.2s" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Background circle -->
+        <circle cx="200" cy="200" r="170" fill="#f3e8ff"/>
+        <!-- Stars/sparkles -->
+        <circle cx="80" cy="80" r="8" fill="#c084fc" opacity="0.6"/>
+        <circle cx="320" cy="90" r="6" fill="#a855f7" opacity="0.5"/>
+        <circle cx="340" cy="300" r="10" fill="#c084fc" opacity="0.4"/>
+        <circle cx="70" cy="310" r="7" fill="#a855f7" opacity="0.5"/>
+        <!-- Beam supports -->
+        <rect x="60" y="270" width="20" height="90" rx="4" fill="#7c3aed"/>
+        <rect x="320" y="270" width="20" height="90" rx="4" fill="#7c3aed"/>
+        <!-- Beam -->
+        <rect x="40" y="258" width="320" height="22" rx="8" fill="#6d28d9"/>
+        <!-- Child on beam doing pose -->
+        <!-- Head -->
+        <circle cx="200" cy="170" r="38" fill="#7c3aed"/>
+        <circle cx="200" cy="170" r="38" fill="url(#gymGrad)"/>
+        <!-- Body -->
+        <ellipse cx="200" cy="225" rx="28" ry="38" fill="#7c3aed"/>
+        <!-- Left leg - splits on beam -->
+        <line x1="184" y1="258" x2="130" y2="258" stroke="#7c3aed" stroke-width="20" stroke-linecap="round"/>
+        <!-- Right leg - splits other way -->
+        <line x1="216" y1="258" x2="270" y2="258" stroke="#7c3aed" stroke-width="20" stroke-linecap="round"/>
+        <!-- Arms out -->
+        <line x1="176" y1="215" x2="100" y2="180" stroke="#7c3aed" stroke-width="20" stroke-linecap="round"/>
+        <circle cx="100" cy="180" r="13" fill="#7c3aed"/>
+        <line x1="224" y1="215" x2="300" y2="180" stroke="#7c3aed" stroke-width="20" stroke-linecap="round"/>
+        <circle cx="300" cy="180" r="13" fill="#7c3aed"/>
+        <!-- Star above -->
+        <text x="176" y="118" font-size="40">⭐</text>
+        <defs>
+          <radialGradient id="gymGrad" cx="40%" cy="35%">
+            <stop offset="0%" stop-color="#a855f7"/>
+            <stop offset="100%" stop-color="#7c3aed"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ── SCENE 4: BASKETBOL ── -->
+<section class="scene s4" id="s4" data-scene="3">
+  <div class="scene-bg-num">04</div>
+  <div class="scene-inner">
+    <div class="scene-text">
+      <div class="scene-tag aos aos-up">Branş 03</div>
+      <h2 class="scene-title aos aos-up" style="transition-delay:.1s">Basketbol ile<br>Strateji</h2>
+      <p class="scene-desc aos aos-up" style="transition-delay:.2s">Çabuk düşünme, hızlı karar verme ve stratejik oyun. Basketbol hem zihni hem bedeni geliştiren eşsiz bir spordur. 7–14 yaş arası.</p>
+      <a href="https://wa.me/905XXXXXXXXX" target="_blank" class="scene-cta aos aos-up" style="transition-delay:.3s">Kayıt Ol →</a>
+    </div>
+    <div class="scene-visual">
+      <svg class="illo aos aos-left" style="transition-delay:.2s" viewBox="0 0 400 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Court background -->
+        <rect x="20" y="80" width="360" height="300" rx="16" fill="#fed7aa"/>
+        <rect x="20" y="80" width="360" height="300" rx="16" fill="url(#courtGrad)"/>
+        <!-- Court lines -->
+        <ellipse cx="200" cy="230" rx="90" ry="90" fill="none" stroke="rgba(234,88,12,0.5)" stroke-width="2.5"/>
+        <line x1="200" y1="80" x2="200" y2="380" stroke="rgba(234,88,12,0.5)" stroke-width="2.5"/>
+        <rect x="140" y="80" width="120" height="80" rx="4" fill="none" stroke="rgba(234,88,12,0.5)" stroke-width="2.5"/>
+        <rect x="140" y="300" width="120" height="80" rx="4" fill="none" stroke="rgba(234,88,12,0.5)" stroke-width="2.5"/>
+        <!-- Hoop top -->
+        <line x1="170" y1="30" x2="230" y2="30" stroke="#b45309" stroke-width="6" stroke-linecap="round"/>
+        <ellipse cx="200" cy="30" rx="30" ry="10" fill="none" stroke="#ea580c" stroke-width="4"/>
+        <line x1="195" y1="30" x2="195" y2="80" stroke="#b45309" stroke-width="3"/>
+        <line x1="205" y1="30" x2="205" y2="80" stroke="#b45309" stroke-width="3"/>
+        <!-- Basketball -->
+        <circle cx="260" cy="150" r="46" fill="#ea580c"/>
+        <circle cx="260" cy="150" r="46" fill="url(#ballGrad)"/>
+        <!-- Ball lines -->
+        <path d="M220 140 Q260 120 300 140" fill="none" stroke="rgba(0,0,0,0.3)" stroke-width="2.5"/>
+        <path d="M220 162 Q260 182 300 162" fill="none" stroke="rgba(0,0,0,0.3)" stroke-width="2.5"/>
+        <line x1="260" y1="104" x2="260" y2="196" stroke="rgba(0,0,0,0.3)" stroke-width="2.5"/>
+        <defs>
+          <linearGradient id="courtGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="rgba(234,88,12,0)" />
+            <stop offset="100%" stop-color="rgba(154,52,18,0.15)"/>
+          </linearGradient>
+          <radialGradient id="ballGrad" cx="35%" cy="35%">
+            <stop offset="0%" stop-color="#fb923c"/>
+            <stop offset="100%" stop-color="#c2410c"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ── SCENE 5: ŞAMPİYONLAR ── -->
+<section class="scene s5" id="s5" data-scene="4">
+  <div class="scene-bg-num">05</div>
+  <div class="scene-inner">
+    <div class="scene-text">
+      <div class="scene-tag aos aos-up">Hedefimiz</div>
+      <h2 class="scene-title aos aos-up" style="transition-delay:.1s; color:white">Şampiyonlar<br>Burada Yetişir</h2>
+      <p class="scene-desc aos aos-up" style="transition-delay:.2s">Her çocuğun gelişimini takip ediyor, ailelerle birlikte büyüme yolculuğunda yer alıyoruz. Bu başarı, hepimizin başarısıdır.</p>
+      <a href="https://wa.me/905XXXXXXXXX?text=Merhaba%2C%20%C3%BCcretsiz%20deneme%20dersi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" class="scene-cta aos aos-up" style="transition-delay:.3s">Ücretsiz Dene →</a>
+    </div>
+    <div class="scene-visual">
+      <svg class="illo aos aos-right" style="transition-delay:.2s" viewBox="0 0 400 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Glow -->
+        <circle cx="200" cy="210" r="155" fill="rgba(245,158,11,0.08)"/>
+        <circle cx="200" cy="210" r="110" fill="rgba(245,158,11,0.1)"/>
+        <!-- Trophy cup -->
+        <path d="M140 100 Q130 160 155 200 Q175 230 200 235 Q225 230 245 200 Q270 160 260 100 Z" fill="url(#trophyGrad)" stroke="#f59e0b" stroke-width="2"/>
+        <!-- Trophy handles -->
+        <path d="M140 120 Q105 130 108 165 Q112 185 145 180" fill="none" stroke="#f59e0b" stroke-width="12" stroke-linecap="round"/>
+        <path d="M260 120 Q295 130 292 165 Q288 185 255 180" fill="none" stroke="#f59e0b" stroke-width="12" stroke-linecap="round"/>
+        <!-- Trophy stem -->
+        <rect x="185" y="235" width="30" height="60" rx="6" fill="url(#trophyGrad)"/>
+        <!-- Trophy base -->
+        <rect x="150" y="295" width="100" height="22" rx="8" fill="#f59e0b"/>
+        <rect x="140" y="314" width="120" height="14" rx="5" fill="#d97706"/>
+        <!-- Star on trophy -->
+        <text x="175" y="175" font-size="48">⭐</text>
+        <!-- Confetti/stars around -->
+        <text x="50" y="100" font-size="28">🎉</text>
+        <text x="310" y="110" font-size="28">🎊</text>
+        <text x="60" y="310" font-size="28">✨</text>
+        <text x="310" y="300" font-size="28">🌟</text>
+        <text x="140" y="380" font-size="28">🏅</text>
+        <text x="230" y="380" font-size="28">🏅</text>
+        <defs>
+          <linearGradient id="trophyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fbbf24"/>
+            <stop offset="100%" stop-color="#b45309"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<div class="stats">
+  <div class="stat-cell aos aos-up"><span class="stat-n" data-to="150">0</span><div class="stat-l">Aktif Öğrenci</div></div>
+  <div class="stat-cell aos aos-up" style="transition-delay:.1s"><span class="stat-n" data-to="9">0</span><div class="stat-l">Branş</div></div>
+  <div class="stat-cell aos aos-up" style="transition-delay:.2s"><span class="stat-n" data-to="10">0</span><div class="stat-l">Uzman Antrenör</div></div>
+  <div class="stat-cell aos aos-up" style="transition-delay:.3s"><span class="stat-n" data-to="5">0</span><div class="stat-l">Yıl Deneyim</div></div>
 </div>
 
-<!-- SCROLL JOURNEY -->
-<div id="journey">
-  <div class="j-sticky">
-    <div class="j-bg" id="jbg"></div>
-    <div class="j-inner">
-      <!-- Visual -->
-      <div class="j-visual">
-        <div class="j-scene on" id="js0"><span class="j-emoji">🌟</span></div>
-        <div class="j-scene" id="js1"><span class="j-emoji">⚽</span></div>
-        <div class="j-scene" id="js2"><span class="j-emoji">🤸</span></div>
-        <div class="j-scene" id="js3"><span class="j-emoji">🏀</span></div>
-        <div class="j-scene" id="js4"><span class="j-emoji">🏆</span></div>
-      </div>
-      <!-- Text -->
-      <div class="j-texts">
-        <div class="j-text on" id="jt0">
-          <div class="j-num">01</div>
-          <h2 class="j-title">Her Çocuk Bir Şampiyon Adayıdır</h2>
-          <p class="j-desc">Kids Station Ataşehir olarak her çocuğun kendi potansiyelini keşfetmesine destek oluyoruz. Spor sadece hareket değil, bir yaşam biçimidir.</p>
-        </div>
-        <div class="j-text" id="jt1">
-          <div class="j-num">02</div>
-          <h2 class="j-title">Futbol ile Takım Ruhu</h2>
-          <p class="j-desc">Futbol sahasında sadece top koşturmuyoruz. Çocuklarımız takım çalışmasını, iletişimi ve disiplini öğreniyor. Haftada 2–3 antrenman, 5–14 yaş arası.</p>
-        </div>
-        <div class="j-text" id="jt2">
-          <div class="j-num">03</div>
-          <h2 class="j-title">Jimnastik ile Esneklik ve Denge</h2>
-          <p class="j-desc">Jimnastik, bedenin en doğal gelişim yoludur. Koordinasyon, denge ve esneklik küçük yaşta temellenir. 4–10 yaş arası başlamak büyük avantaj.</p>
-        </div>
-        <div class="j-text" id="jt3">
-          <div class="j-num">04</div>
-          <h2 class="j-title">Basketbol ile Hız ve Strateji</h2>
-          <p class="j-desc">Çabuk düşünme, hızlı karar verme ve takım stratejisi. Basketbol hem zihni hem de bedeni geliştiren eşsiz bir spordur. 7–14 yaş arası.</p>
-        </div>
-        <div class="j-text" id="jt4">
-          <div class="j-num">05</div>
-          <h2 class="j-title">Başarıya Birlikte Ulaşıyoruz</h2>
-          <p class="j-desc">Her çocuğun gelişimini takip ediyor, ailelerle birlikte büyüme yolculuğunda yer alıyoruz. Bu başarı, hepimizin başarısıdır.</p>
-        </div>
-      </div>
+<!-- ── BRANCHES ── -->
+<section class="branches">
+  <div class="branches-inner">
+    <div class="section-header">
+      <div class="stag">9 Branş</div>
+      <h2 class="stitle" style="color:white">Programlarımız</h2>
     </div>
-    <!-- Dots -->
-    <div class="j-dots" id="jdots">
-      <div class="j-dot on" onclick="goScene(0)"></div>
-      <div class="j-dot" onclick="goScene(1)"></div>
-      <div class="j-dot" onclick="goScene(2)"></div>
-      <div class="j-dot" onclick="goScene(3)"></div>
-      <div class="j-dot" onclick="goScene(4)"></div>
-    </div>
-  </div>
-</div>
-
-<!-- BRANCHES -->
-<section class="sec" id="branches">
-  <div class="sec-inner">
-    <div class="rev">
-      <div class="sec-tag">Programlarımız</div>
-      <h2 class="sec-title">Hangi Branşta<br>Parlamak İstiyorsunuz?</h2>
-      <p class="sec-sub">9 farklı branşta uzman antrenörlerimiz çocuğunuzu en iyi şekilde yetiştiriyor.</p>
-    </div>
-    <div class="branches-grid">
-      <div class="bc"><span class="bc-emoji">⚽</span><div class="bc-name">Futbol</div><span class="bc-age">5–14 yaş</span><p class="bc-desc">Takım ruhu, koordinasyon ve kondisyon. Haftada 2–3 antrenman.</p></div>
-      <div class="bc"><span class="bc-emoji">🤸</span><div class="bc-name">Jimnastik</div><span class="bc-age">4–10 yaş</span><p class="bc-desc">Esneklik, denge ve beden farkındalığı. Küçük yaşlarda en doğal gelişim.</p></div>
-      <div class="bc"><span class="bc-emoji">🏀</span><div class="bc-name">Basketbol</div><span class="bc-age">7–14 yaş</span><p class="bc-desc">Hız, strateji ve yüksek enerji. Basketbol düşünmeyi hızlandırır.</p></div>
-      <div class="bc"><span class="bc-emoji">🏊</span><div class="bc-name">Yüzme</div><span class="bc-age">3+ yaş</span><p class="bc-desc">En temel hayatta kalma becerisi. Suya erken alışmak büyük avantaj.</p></div>
-      <div class="bc"><span class="bc-emoji">🎾</span><div class="bc-name">Tenis</div><span class="bc-age">6–14 yaş</span><p class="bc-desc">Konsantrasyon, el-göz koordinasyonu ve sabır. Bir yaşam boyu sporu.</p></div>
-      <div class="bc"><span class="bc-emoji">🏐</span><div class="bc-name">Voleybol</div><span class="bc-age">8–15 yaş</span><p class="bc-desc">Takım koordinasyonu ve yüksek sıçrama gücü. Zevkli ve sosyal.</p></div>
-      <div class="bc"><span class="bc-emoji">💃</span><div class="bc-name">Dans</div><span class="bc-age">4–12 yaş</span><p class="bc-desc">Ritim, yaratıcılık ve özgüven. Çocuğun duygusal ifadesini geliştirir.</p></div>
-      <div class="bc"><span class="bc-emoji">🥊</span><div class="bc-name">Boks</div><span class="bc-age">8–14 yaş</span><p class="bc-desc">Öz savunma, disiplin ve kondisyon. Kontrollü ortamda güvenle öğrenme.</p></div>
-      <div class="bc"><span class="bc-emoji">🥋</span><div class="bc-name">Karate</div><span class="bc-age">5–14 yaş</span><p class="bc-desc">Disiplin, saygı ve öz kontrol. Doğu sporlarının en güzel değerleri.</p></div>
+    <div class="bgrid">
+      <div class="bc"><span class="bc-e">⚽</span><div class="bc-n">Futbol</div><div class="bc-a">5–14 yaş</div></div>
+      <div class="bc"><span class="bc-e">🤸</span><div class="bc-n">Jimnastik</div><div class="bc-a">4–10 yaş</div></div>
+      <div class="bc"><span class="bc-e">🏀</span><div class="bc-n">Basketbol</div><div class="bc-a">7–14 yaş</div></div>
+      <div class="bc"><span class="bc-e">🏊</span><div class="bc-n">Yüzme</div><div class="bc-a">3+ yaş</div></div>
+      <div class="bc"><span class="bc-e">🎾</span><div class="bc-n">Tenis</div><div class="bc-a">6–14 yaş</div></div>
+      <div class="bc"><span class="bc-e">🏐</span><div class="bc-n">Voleybol</div><div class="bc-a">8–15 yaş</div></div>
+      <div class="bc"><span class="bc-e">💃</span><div class="bc-n">Dans</div><div class="bc-a">4–12 yaş</div></div>
+      <div class="bc"><span class="bc-e">🥊</span><div class="bc-n">Boks</div><div class="bc-a">8–14 yaş</div></div>
+      <div class="bc"><span class="bc-e">🥋</span><div class="bc-n">Karate</div><div class="bc-a">5–14 yaş</div></div>
     </div>
   </div>
 </section>
 
-<!-- BENEFITS -->
-<section class="sec" style="background:rgba(255,255,255,0.02);">
-  <div class="sec-inner">
-    <div class="rev" style="text-align:center; margin-bottom:48px;">
-      <div class="sec-tag">Neden Spor?</div>
-      <h2 class="sec-title">Sporun Çocuğunuza Kattıkları</h2>
-    </div>
-    <div class="bens-grid">
-      <div class="ben"><span class="ben-icon">💪</span><div class="ben-title">Fiziksel Gelişim</div><p class="ben-text">Kemik ve kas gelişimi, koordinasyon ve motor becerilerin en hızlı ilerlediği yaşlarda doğru antrenman hayati önem taşır.</p></div>
-      <div class="ben"><span class="ben-icon">🤝</span><div class="ben-title">Sosyal Beceriler</div><p class="ben-text">Takım çalışması, paylaşma ve iletişim. Spor, çocuğun sosyal dünyasını zenginleştiren en doğal ortamı sağlar.</p></div>
-      <div class="ben"><span class="ben-icon">🧠</span><div class="ben-title">Özgüven</div><p class="ben-text">Her başarı, her ilerleme çocuğun öz algısını olumlu yönde şekillendirir. Spor, en güçlü özgüven kaynağıdır.</p></div>
-      <div class="ben"><span class="ben-icon">🎯</span><div class="ben-title">Disiplin & Odak</div><p class="ben-text">Düzenli antrenman alışkanlığı, okul başarısına ve hayatın tüm alanlarına yansıyan disiplin ve odak gücü kazandırır.</p></div>
-    </div>
+<!-- ── CTA ── -->
+<section class="cta-block">
+  <div class="cta-bg"></div>
+  <h2 class="cta-title aos aos-up">İlk Adımı<br>Birlikte Atalım</h2>
+  <p class="cta-sub aos aos-up" style="transition-delay:.1s">Ücretsiz deneme dersinde çocuğunuzun en sevdiği branşı birlikte keşfedelim.</p>
+  <a href="https://wa.me/905XXXXXXXXX?text=Merhaba%2C%20%C3%BCcretsiz%20deneme%20dersi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" class="btn-cta aos aos-up" style="transition-delay:.2s; background:white; color:#06112b; display:inline-flex; font-size:17px; padding:18px 40px;">
+    💬 WhatsApp'tan Kayıt Ol
+  </a>
+  <div class="cta-chips">
+    <div class="chip">📍 Ataşehir, İstanbul</div>
+    <div class="chip">📞 0XXX XXX XX XX</div>
+    <div class="chip">🕐 Hft içi 09:00–21:00</div>
   </div>
 </section>
 
-<!-- CTA -->
-<section class="cta-sec">
-  <div class="sec-inner rev">
-    <h2 class="cta-title">İlk Adımı Birlikte Atalım</h2>
-    <p class="cta-sub">Ücretsiz deneme dersinde çocuğunuzun en sevdiği branşı birlikte keşfedelim.</p>
-    <a href="https://wa.me/905XXXXXXXXX?text=Merhaba%2C%20%C3%BCcretsiz%20deneme%20dersi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" class="btn-p" style="margin:0 auto; font-size:17px; padding:18px 40px;">
-      💬 WhatsApp'tan Kayıt Ol
-    </a>
-    <div class="cta-info">
-      <div class="cta-chip">📍 Ataşehir, İstanbul</div>
-      <div class="cta-chip">📞 0XXX XXX XX XX</div>
-      <div class="cta-chip">🕐 Hft içi 09:00–21:00</div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
+<!-- ── FOOTER ── -->
 <footer>
   <div class="foot-brand">
     <img src="logo.jpg" alt="Kids Station">
@@ -533,73 +642,70 @@
   <p class="foot-copy">© 2026 Kids Station Ataşehir. Tüm hakları saklıdır.</p>
 </footer>
 
+<!-- ── PROGRESS INDICATOR ── -->
+<div class="progress-bar" id="pb">
+  <div class="pb-dot" onclick="scrollToScene(0)"></div>
+  <div class="pb-dot" onclick="scrollToScene(1)"></div>
+  <div class="pb-dot" onclick="scrollToScene(2)"></div>
+  <div class="pb-dot" onclick="scrollToScene(3)"></div>
+  <div class="pb-dot" onclick="scrollToScene(4)"></div>
+</div>
+
 <script>
-gsap.registerPlugin(ScrollTrigger);
+// ── NAV ──
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
 
-// ── SCROLL JOURNEY ──
-const SCENES = 5;
-document.getElementById('journey').style.height = (SCENES * 100) + 'vh';
-
-const jBgs = [
-  'radial-gradient(ellipse at 25% 50%, rgba(30,92,179,0.45) 0%, transparent 65%)',
-  'radial-gradient(ellipse at 70% 35%, rgba(22,163,74,0.38) 0%, transparent 65%)',
-  'radial-gradient(ellipse at 50% 70%, rgba(139,92,246,0.38) 0%, transparent 65%)',
-  'radial-gradient(ellipse at 20% 55%, rgba(234,88,12,0.38) 0%, transparent 65%)',
-  'radial-gradient(ellipse at 75% 50%, rgba(245,158,11,0.42) 0%, transparent 65%)',
-];
-
-let cur = 0;
-
-function goScene(i) {
-  document.getElementById('js' + cur)?.classList.remove('on');
-  document.getElementById('jt' + cur)?.classList.remove('on');
-  document.querySelectorAll('.j-dot')[cur]?.classList.remove('on');
-  cur = i;
-  document.getElementById('js' + i)?.classList.add('on');
-  document.getElementById('jt' + i)?.classList.add('on');
-  document.querySelectorAll('.j-dot')[i]?.classList.add('on');
-  document.getElementById('jbg').style.background = jBgs[i];
+// ── SCROLL TO SCENE ──
+const scenes = ['s1','s2','s3','s4','s5'];
+function scrollToScene(i) {
+  document.getElementById(scenes[i])?.scrollIntoView({ behavior: 'smooth' });
 }
 
-goScene(0);
+// ── PROGRESS BAR + SCENE ACTIVE ──
+const pbDots = document.querySelectorAll('.pb-dot');
+const sceneSections = document.querySelectorAll('[data-scene]');
 
-ScrollTrigger.create({
-  trigger: '#journey',
-  start: 'top top',
-  end: 'bottom bottom',
-  scrub: true,
-  onUpdate(self) {
-    const s = Math.min(SCENES - 1, Math.floor(self.progress * SCENES));
-    if (s !== cur) goScene(s);
-  }
-});
-
-// ── PARTICLES ──
-const emojis = ['⚽','🏀','🤸','🎾','⭐','🏆','💫','🏐','🥊'];
-const ptcl = document.getElementById('ptcl');
-for (let i = 0; i < 14; i++) {
-  const d = document.createElement('div');
-  d.className = 'p';
-  d.textContent = emojis[i % emojis.length];
-  d.style.cssText = `left:${Math.random()*100}%;font-size:${18+Math.random()*18}px;animation-duration:${9+Math.random()*14}s;animation-delay:${Math.random()*18}s`;
-  ptcl.appendChild(d);
+function updateProgress() {
+  const mid = window.innerHeight / 2;
+  let active = -1;
+  sceneSections.forEach((s, i) => {
+    const rect = s.getBoundingClientRect();
+    if (rect.top <= mid && rect.bottom >= mid) active = i;
+  });
+  pbDots.forEach((d, i) => {
+    d.classList.toggle('on', i === active);
+    // Dark dot on light scenes
+    const isDark = active === 4;
+    d.classList.toggle('dark', isDark);
+  });
+  // Nav text color
+  const heroBottom = document.querySelector('.hero').getBoundingClientRect().bottom;
+  const inDark = heroBottom > 60 || active === 4;
+  document.querySelectorAll('.nav-logo-name, .nav-logo-sub').forEach(el => {
+    el.style.color = inDark ? 'white' : '';
+  });
+  document.querySelector('.nav-staff').style.color = inDark ? 'rgba(255,255,255,0.4)' : '';
+  document.querySelector('.nav-staff').style.background = inDark ? 'rgba(255,255,255,0.08)' : '';
+  document.querySelector('.nav-staff').style.borderColor = inDark ? 'rgba(255,255,255,0.12)' : '';
 }
+window.addEventListener('scroll', updateProgress, { passive: true });
 
-// ── INTERSECTION OBSERVER ──
-const io = new IntersectionObserver((es) => {
-  es.forEach((e, i) => {
+// ── AOS (Animate On Scroll) ──
+const aoObs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
     if (e.isIntersecting) {
-      setTimeout(() => e.target.classList.add('vis'), i * 70);
-      io.unobserve(e.target);
+      setTimeout(() => e.target.classList.add('in'), i * 60);
+      aoObs.unobserve(e.target);
     }
   });
 }, { threshold: 0.12 });
-
-document.querySelectorAll('.rev, .bc, .ben').forEach(el => io.observe(el));
+document.querySelectorAll('.aos').forEach(el => aoObs.observe(el));
 
 // ── COUNT UP ──
-const co = new IntersectionObserver((es) => {
-  es.forEach(e => {
+const coObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
     if (!e.isIntersecting) return;
     const el = e.target, target = +el.dataset.to;
     let v = 0, step = target / 45;
@@ -607,17 +713,11 @@ const co = new IntersectionObserver((es) => {
       v = Math.min(v + step, target);
       el.textContent = Math.round(v) + '+';
       if (v >= target) clearInterval(t);
-    }, 28);
-    co.unobserve(el);
+    }, 25);
+    coObs.unobserve(el);
   });
 }, { threshold: 0.5 });
-
-document.querySelectorAll('[data-to]').forEach(el => co.observe(el));
-
-// ── NAVBAR COMPACT ON SCROLL ──
-window.addEventListener('scroll', () => {
-  document.getElementById('nav').style.padding = window.scrollY > 50 ? '10px 36px' : '16px 36px';
-}, { passive: true });
+document.querySelectorAll('[data-to]').forEach(el => coObs.observe(el));
 </script>
 </body>
 </html>
