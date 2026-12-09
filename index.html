@@ -7,7 +7,7 @@
 <meta name="description" content="18 aydan 13 yaşa kadar her çocuk için özel gelişim programları. Baby Gym, Cimnastik, Atletik Performans ve daha fazlası.">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#06112b">
+<meta name="theme-color" content="#f97316">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
@@ -86,7 +86,7 @@ svg  { display:block; }
 .hero {
   position:relative; min-height:100dvh;
   display:flex; align-items:center;
-  background:var(--navy); overflow:hidden;
+  background:linear-gradient(135deg,#faf8ff 0%,#f0f7ff 50%,#fff9f5 100%); overflow:hidden;
   padding:120px max(24px,env(safe-area-inset-left,0px)) 80px;
 }
 .hero-canvas {
@@ -95,12 +95,13 @@ svg  { display:block; }
 /* Geometric background shapes */
 .hero-orb {
   position:absolute; border-radius:50%;
-  background:radial-gradient(circle at 40% 40%, rgba(249,115,22,.35) 0%, transparent 60%);
+  background:radial-gradient(circle at 40% 40%, rgba(99,102,241,.18) 0%, transparent 60%);
 }
 .hero-orb-1 { width:600px; height:600px; right:-80px; top:-120px; animation:orb1 9s ease-in-out infinite alternate; }
-.hero-orb-2 { width:380px; height:380px; left:-60px; bottom:-60px; background:radial-gradient(circle, rgba(96,165,250,.18) 0%, transparent 60%); animation:orb2 11s ease-in-out infinite alternate; }
+.hero-orb-2 { width:380px; height:380px; left:-60px; bottom:-60px; background:radial-gradient(circle, rgba(20,184,166,.15) 0%, transparent 60%); animation:orb2 11s ease-in-out infinite alternate; }
+.hero-orb-3 { width:300px; height:300px; left:35%; top:-80px; background:radial-gradient(circle, rgba(249,115,22,.12) 0%, transparent 60%); animation:orb1 13s ease-in-out infinite alternate-reverse; }
 .hero-line {
-  position:absolute; background:rgba(255,255,255,.04); transform-origin:center;
+  position:absolute; background:rgba(0,0,0,.025); transform-origin:center;
 }
 .hero-line-1 { width:1px; height:400px; left:18%; top:0; transform:rotate(15deg); }
 .hero-line-2 { width:1px; height:300px; right:22%; bottom:0; transform:rotate(-8deg); }
@@ -115,21 +116,21 @@ svg  { display:block; }
 }
 .hero-eyebrow {
   display:inline-flex; align-items:center; gap:8px;
-  background:rgba(249,115,22,.12); color:#fb923c;
+  background:rgba(249,115,22,.08); color:var(--orange2);
   font-family:var(--ff-head); font-weight:700; font-size:12px; letter-spacing:.5px;
   padding:6px 14px; border-radius:100px; margin-bottom:22px;
-  border:1px solid rgba(249,115,22,.2);
+  border:1px solid rgba(249,115,22,.18);
 }
-.hero-eyebrow::before { content:""; width:5px; height:5px; border-radius:50%; background:#f97316; flex-shrink:0; }
+.hero-eyebrow::before { content:""; width:5px; height:5px; border-radius:50%; background:var(--orange); flex-shrink:0; }
 .hero-h1 {
   font-family:var(--ff-head); font-weight:800;
   font-size:clamp(38px,4.8vw,74px);
-  line-height:1.06; letter-spacing:-2px; color:#fff;
+  line-height:1.06; letter-spacing:-2px; color:var(--navy);
   margin-bottom:22px;
 }
 .hero-h1 em { font-style:normal; color:var(--orange); }
 .hero-desc {
-  font-size:17px; color:rgba(255,255,255,.5); line-height:1.75;
+  font-size:17px; color:var(--gray); line-height:1.75;
   font-weight:400; max-width:460px; margin-bottom:38px;
 }
 .hero-actions { display:flex; gap:12px; flex-wrap:wrap; }
@@ -144,12 +145,12 @@ svg  { display:block; }
 .btn-orange:hover { background:var(--orange2); transform:translateY(-2px); box-shadow:0 12px 32px rgba(249,115,22,.45); }
 .btn-ghost {
   display:inline-flex; align-items:center; gap:9px;
-  border:1.5px solid rgba(255,255,255,.18); color:rgba(255,255,255,.8);
+  border:1.5px solid var(--border); color:var(--navy);
   font-family:var(--ff-head); font-weight:600; font-size:15px;
   padding:14px 24px; border-radius:12px;
   transition:border-color .2s, background .2s;
 }
-.btn-ghost:hover { border-color:rgba(255,255,255,.4); background:rgba(255,255,255,.06); }
+.btn-ghost:hover { border-color:var(--orange); background:rgba(249,115,22,.04); }
 
 /* Hero visual */
 .hero-visual {
@@ -157,29 +158,29 @@ svg  { display:block; }
   position:relative;
 }
 .hero-card {
-  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1);
+  background:#fff; border:1px solid var(--border);
   border-radius:24px; padding:28px; width:100%; max-width:360px;
-  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  box-shadow:0 20px 60px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.04);
   position:relative;
   will-change: transform;
 }
 .hero-card-top {
   display:flex; align-items:center; gap:14px; margin-bottom:20px;
-  padding-bottom:18px; border-bottom:1px solid rgba(255,255,255,.08);
+  padding-bottom:18px; border-bottom:1px solid var(--border);
 }
 .hct-icon {
   width:48px; height:48px; border-radius:14px;
-  background:linear-gradient(135deg,rgba(249,115,22,.4),rgba(234,88,12,.6));
+  background:linear-gradient(135deg,var(--orange),var(--orange2));
   display:flex; align-items:center; justify-content:center; flex-shrink:0;
 }
-.hct-text .label { font-family:var(--ff-head); font-weight:800; font-size:15px; color:#fff; }
-.hct-text .sub { font-size:12px; color:rgba(255,255,255,.4); margin-top:2px; }
+.hct-text .label { font-family:var(--ff-head); font-weight:800; font-size:15px; color:var(--navy); }
+.hct-text .sub { font-size:12px; color:var(--gray); margin-top:2px; }
 .hero-age-row {
   display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;
 }
-.hero-age-row span { font-family:var(--ff-head); font-size:11px; font-weight:700; color:rgba(255,255,255,.35); }
+.hero-age-row span { font-family:var(--ff-head); font-size:11px; font-weight:700; color:rgba(0,0,0,.35); }
 .hero-age-track {
-  height:5px; background:rgba(255,255,255,.1); border-radius:100px; overflow:hidden; margin-bottom:20px;
+  height:5px; background:var(--border); border-radius:100px; overflow:hidden; margin-bottom:20px;
 }
 .hero-age-fill {
   height:100%; width:100%; border-radius:100px;
@@ -191,12 +192,12 @@ svg  { display:block; }
 .hero-prog-list { display:flex; flex-direction:column; gap:8px; }
 .hero-prog-item {
   display:flex; align-items:center; gap:10px;
-  background:rgba(255,255,255,.04); border-radius:10px; padding:10px 14px;
-  border:1px solid rgba(255,255,255,.06);
+  background:#f9fafb; border-radius:10px; padding:10px 14px;
+  border:1px solid var(--border);
 }
 .hpi-dot { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
-.hpi-name { font-family:var(--ff-head); font-weight:700; font-size:13px; color:rgba(255,255,255,.8); }
-.hpi-age  { font-size:11px; color:rgba(255,255,255,.3); margin-left:auto; font-weight:600; }
+.hpi-name { font-family:var(--ff-head); font-weight:700; font-size:13px; color:var(--navy); }
+.hpi-age  { font-size:11px; color:var(--gray); margin-left:auto; font-weight:600; }
 
 /* Hero floating badges */
 .hbadge {
@@ -213,7 +214,7 @@ svg  { display:block; }
   position:absolute; bottom:28px; left:50%; transform:translateX(-50%);
   display:flex; flex-direction:column; align-items:center; gap:5px;
   opacity:.3; animation:heroscroll 2.5s 2s ease-in-out infinite;
-  z-index:2; color:#fff;
+  z-index:2; color:var(--gray);
 }
 .hero-scroll span { font-size:9px; letter-spacing:3px; text-transform:uppercase; font-weight:700; }
 @keyframes heroscroll { 0%,100% { opacity:.3; transform:translateX(-50%) translateY(0); } 55% { opacity:.6; transform:translateX(-50%) translateY(8px); } }
@@ -533,6 +534,38 @@ footer {
 .foot-copy { font-size:11px; color:rgba(255,255,255,.2); font-weight:500; }
 
 /* ═══════════════════════════════════════════
+   JOURNEY SCENES
+═══════════════════════════════════════════ */
+.j-scene {
+  position:absolute; right:8%; top:50%;
+  transform:translateY(-50%) scale(.92);
+  width:260px; height:260px;
+  opacity:0; transition:opacity .5s, transform .5s;
+  pointer-events:none;
+}
+.j-scene.active {
+  opacity:1; transform:translateY(-50%) scale(1);
+}
+.j-scene svg { width:100%; height:100%; }
+@media(max-width:1000px){ .j-scene { display:none; } }
+
+/* ═══════════════════════════════════════════
+   DIAGONAL SECTION TRANSITIONS
+═══════════════════════════════════════════ */
+.branch-angled {
+  clip-path:polygon(0 4vw,100% 0,100% 100%,0 100%);
+  margin-top:-4vw; padding-top:calc(80px + 4vw);
+}
+.branch-angled-alt {
+  clip-path:polygon(0 0,100% 4vw,100% 100%,0 100%);
+  margin-top:-4vw; padding-top:calc(80px + 4vw);
+}
+@media(max-width:600px){
+  .branch-angled { clip-path:polygon(0 24px,100% 0,100% 100%,0 100%); margin-top:-24px; padding-top:calc(70px + 24px); }
+  .branch-angled-alt { clip-path:polygon(0 0,100% 24px,100% 100%,0 100%); margin-top:-24px; padding-top:calc(70px + 24px); }
+}
+
+/* ═══════════════════════════════════════════
    MOTION SAFETY
 ═══════════════════════════════════════════ */
 @media(prefers-reduced-motion:reduce) {
@@ -570,6 +603,7 @@ footer {
   <div class="hero-canvas" aria-hidden="true">
     <div class="hero-orb hero-orb-1"></div>
     <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
     <div class="hero-line hero-line-1"></div>
     <div class="hero-line hero-line-2"></div>
     <div class="hero-line hero-line-3"></div>
@@ -660,6 +694,246 @@ footer {
       <div class="j-dot" data-s="4" role="tab" aria-selected="false" tabindex="0"></div>
       <div class="j-dot" data-s="5" role="tab" aria-selected="false" tabindex="0"></div>
     </div>
+
+    <!-- Stage 0: 18-30 ay — baby reaching for hanging toy -->
+    <div class="j-scene active" id="js-0" aria-hidden="true">
+      <svg viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="js0-bg" cx="50%" cy="50%"><stop stop-color="#fce7f3" stop-opacity=".9"/><stop offset="1" stop-color="#fff1f2" stop-opacity=".4"/></radialGradient>
+          <linearGradient id="js0-g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fb7185"/><stop offset="1" stop-color="#f43f5e"/></linearGradient>
+        </defs>
+        <circle cx="130" cy="130" r="120" fill="url(#js0-bg)"/>
+        <!-- Hanging toy on string -->
+        <line x1="130" y1="20" x2="130" y2="65" stroke="#fda4af" stroke-width="2.5" stroke-dasharray="4 3"/>
+        <circle cx="130" cy="78" r="14" fill="#fb7185" opacity=".9"/>
+        <circle cx="130" cy="78" r="8" fill="none" stroke="#fff" stroke-width="2.5"/>
+        <!-- Star -->
+        <circle cx="168" cy="52" r="8" fill="#fecdd3"/>
+        <circle cx="94" cy="58" r="6" fill="#fda4af" opacity=".6"/>
+        <!-- Baby body (simple chubby figure sitting) -->
+        <!-- Torso -->
+        <ellipse cx="130" cy="175" rx="30" ry="24" fill="#fb7185" opacity=".85"/>
+        <!-- Head -->
+        <circle cx="130" cy="142" r="28" fill="#fda4af"/>
+        <!-- Face: eyes -->
+        <circle cx="122" cy="140" r="3.5" fill="#be123c"/>
+        <circle cx="138" cy="140" r="3.5" fill="#be123c"/>
+        <!-- Smile -->
+        <path d="M122 149 Q130 156 138 149" stroke="#be123c" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <!-- Chubby arms reaching up -->
+        <path d="M105 160 Q88 140 92 120" stroke="#fda4af" stroke-width="13" stroke-linecap="round"/>
+        <path d="M155 160 Q172 140 168 120" stroke="#fda4af" stroke-width="13" stroke-linecap="round"/>
+        <!-- Little hands -->
+        <circle cx="93" cy="116" r="8" fill="#fda4af"/>
+        <circle cx="167" cy="116" r="8" fill="#fda4af"/>
+        <!-- Legs sitting -->
+        <path d="M112 196 Q100 215 90 228" stroke="#fb7185" stroke-width="14" stroke-linecap="round"/>
+        <path d="M148 196 Q160 215 170 228" stroke="#fb7185" stroke-width="14" stroke-linecap="round"/>
+        <!-- Floor dots -->
+        <ellipse cx="130" cy="236" rx="45" ry="8" fill="#fecdd3" opacity=".5"/>
+        <!-- Sparkles -->
+        <path d="M56 90 L58 96 L64 90 L58 84Z" fill="#fda4af" opacity=".6"/>
+        <path d="M196 110 L198 115 L203 110 L198 105Z" fill="#fecdd3" opacity=".8"/>
+      </svg>
+    </div>
+
+    <!-- Stage 1: 3 yaş — child jumping off colorful block -->
+    <div class="j-scene" id="js-1" aria-hidden="true">
+      <svg viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="js1-bg" cx="50%" cy="50%"><stop stop-color="#dcfce7" stop-opacity=".9"/><stop offset="1" stop-color="#bbf7d0" stop-opacity=".4"/></radialGradient>
+          <linearGradient id="js1-g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4ade80"/><stop offset="1" stop-color="#15803d"/></linearGradient>
+        </defs>
+        <circle cx="130" cy="130" r="120" fill="url(#js1-bg)"/>
+        <!-- Colorful blocks stack -->
+        <rect x="80" y="192" width="100" height="30" rx="8" fill="#86efac"/>
+        <rect x="90" y="168" width="80" height="28" rx="7" fill="#4ade80"/>
+        <!-- Child mid-jump (above blocks, arms wide) -->
+        <!-- Shadow on block -->
+        <ellipse cx="130" cy="170" rx="30" ry="6" fill="#16a34a" opacity=".2"/>
+        <!-- Body -->
+        <path d="M130 115 Q130 140 130 158" stroke="url(#js1-g)" stroke-width="20" stroke-linecap="round"/>
+        <!-- Head -->
+        <circle cx="130" cy="100" r="24" fill="#4ade80"/>
+        <!-- Face -->
+        <circle cx="122" cy="97" r="3" fill="#15803d"/>
+        <circle cx="138" cy="97" r="3" fill="#15803d"/>
+        <path d="M123 106 Q130 112 137 106" stroke="#15803d" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <!-- Left arm wide out -->
+        <path d="M120 128 Q94 118 72 112" stroke="#16a34a" stroke-width="12" stroke-linecap="round"/>
+        <!-- Right arm wide out -->
+        <path d="M140 128 Q166 118 188 112" stroke="#16a34a" stroke-width="12" stroke-linecap="round"/>
+        <!-- Legs bent (jumping pose) -->
+        <path d="M124 157 Q110 170 100 185" stroke="url(#js1-g)" stroke-width="14" stroke-linecap="round"/>
+        <path d="M136 157 Q150 170 160 185" stroke="url(#js1-g)" stroke-width="14" stroke-linecap="round"/>
+        <!-- Motion lines from jump -->
+        <path d="M82 148 Q70 142 58 148" stroke="#86efac" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 4" opacity=".7"/>
+        <path d="M178 148 Q190 142 202 148" stroke="#86efac" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 4" opacity=".7"/>
+        <!-- Stars/sparkles -->
+        <circle cx="58" cy="80" r="6" fill="#bbf7d0" opacity=".8"/>
+        <circle cx="200" cy="90" r="8" fill="#86efac" opacity=".6"/>
+        <path d="M196 60 L198 66 L204 60 L198 54Z" fill="#4ade80" opacity=".5"/>
+      </svg>
+    </div>
+
+    <!-- Stage 2: 4-5 yaş — small gymnast cartwheel -->
+    <div class="j-scene" id="js-2" aria-hidden="true">
+      <svg viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="js2-bg" cx="50%" cy="50%"><stop stop-color="#dbeafe" stop-opacity=".9"/><stop offset="1" stop-color="#bfdbfe" stop-opacity=".4"/></radialGradient>
+          <linearGradient id="js2-g" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+        </defs>
+        <circle cx="130" cy="130" r="120" fill="url(#js2-bg)"/>
+        <!-- Cartwheel motion arc (dashed) -->
+        <path d="M60 200 Q70 100 130 80 Q190 60 200 160" stroke="#93c5fd" stroke-width="2" stroke-dasharray="6 4" fill="none" opacity=".6"/>
+        <!-- Figure in cartwheel — inverted, arms/legs spread like star -->
+        <!-- Center body (hips) -->
+        <ellipse cx="130" cy="130" rx="12" ry="10" fill="#3b82f6"/>
+        <!-- Left arm down-left (ground) -->
+        <path d="M122 136 Q96 148 72 158" stroke="url(#js2-g)" stroke-width="13" stroke-linecap="round"/>
+        <!-- Right arm up-right -->
+        <path d="M138 124 Q164 112 188 102" stroke="url(#js2-g)" stroke-width="13" stroke-linecap="round"/>
+        <!-- Left leg up-left -->
+        <path d="M120 124 Q96 100 78 80" stroke="#1d4ed8" stroke-width="13" stroke-linecap="round"/>
+        <!-- Right leg down-right -->
+        <path d="M140 136 Q164 158 182 178" stroke="#1d4ed8" stroke-width="13" stroke-linecap="round"/>
+        <!-- Head (top) -->
+        <circle cx="78" cy="78" r="20" fill="#60a5fa"/>
+        <!-- Face -->
+        <circle cx="72" cy="75" r="2.5" fill="#1d4ed8"/>
+        <circle cx="84" cy="75" r="2.5" fill="#1d4ed8"/>
+        <!-- Hands/feet dots -->
+        <circle cx="69" cy="161" r="8" fill="#93c5fd"/>
+        <circle cx="186" cy="98" r="8" fill="#93c5fd"/>
+        <circle cx="183" cy="181" r="7" fill="#bfdbfe"/>
+        <!-- Stars -->
+        <path d="M200 48 L202 54 L208 48 L202 42Z" fill="#bfdbfe" opacity=".8"/>
+        <circle cx="52" cy="110" r="5" fill="#93c5fd" opacity=".6"/>
+      </svg>
+    </div>
+
+    <!-- Stage 3: 6-8 yaş — runner in full stride -->
+    <div class="j-scene" id="js-3" aria-hidden="true">
+      <svg viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="js3-bg" cx="50%" cy="50%"><stop stop-color="#fff7ed" stop-opacity=".9"/><stop offset="1" stop-color="#fed7aa" stop-opacity=".4"/></radialGradient>
+          <linearGradient id="js3-g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fb923c"/><stop offset="1" stop-color="#c2410c"/></linearGradient>
+        </defs>
+        <circle cx="130" cy="130" r="120" fill="url(#js3-bg)"/>
+        <!-- Speed lines behind runner -->
+        <path d="M20 100 Q50 97 75 102" stroke="#fdba74" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 4" opacity=".8"/>
+        <path d="M14 120 Q46 116 72 122" stroke="#fdba74" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 5" opacity=".6"/>
+        <path d="M22 140 Q52 136 76 142" stroke="#fdba74" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 5" opacity=".5"/>
+        <!-- Running figure mid-stride -->
+        <!-- Back leg extended -->
+        <path d="M142 178 Q162 198 178 218" stroke="url(#js3-g)" stroke-width="16" stroke-linecap="round"/>
+        <!-- Front leg forward/bent -->
+        <path d="M128 175 Q110 198 95 215" stroke="url(#js3-g)" stroke-width="16" stroke-linecap="round"/>
+        <!-- Body -->
+        <path d="M130 118 Q132 148 136 172" stroke="url(#js3-g)" stroke-width="20" stroke-linecap="round"/>
+        <!-- Head -->
+        <circle cx="128" cy="100" r="24" fill="#fb923c"/>
+        <!-- Face: focused -->
+        <circle cx="121" cy="97" r="3" fill="#7c2d12"/>
+        <circle cx="135" cy="97" r="3" fill="#7c2d12"/>
+        <path d="M120 103 Q128 108 136 103" stroke="#7c2d12" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <!-- Right arm back (up) -->
+        <path d="M136 140 Q162 128 182 118" stroke="#c2410c" stroke-width="12" stroke-linecap="round"/>
+        <!-- Left arm forward -->
+        <path d="M124 136 Q100 148 80 158" stroke="#c2410c" stroke-width="12" stroke-linecap="round"/>
+        <!-- Ground shadow -->
+        <ellipse cx="140" cy="224" rx="40" ry="7" fill="#fdba74" opacity=".4"/>
+        <!-- Track marks -->
+        <ellipse cx="92" cy="220" rx="8" ry="4" fill="#fdba74" opacity=".5" transform="rotate(-10,92,220)"/>
+        <!-- Speed rings -->
+        <circle cx="130" cy="130" r="90" fill="none" stroke="rgba(249,115,22,.07)" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <!-- Stage 4: 9-11 yaş — athlete arms raised in victory -->
+    <div class="j-scene" id="js-4" aria-hidden="true">
+      <svg viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="js4-bg" cx="50%" cy="50%"><stop stop-color="#faf5ff" stop-opacity=".9"/><stop offset="1" stop-color="#e9d5ff" stop-opacity=".4"/></radialGradient>
+          <linearGradient id="js4-g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#7e22ce"/></linearGradient>
+        </defs>
+        <circle cx="130" cy="130" r="120" fill="url(#js4-bg)"/>
+        <!-- Victory burst lines -->
+        <line x1="130" y1="80" x2="130" y2="38" stroke="#e9d5ff" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="156" y1="88" x2="176" y2="52" stroke="#e9d5ff" stroke-width="2" stroke-linecap="round"/>
+        <line x1="104" y1="88" x2="84" y2="52" stroke="#e9d5ff" stroke-width="2" stroke-linecap="round"/>
+        <line x1="170" y1="108" x2="208" y2="96" stroke="#e9d5ff" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="90" y1="108" x2="52" y2="96" stroke="#e9d5ff" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Figure: arms wide up in V shape -->
+        <!-- Body -->
+        <path d="M130 148 Q130 170 130 190" stroke="url(#js4-g)" stroke-width="20" stroke-linecap="round"/>
+        <!-- Hips -->
+        <ellipse cx="130" cy="192" rx="16" ry="10" fill="#a855f7"/>
+        <!-- Legs -->
+        <path d="M120 198 Q110 218 104 236" stroke="url(#js4-g)" stroke-width="14" stroke-linecap="round"/>
+        <path d="M140 198 Q150 218 156 236" stroke="url(#js4-g)" stroke-width="14" stroke-linecap="round"/>
+        <!-- Head -->
+        <circle cx="130" cy="118" r="26" fill="#c084fc"/>
+        <!-- Big smile -->
+        <circle cx="122" cy="114" r="3.5" fill="#581c87"/>
+        <circle cx="138" cy="114" r="3.5" fill="#581c87"/>
+        <path d="M120 124 Q130 132 140 124" stroke="#581c87" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <!-- Left arm raised V -->
+        <path d="M114 136 Q88 110 68 86" stroke="#9333ea" stroke-width="13" stroke-linecap="round"/>
+        <!-- Right arm raised V -->
+        <path d="M146 136 Q172 110 192 86" stroke="#9333ea" stroke-width="13" stroke-linecap="round"/>
+        <!-- Stars/confetti -->
+        <circle cx="58" cy="72" r="6" fill="#e9d5ff" opacity=".9"/>
+        <circle cx="200" cy="68" r="8" fill="#c084fc" opacity=".6"/>
+        <path d="M196 48 L198.5 54 L205 48 L198.5 42Z" fill="#a855f7" opacity=".7"/>
+        <path d="M52 48 L54.5 54 L61 48 L54.5 42Z" fill="#c084fc" opacity=".7"/>
+        <!-- Ground -->
+        <ellipse cx="130" cy="240" rx="38" ry="6" fill="#e9d5ff" opacity=".4"/>
+      </svg>
+    </div>
+
+    <!-- Stage 5: 12-13 yaş — powerful silhouette on dark stage -->
+    <div class="j-scene" id="js-5" aria-hidden="true">
+      <svg viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="js5-glow" cx="50%" cy="40%"><stop stop-color="rgba(249,115,22,.5)"/><stop offset="1" stop-color="transparent"/></radialGradient>
+          <linearGradient id="js5-g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fb923c"/><stop offset="1" stop-color="#06112b"/></linearGradient>
+        </defs>
+        <!-- Dark circle background -->
+        <circle cx="130" cy="130" r="120" fill="#0f172a"/>
+        <!-- Orange glow spotlight from above -->
+        <ellipse cx="130" cy="80" rx="80" ry="60" fill="url(#js5-glow)" opacity=".6"/>
+        <!-- Champion figure: standing tall, fists at sides, chest out -->
+        <!-- Legs -->
+        <path d="M118 200 Q112 220 106 240" stroke="#fb923c" stroke-width="16" stroke-linecap="round"/>
+        <path d="M142 200 Q148 220 154 240" stroke="#fb923c" stroke-width="16" stroke-linecap="round"/>
+        <!-- Body -->
+        <path d="M130 150 Q130 175 130 200" stroke="#fb923c" stroke-width="22" stroke-linecap="round"/>
+        <!-- Broad chest/shoulders -->
+        <path d="M108 158 Q130 148 152 158" stroke="#fb923c" stroke-width="18" stroke-linecap="round"/>
+        <!-- Head -->
+        <circle cx="130" cy="120" r="26" fill="#fb923c"/>
+        <!-- Strong jaw / determined face -->
+        <circle cx="122" cy="116" r="3" fill="#7c2d12"/>
+        <circle cx="138" cy="116" r="3" fill="#7c2d12"/>
+        <path d="M122 125 Q130 130 138 125" stroke="#7c2d12" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <!-- Left arm at side (slight out, fist) -->
+        <path d="M108 162 Q88 172 72 182" stroke="#ea580c" stroke-width="13" stroke-linecap="round"/>
+        <circle cx="68" cy="184" r="9" fill="#f97316"/>
+        <!-- Right arm at side -->
+        <path d="M152 162 Q172 172 188 182" stroke="#ea580c" stroke-width="13" stroke-linecap="round"/>
+        <circle cx="192" cy="184" r="9" fill="#f97316"/>
+        <!-- Gold star above head -->
+        <path d="M130 42 L133 52 L143 52 L136 58 L138 68 L130 62 L122 68 L124 58 L117 52 L127 52Z" fill="#facc15" opacity=".9"/>
+        <!-- Floor glow -->
+        <ellipse cx="130" cy="244" rx="50" ry="8" fill="rgba(249,115,22,.2)"/>
+        <!-- Ambient particles -->
+        <circle cx="58" cy="96" r="3" fill="rgba(249,115,22,.4)"/>
+        <circle cx="204" cy="104" r="4" fill="rgba(249,115,22,.35)"/>
+        <circle cx="72" cy="168" r="2" fill="rgba(249,115,22,.3)"/>
+        <circle cx="192" cy="148" r="3" fill="rgba(249,115,22,.3)"/>
+      </svg>
+    </div>
   </div>
 </div>
 
@@ -739,7 +1013,7 @@ footer {
 </section>
 
 <!-- ═══ BRANCH: HAREKET EĞİTİMİ ═══ -->
-<section class="branch b-hareket flip" id="b-hareket" aria-label="Hareket Eğitimi programı">
+<section class="branch b-hareket flip branch-angled" id="b-hareket" aria-label="Hareket Eğitimi programı">
   <div class="branch-inner">
     <div class="branch-left-wrap">
       <div class="branch-tag">Hareket Eğitimi</div>
@@ -792,7 +1066,7 @@ footer {
 </section>
 
 <!-- ═══ BRANCH: CİMNASTİK ═══ -->
-<section class="branch b-cim" id="b-cim" aria-label="Cimnastik programı">
+<section class="branch b-cim branch-angled-alt" id="b-cim" aria-label="Cimnastik programı">
   <div class="branch-inner">
     <div class="branch-left-wrap">
       <div class="branch-tag">Cimnastik</div>
@@ -850,7 +1124,7 @@ footer {
 </section>
 
 <!-- ═══ BRANCH: ATLETİK PERFORMANS ═══ -->
-<section class="branch b-atletik flip" id="b-atletik" aria-label="Atletik Performans programı">
+<section class="branch b-atletik flip branch-angled" id="b-atletik" aria-label="Atletik Performans programı">
   <div class="branch-inner">
     <div class="branch-left-wrap">
       <div class="branch-tag">Atletik Performans</div>
@@ -908,7 +1182,7 @@ footer {
 </section>
 
 <!-- ═══ BRANCH: ÇOCUK FİTNESS ═══ -->
-<section class="branch b-fitness" id="b-fitness" aria-label="Çocuk Fitness programı">
+<section class="branch b-fitness branch-angled-alt" id="b-fitness" aria-label="Çocuk Fitness programı">
   <div class="branch-inner">
     <div class="branch-left-wrap">
       <div class="branch-tag">Çocuk Fitness</div>
@@ -966,7 +1240,7 @@ footer {
 </section>
 
 <!-- ═══ BRANCH: KİCK BOKS ═══ -->
-<section class="branch b-kick flip" id="b-kick" aria-label="Kick Boks programı">
+<section class="branch b-kick flip branch-angled" id="b-kick" aria-label="Kick Boks programı">
   <div class="branch-inner">
     <div class="branch-left-wrap">
       <div class="branch-tag">Kick Boks</div>
@@ -1023,7 +1297,7 @@ footer {
 </section>
 
 <!-- ═══ BRANCH: REFORMER PİLATES ═══ -->
-<section class="branch b-pilates" id="b-pilates" aria-label="Reformer Pilates programı">
+<section class="branch b-pilates branch-angled-alt" id="b-pilates" aria-label="Reformer Pilates programı">
   <div class="branch-inner">
     <div class="branch-left-wrap">
       <div class="branch-tag">Reformer Pilates</div>
@@ -1274,6 +1548,9 @@ function setStage(i) {
     el.classList.toggle('active', idx === i);
     el.setAttribute('aria-selected', String(idx === i));
   });
+
+  /* Scenes */
+  document.querySelectorAll('.j-scene').forEach((sc, idx) => sc.classList.toggle('active', idx === i));
 }
 
 setStage(0);
