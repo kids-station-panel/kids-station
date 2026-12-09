@@ -1,4 +1,4 @@
-const CACHE = "ks-v122";
+const CACHE = "ks-v123";
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c =>
     Promise.all([c.add("/"), c.add("/panel.html")]).catch(() => {})
@@ -19,11 +19,9 @@ self.addEventListener("fetch", e => {
   }
   if (e.request.mode === "navigate") {
     // Panel routes → panel.html, everything else → landing (/)
-    if (url.pathname.startsWith('/panel')) {
-      e.respondWith(caches.match("/panel.html").then(r => r || fetch(e.request)));
-    } else if (url.pathname.startsWith('/basvuru') || url.pathname.startsWith('/api')) {
-      // Let these pass through to the network — do NOT serve from SW cache
-      e.respondWith(fetch(e.request));
+    if (url.pathname.startsWith('/panel') || url.pathname.startsWith('/basvuru')) {
+      // Both panel and basvuru (public registration form) → panel.html React app
+      e.respondWith(caches.match("/panel.html").then(r => r || fetch("/panel.html")));
     } else {
       e.respondWith(caches.match("/").then(r => r || fetch(e.request)));
     }

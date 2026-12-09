@@ -12,6 +12,12 @@
       "app.js",
       "build.sh",
       ".babelrc"
+    ],
+    "rewrites": [
+      { "source": "/basvuru", "destination": "/panel.html" },
+      { "source": "/basvuru/**", "destination": "/panel.html" },
+      { "source": "/panel", "destination": "/panel.html" },
+      { "source": "/panel/**", "destination": "/panel.html" }
     ]
   }
 }
