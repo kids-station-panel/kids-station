@@ -1,698 +1,1132 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Kids Station Ataşehir</title>
-  <meta name="description" content="18 aydan 13 yaşa kadar her çocuk için özel spor programları. Ataşehir'in en sevilen çocuk spor merkezi.">
-  <link rel="manifest" href="manifest.json">
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900;1000&display=swap" rel="stylesheet">
-  <style>
-    /* ── TOKENS ── */
-    :root {
-      --orange: #f97316;
-      --orange-dark: #ea580c;
-      --orange-light: #fff7ed;
-      --orange-mid: #fed7aa;
-      --navy: #0f172a;
-      --ink: #1a1a1a;
-      --muted: #71717a;
-      --border: #e4e4e7;
-      --white: #ffffff;
-      --cream: #fafaf8;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Kids Station Ataşehir</title>
+<meta name="description" content="18 aydan 13 yaşa kadar her çocuk için özel gelişim programları. Baby Gym, Cimnastik, Atletik Performans ve daha fazlası.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#06112b">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<style>
+/* ═══════════════════════════════════════════
+   TOKENS & RESET
+═══════════════════════════════════════════ */
+:root {
+  --navy:    #06112b;
+  --navy2:   #0f172a;
+  --navy3:   #1e293b;
+  --orange:  #f97316;
+  --orange2: #ea580c;
+  --orange3: #fed7aa;
+  --white:   #ffffff;
+  --cream:   #faf9f6;
+  --ink:     #111827;
+  --gray:    #6b7280;
+  --border:  #e5e7eb;
+  --ff-head: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --ff-body: 'Inter', system-ui, sans-serif;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; -webkit-font-smoothing:antialiased; }
+body { font-family:var(--ff-body); background:var(--white); color:var(--ink); overflow-x:hidden; }
+img  { max-width:100%; display:block; }
+a    { text-decoration:none; }
+svg  { display:block; }
 
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Nunito', sans-serif; background: var(--white); color: var(--ink); overflow-x: hidden; }
+/* ═══════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════ */
+#nav {
+  position:fixed; inset:0 0 auto 0; z-index:200;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:22px max(24px,env(safe-area-inset-left,0px)) 22px max(24px,env(safe-area-inset-right,0px));
+  transition:padding .4s, background .4s, box-shadow .4s;
+}
+#nav.scrolled {
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+  padding-block:14px;
+  box-shadow:0 1px 0 rgba(0,0,0,.07);
+}
+.nav-brand { display:flex; align-items:center; gap:11px; }
+.nav-brand img {
+  width:36px; height:36px; border-radius:9px;
+  background:#fff; padding:3px; object-fit:contain;
+  box-shadow:0 2px 12px rgba(0,0,0,.18);
+}
+.nav-brand-text .name { font-family:var(--ff-head); font-weight:800; font-size:14px; color:var(--navy); line-height:1; }
+.nav-brand-text .sub  { font-size:10px; font-weight:600; color:var(--gray); margin-top:2px; }
+.nav-right { display:flex; align-items:center; gap:8px; }
+.nav-wa {
+  display:inline-flex; align-items:center; gap:7px;
+  background:#22c55e; color:#fff;
+  font-family:var(--ff-head); font-weight:700; font-size:13px;
+  padding:9px 18px; border-radius:100px;
+  transition:background .2s, transform .2s, box-shadow .2s;
+}
+.nav-wa:hover { background:#16a34a; transform:translateY(-2px); box-shadow:0 8px 20px rgba(34,197,94,.3); }
+.nav-staff {
+  display:inline-flex; align-items:center; gap:5px;
+  font-size:11px; font-weight:600; color:#bbb;
+  padding:8px 13px; border-radius:100px;
+  border:1px solid #eee;
+  transition:color .2s, border-color .2s;
+}
+.nav-staff:hover { color:#888; border-color:#ddd; }
+.nav-wa-text { display:none; }
+@media(min-width:600px){ .nav-wa-text { display:inline; } }
 
-    /* ── NAV ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 20px 48px;
-      transition: all 0.4s;
-    }
-    nav.scrolled {
-      background: rgba(255,255,255,0.95);
-      backdrop-filter: blur(20px);
-      padding: 14px 48px;
-      box-shadow: 0 1px 0 rgba(0,0,0,0.07);
-    }
-    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-    .nav-logo img {
-      width: 38px; height: 38px; border-radius: 10px;
-      object-fit: contain; background: white; padding: 3px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
-    }
-    .nav-logo-text { line-height: 1.2; }
-    .nav-logo-name { font-weight: 900; font-size: 14px; color: var(--navy); }
-    .nav-logo-sub { font-size: 10px; color: var(--muted); font-weight: 700; }
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
-    .btn-wa {
-      display: inline-flex; align-items: center; gap: 7px;
-      background: #22c55e; color: white;
-      padding: 10px 20px; border-radius: 100px;
-      font-weight: 800; font-size: 13px; text-decoration: none;
-      transition: all 0.2s;
-    }
-    .btn-wa:hover { background: #16a34a; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(34,197,94,0.35); }
-    .btn-staff {
-      display: inline-flex; align-items: center; gap: 5px;
-      color: #ccc; font-size: 11px; font-weight: 700; text-decoration: none;
-      padding: 9px 14px; border-radius: 100px;
-      border: 1px solid #eee; transition: all 0.2s;
-    }
-    .btn-staff:hover { color: #888; border-color: #ddd; }
-    @media(max-width:600px) {
-      nav, nav.scrolled { padding: 14px 20px; }
-      .btn-wa span { display: none; }
-    }
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+.hero {
+  position:relative; min-height:100dvh;
+  display:flex; align-items:center;
+  background:var(--navy); overflow:hidden;
+  padding:120px max(24px,env(safe-area-inset-left,0px)) 80px;
+}
+.hero-canvas {
+  position:absolute; inset:0; pointer-events:none; z-index:0;
+}
+/* Geometric background shapes */
+.hero-orb {
+  position:absolute; border-radius:50%;
+  background:radial-gradient(circle at 40% 40%, rgba(249,115,22,.35) 0%, transparent 60%);
+}
+.hero-orb-1 { width:600px; height:600px; right:-80px; top:-120px; animation:orb1 9s ease-in-out infinite alternate; }
+.hero-orb-2 { width:380px; height:380px; left:-60px; bottom:-60px; background:radial-gradient(circle, rgba(96,165,250,.18) 0%, transparent 60%); animation:orb2 11s ease-in-out infinite alternate; }
+.hero-line {
+  position:absolute; background:rgba(255,255,255,.04); transform-origin:center;
+}
+.hero-line-1 { width:1px; height:400px; left:18%; top:0; transform:rotate(15deg); }
+.hero-line-2 { width:1px; height:300px; right:22%; bottom:0; transform:rotate(-8deg); }
+.hero-line-3 { width:300px; height:1px; right:0; top:38%; }
+@keyframes orb1 { to { transform:scale(1.2) translate(-30px,40px); } }
+@keyframes orb2 { to { transform:scale(1.3) translate(20px,-30px); } }
 
-    /* ── HERO ── */
-    .hero {
-      min-height: 100vh; display: flex; align-items: center;
-      background: var(--white); position: relative; overflow: hidden;
-      padding: 100px 48px 60px;
-    }
-    .hero-blob {
-      position: absolute; border-radius: 50%; pointer-events: none;
-      animation: blobanim 8s ease-in-out infinite alternate;
-    }
-    .hero-blob-1 {
-      width: 600px; height: 600px;
-      background: radial-gradient(circle, #fed7aa 0%, transparent 70%);
-      right: -100px; top: -100px; opacity: 0.6;
-    }
-    .hero-blob-2 {
-      width: 400px; height: 400px;
-      background: radial-gradient(circle, #fef3c7 0%, transparent 70%);
-      right: 200px; bottom: -60px; opacity: 0.5;
-      animation-delay: -4s;
-    }
-    @keyframes blobanim {
-      0% { transform: scale(1) translate(0,0); }
-      100% { transform: scale(1.15) translate(20px,30px); }
-    }
-    .hero-inner {
-      max-width: 1200px; margin: 0 auto; width: 100%;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
-      position: relative; z-index: 2;
-    }
-    .hero-eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--orange-light); color: var(--orange-dark);
-      padding: 6px 14px; border-radius: 100px;
-      font-size: 12px; font-weight: 800; letter-spacing: 0.5px;
-      margin-bottom: 20px;
-    }
-    .hero-eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
-    .hero-title {
-      font-size: clamp(36px, 4.5vw, 68px); font-weight: 900;
-      line-height: 1.08; letter-spacing: -1.5px; color: var(--navy);
-      margin-bottom: 20px;
-    }
-    .hero-title em { font-style: normal; color: var(--orange); }
-    .hero-desc {
-      font-size: 17px; color: var(--muted); line-height: 1.75;
-      max-width: 440px; margin-bottom: 36px; font-weight: 600;
-    }
-    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--orange); color: white;
-      padding: 15px 30px; border-radius: 100px;
-      font-weight: 900; font-size: 15px; text-decoration: none;
-      transition: all 0.2s; box-shadow: 0 8px 24px rgba(249,115,22,0.3);
-    }
-    .btn-primary:hover { background: var(--orange-dark); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(249,115,22,0.4); }
-    .btn-outline {
-      display: inline-flex; align-items: center; gap: 8px;
-      border: 2px solid var(--border); color: var(--ink);
-      padding: 13px 26px; border-radius: 100px;
-      font-weight: 800; font-size: 15px; text-decoration: none;
-      transition: all 0.2s;
-    }
-    .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
-    .hero-visual {
-      display: flex; align-items: center; justify-content: center;
-      position: relative;
-    }
-    /* Character card */
-    .char-card {
-      background: white; border-radius: 28px; padding: 36px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.04);
-      max-width: 340px; width: 100%; position: relative;
-    }
-    .char-top {
-      display: flex; align-items: center; gap: 14px; margin-bottom: 24px;
-    }
-    .char-avatar {
-      width: 56px; height: 56px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--orange), var(--orange-dark));
-      display: flex; align-items: center; justify-content: center;
-      font-size: 26px; flex-shrink: 0;
-    }
-    .char-info h3 { font-size: 16px; font-weight: 900; color: var(--navy); }
-    .char-info p { font-size: 12px; color: var(--muted); font-weight: 700; margin-top: 2px; }
-    .char-age-bar {
-      background: var(--cream); border-radius: 16px; padding: 16px;
-      margin-bottom: 16px;
-    }
-    .char-age-label { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
-    .char-age-track {
-      display: flex; align-items: center; gap: 0;
-      height: 8px; border-radius: 100px; background: #e5e7eb;
-      position: relative; overflow: hidden;
-    }
-    .char-age-fill {
-      height: 100%; border-radius: 100px;
-      background: linear-gradient(90deg, #fbbf24, var(--orange), var(--orange-dark));
-      animation: agegrow 2s ease-out both;
-    }
-    @keyframes agegrow { from { width: 0%; } }
-    .char-tags { display: flex; gap: 6px; flex-wrap: wrap; }
-    .char-tag {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 6px 12px; border-radius: 100px;
-      font-size: 12px; font-weight: 800;
-    }
-    .char-tag.orange { background: var(--orange-light); color: var(--orange-dark); }
-    .char-tag.green { background: #f0fdf4; color: #16a34a; }
-    .char-tag.blue { background: #eff6ff; color: #2563eb; }
-    .hero-floating-badge {
-      position: absolute; background: white; border-radius: 16px;
-      padding: 10px 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.1);
-      font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 8px;
-    }
-    .hfb-1 { top: -16px; right: -16px; color: var(--orange-dark); }
-    .hfb-2 { bottom: 20px; left: -16px; color: #16a34a; }
+.hero-inner {
+  max-width:1200px; margin:0 auto; width:100%;
+  display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;
+  position:relative; z-index:2;
+}
+.hero-eyebrow {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(249,115,22,.12); color:#fb923c;
+  font-family:var(--ff-head); font-weight:700; font-size:12px; letter-spacing:.5px;
+  padding:6px 14px; border-radius:100px; margin-bottom:22px;
+  border:1px solid rgba(249,115,22,.2);
+}
+.hero-eyebrow::before { content:""; width:5px; height:5px; border-radius:50%; background:#f97316; flex-shrink:0; }
+.hero-h1 {
+  font-family:var(--ff-head); font-weight:800;
+  font-size:clamp(38px,4.8vw,74px);
+  line-height:1.06; letter-spacing:-2px; color:#fff;
+  margin-bottom:22px;
+}
+.hero-h1 em { font-style:normal; color:var(--orange); }
+.hero-desc {
+  font-size:17px; color:rgba(255,255,255,.5); line-height:1.75;
+  font-weight:400; max-width:460px; margin-bottom:38px;
+}
+.hero-actions { display:flex; gap:12px; flex-wrap:wrap; }
+.btn-orange {
+  display:inline-flex; align-items:center; gap:9px;
+  background:var(--orange); color:#fff;
+  font-family:var(--ff-head); font-weight:700; font-size:15px;
+  padding:14px 28px; border-radius:12px;
+  transition:background .2s, transform .2s, box-shadow .2s;
+  box-shadow:0 8px 24px rgba(249,115,22,.35);
+}
+.btn-orange:hover { background:var(--orange2); transform:translateY(-2px); box-shadow:0 12px 32px rgba(249,115,22,.45); }
+.btn-ghost {
+  display:inline-flex; align-items:center; gap:9px;
+  border:1.5px solid rgba(255,255,255,.18); color:rgba(255,255,255,.8);
+  font-family:var(--ff-head); font-weight:600; font-size:15px;
+  padding:14px 24px; border-radius:12px;
+  transition:border-color .2s, background .2s;
+}
+.btn-ghost:hover { border-color:rgba(255,255,255,.4); background:rgba(255,255,255,.06); }
 
-    @media(max-width:900px) {
-      .hero { padding: 100px 24px 60px; }
-      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
-      .hero-visual { order: -1; }
-      .char-card { max-width: 100%; }
-    }
+/* Hero visual */
+.hero-visual {
+  display:flex; justify-content:center; align-items:center;
+  position:relative;
+}
+.hero-card {
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1);
+  border-radius:24px; padding:28px; width:100%; max-width:360px;
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  position:relative;
+  will-change: transform;
+}
+.hero-card-top {
+  display:flex; align-items:center; gap:14px; margin-bottom:20px;
+  padding-bottom:18px; border-bottom:1px solid rgba(255,255,255,.08);
+}
+.hct-icon {
+  width:48px; height:48px; border-radius:14px;
+  background:linear-gradient(135deg,rgba(249,115,22,.4),rgba(234,88,12,.6));
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.hct-text .label { font-family:var(--ff-head); font-weight:800; font-size:15px; color:#fff; }
+.hct-text .sub { font-size:12px; color:rgba(255,255,255,.4); margin-top:2px; }
+.hero-age-row {
+  display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;
+}
+.hero-age-row span { font-family:var(--ff-head); font-size:11px; font-weight:700; color:rgba(255,255,255,.35); }
+.hero-age-track {
+  height:5px; background:rgba(255,255,255,.1); border-radius:100px; overflow:hidden; margin-bottom:20px;
+}
+.hero-age-fill {
+  height:100%; width:100%; border-radius:100px;
+  background:linear-gradient(90deg,#fbbf24,#f97316,#ea580c);
+  animation:agefill 1.8s .5s cubic-bezier(.16,1,.3,1) both;
+  transform-origin:left;
+}
+@keyframes agefill { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+.hero-prog-list { display:flex; flex-direction:column; gap:8px; }
+.hero-prog-item {
+  display:flex; align-items:center; gap:10px;
+  background:rgba(255,255,255,.04); border-radius:10px; padding:10px 14px;
+  border:1px solid rgba(255,255,255,.06);
+}
+.hpi-dot { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+.hpi-name { font-family:var(--ff-head); font-weight:700; font-size:13px; color:rgba(255,255,255,.8); }
+.hpi-age  { font-size:11px; color:rgba(255,255,255,.3); margin-left:auto; font-weight:600; }
 
-    /* ── STATS RIBBON ── */
-    .stats-ribbon {
-      background: var(--navy); color: white;
-      display: flex; justify-content: center; flex-wrap: wrap;
-    }
-    .stat-cell {
-      flex: 1; min-width: 130px; padding: 28px 20px; text-align: center;
-      border-right: 1px solid rgba(255,255,255,0.08);
-    }
-    .stat-cell:last-child { border-right: none; }
-    .stat-n { display: block; font-size: 38px; font-weight: 900; color: var(--orange); }
-    .stat-l { font-size: 11px; color: rgba(255,255,255,0.4); font-weight: 700; margin-top: 4px; letter-spacing: 0.5px; text-transform: uppercase; }
+/* Hero floating badges */
+.hbadge {
+  position:absolute; display:flex; align-items:center; gap:8px;
+  background:rgba(255,255,255,.95); border-radius:12px; padding:9px 14px;
+  box-shadow:0 12px 36px rgba(0,0,0,.2); font-family:var(--ff-head); font-size:13px; font-weight:800;
+}
+.hbadge svg { flex-shrink:0; }
+.hbadge-1 { right:-18px; top:-18px; color:#059669; }
+.hbadge-2 { left:-18px; bottom:40px; color:var(--orange2); }
 
-    /* ── AGE PYRAMID ── */
-    .age-section {
-      background: var(--cream); padding: 100px 48px;
-    }
-    .age-inner { max-width: 900px; margin: 0 auto; }
-    .section-eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--orange-light); color: var(--orange-dark);
-      padding: 6px 14px; border-radius: 100px;
-      font-size: 11px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-    .section-title { font-size: clamp(28px, 3.5vw, 48px); font-weight: 900; letter-spacing: -1px; line-height: 1.1; color: var(--navy); margin-bottom: 10px; }
-    .section-desc { font-size: 16px; color: var(--muted); font-weight: 600; line-height: 1.65; margin-bottom: 60px; max-width: 540px; }
+/* hero scroll down hint */
+.hero-scroll {
+  position:absolute; bottom:28px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:5px;
+  opacity:.3; animation:heroscroll 2.5s 2s ease-in-out infinite;
+  z-index:2; color:#fff;
+}
+.hero-scroll span { font-size:9px; letter-spacing:3px; text-transform:uppercase; font-weight:700; }
+@keyframes heroscroll { 0%,100% { opacity:.3; transform:translateX(-50%) translateY(0); } 55% { opacity:.6; transform:translateX(-50%) translateY(8px); } }
 
-    .pyramid { display: flex; flex-direction: column; gap: 0; position: relative; }
-    .pyramid::before {
-      content: ""; position: absolute; left: 70px; top: 0; bottom: 0;
-      width: 2px; background: linear-gradient(to bottom, var(--orange-mid), var(--border));
-    }
-    .pyramid-row {
-      display: flex; align-items: flex-start; gap: 24px;
-      padding: 20px 0; position: relative;
-      opacity: 0; transform: translateX(-20px);
-      transition: opacity 0.5s, transform 0.5s;
-    }
-    .pyramid-row.in { opacity: 1; transform: none; }
-    .age-node {
-      width: 70px; flex-shrink: 0;
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
-      position: relative; z-index: 2;
-    }
-    .age-dot {
-      width: 14px; height: 14px; border-radius: 50%;
-      background: var(--orange); border: 3px solid white;
-      box-shadow: 0 0 0 2px var(--orange);
-      flex-shrink: 0;
-    }
-    .age-label {
-      font-size: 11px; font-weight: 900; color: var(--navy);
-      text-align: center; line-height: 1.2;
-    }
-    .age-programs { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 1px; }
-    .prog-chip {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 8px 14px; border-radius: 100px;
-      font-size: 13px; font-weight: 800;
-      border: 2px solid;
-      transition: transform 0.15s;
-    }
-    .prog-chip:hover { transform: scale(1.04); }
-    .prog-chip.c-baby    { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
-    .prog-chip.c-hareket { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
-    .prog-chip.c-cim     { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
-    .prog-chip.c-atletik { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
-    .prog-chip.c-fitness { background: #fdf4ff; color: #7e22ce; border-color: #e9d5ff; }
-    .prog-chip.c-kick    { background: #fefce8; color: #a16207; border-color: #fef08a; }
-    .prog-chip.c-pilates { background: #f0fdfa; color: #0f766e; border-color: #99f6e4; }
-    .prog-chip .pill-icon { font-size: 15px; }
-    .chip-note {
-      font-size: 10px; font-weight: 700; opacity: 0.65;
-      background: rgba(0,0,0,0.06); padding: 1px 6px; border-radius: 100px;
-    }
-    .pyramid-divider {
-      border: none; border-top: 1px dashed var(--border);
-      margin: 0; opacity: 0.6;
-    }
+@media(max-width:900px) {
+  .hero-inner { grid-template-columns:1fr; gap:40px; }
+  .hero-visual { order:-1; }
+  .hero-card { max-width:100%; }
+  .hbadge { display:none; }
+}
+@media(max-width:600px) {
+  .hero { padding:100px 20px 60px; }
+}
 
-    @media(max-width:600px) {
-      .age-section { padding: 70px 20px; }
-      .pyramid::before { left: 55px; }
-      .age-node { width: 55px; }
-      .prog-chip { font-size: 12px; padding: 7px 11px; }
-    }
+/* ═══════════════════════════════════════════
+   SCROLL JOURNEY
+═══════════════════════════════════════════ */
+#journey-track { height:600vh; position:relative; }
 
-    /* ── PROGRAMS ── */
-    .programs-section { background: white; padding: 100px 48px; }
-    .programs-inner { max-width: 1100px; margin: 0 auto; }
-    .prog-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-      gap: 20px; margin-top: 60px;
-    }
-    .prog-card {
-      background: var(--cream); border-radius: 24px; padding: 28px;
-      border: 1px solid var(--border); transition: all 0.25s; position: relative; overflow: hidden;
-    }
-    .prog-card::before {
-      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-    }
-    .prog-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); border-color: transparent; }
-    .prog-card.c-baby::before    { background: linear-gradient(90deg, #be123c, #f43f5e); }
-    .prog-card.c-hareket::before { background: linear-gradient(90deg, #15803d, #22c55e); }
-    .prog-card.c-cim::before     { background: linear-gradient(90deg, #1d4ed8, #3b82f6); }
-    .prog-card.c-atletik::before { background: linear-gradient(90deg, #c2410c, var(--orange)); }
-    .prog-card.c-fitness::before { background: linear-gradient(90deg, #7e22ce, #a855f7); }
-    .prog-card.c-kick::before    { background: linear-gradient(90deg, #a16207, #eab308); }
-    .prog-card.c-pilates::before { background: linear-gradient(90deg, #0f766e, #14b8a6); }
-    .prog-icon { font-size: 36px; margin-bottom: 14px; display: block; }
-    .prog-name { font-size: 18px; font-weight: 900; color: var(--navy); margin-bottom: 6px; }
-    .prog-age-badge {
-      display: inline-flex; align-items: center; gap: 5px;
-      font-size: 11px; font-weight: 800; color: var(--muted);
-      background: white; padding: 4px 10px; border-radius: 100px;
-      border: 1px solid var(--border); margin-bottom: 12px;
-    }
-    .prog-desc { font-size: 14px; color: var(--muted); line-height: 1.65; font-weight: 600; }
-    .prog-special {
-      display: inline-flex; align-items: center; gap: 5px;
-      margin-top: 12px; background: #fefce8; color: #854d0e;
-      padding: 5px 12px; border-radius: 100px; font-size: 11px; font-weight: 800;
-    }
+#journey-pin {
+  position:sticky; top:0; height:100dvh;
+  display:flex; align-items:center;
+  overflow:hidden;
+  transition:background .6s ease;
+}
 
-    @media(max-width:600px) {
-      .programs-section { padding: 70px 20px; }
-    }
+.j-deco-num {
+  position:absolute; right:-2%; bottom:-5%;
+  font-family:var(--ff-head); font-weight:800;
+  font-size:clamp(160px,22vw,280px); line-height:1;
+  opacity:.05; letter-spacing:-8px; pointer-events:none; user-select:none;
+  color:var(--ink);
+  transition:opacity .4s;
+}
+.j-dark .j-deco-num { color:#fff; opacity:.08; }
 
-    /* ── WHY US ── */
-    .why-section { background: var(--navy); color: white; padding: 90px 48px; }
-    .why-inner { max-width: 1100px; margin: 0 auto; }
-    .why-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 2px; margin-top: 60px; }
-    .why-cell {
-      background: rgba(255,255,255,0.03); padding: 32px 28px;
-      border: 1px solid rgba(255,255,255,0.06); transition: all 0.25s;
-    }
-    .why-cell:hover { background: rgba(255,255,255,0.07); }
-    .why-num { font-size: 48px; font-weight: 900; color: var(--orange); margin-bottom: 10px; opacity: 0.9; }
-    .why-label { font-size: 15px; font-weight: 900; margin-bottom: 6px; }
-    .why-text { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.65; font-weight: 600; }
-    @media(max-width:600px) { .why-section { padding: 70px 20px; } }
+/* Left: age labels */
+.j-labels {
+  position:absolute; left:0; top:0; bottom:0;
+  display:flex; flex-direction:column; justify-content:center;
+  padding:0 0 0 max(28px,env(safe-area-inset-left,0px));
+  gap:0;
+}
+.j-label-item {
+  font-family:var(--ff-head); font-weight:700; font-size:12px;
+  color:rgba(0,0,0,.2); padding:12px 0;
+  transition:color .4s, font-size .4s, font-weight .4s;
+  cursor:default; white-space:nowrap;
+}
+.j-label-item.active { font-size:14px; font-weight:800; color:var(--ink); }
+.j-dark .j-label-item { color:rgba(255,255,255,.2); }
+.j-dark .j-label-item.active { color:#fff; }
 
-    /* ── CTA ── */
-    .cta-section {
-      background: var(--orange-light); padding: 90px 48px; text-align: center; overflow: hidden; position: relative;
-    }
-    .cta-bg-text {
-      position: absolute; font-size: clamp(80px, 15vw, 180px); font-weight: 900;
-      color: var(--orange); opacity: 0.07; letter-spacing: -4px;
-      top: 50%; left: 50%; transform: translate(-50%, -50%);
-      pointer-events: none; white-space: nowrap; user-select: none;
-    }
-    .cta-inner { position: relative; z-index: 2; max-width: 600px; margin: 0 auto; }
-    .cta-title { font-size: clamp(28px, 4vw, 52px); font-weight: 900; letter-spacing: -1px; color: var(--navy); line-height: 1.1; margin-bottom: 14px; }
-    .cta-sub { font-size: 16px; color: var(--muted); font-weight: 600; margin-bottom: 36px; line-height: 1.65; }
-    .cta-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .cta-info { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 32px; }
-    .cta-info-item { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; color: var(--muted); }
-    @media(max-width:600px) { .cta-section { padding: 70px 20px; } }
+/* Center: main content */
+.j-content {
+  max-width:600px; margin:0 auto; padding:0 20px;
+  position:relative; z-index:2; text-align:center;
+  width:100%;
+}
+.j-age-big {
+  font-family:var(--ff-head); font-weight:800;
+  font-size:clamp(48px,8vw,96px); letter-spacing:-3px; line-height:1;
+  color:var(--ink);
+  transition:color .4s;
+}
+.j-dark .j-age-big { color:#fff; }
+.j-unit {
+  font-size:clamp(18px,2.5vw,28px); font-weight:600; color:var(--gray);
+  margin-bottom:16px; letter-spacing:0;
+}
+.j-dark .j-unit { color:rgba(255,255,255,.4); }
+.j-headline {
+  font-family:var(--ff-head); font-weight:800;
+  font-size:clamp(22px,2.8vw,34px); letter-spacing:-0.5px; line-height:1.1;
+  color:var(--ink); margin-bottom:12px;
+  transition:color .4s;
+}
+.j-dark .j-headline { color:#fff; }
+.j-desc {
+  font-size:15px; color:var(--gray); line-height:1.7; margin-bottom:28px;
+  transition:color .4s;
+}
+.j-dark .j-desc { color:rgba(255,255,255,.45); }
+.j-chips {
+  display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+  min-height:42px;
+}
+.j-chip {
+  display:inline-flex; align-items:center; gap:7px;
+  padding:8px 16px; border-radius:100px;
+  font-family:var(--ff-head); font-size:13px; font-weight:700;
+  border:1.5px solid;
+  opacity:0; transform:translateY(10px);
+  transition:opacity .35s, transform .35s;
+}
+.j-chip.show { opacity:1; transform:none; }
+.j-chip.c0 { background:#fff1f2; color:#be123c; border-color:#fecdd3; }
+.j-chip.c1 { background:#f0fdf4; color:#15803d; border-color:#bbf7d0; }
+.j-chip.c2 { background:#eff6ff; color:#1d4ed8; border-color:#bfdbfe; }
+.j-chip.c3 { background:#fff7ed; color:#c2410c; border-color:#fed7aa; }
+.j-chip.c4 { background:#fdf4ff; color:#7e22ce; border-color:#e9d5ff; }
+.j-chip.c5 { background:#fefce8; color:#a16207; border-color:#fef08a; }
+.j-chip.c6 { background:#f0fdfa; color:#0f766e; border-color:#99f6e4; }
+.j-chip-priv {
+  font-size:10px; font-weight:700; opacity:.5;
+  background:rgba(0,0,0,.07); padding:2px 6px; border-radius:100px;
+}
+.j-dark .j-chip-priv { background:rgba(255,255,255,.12); opacity:.7; }
 
-    /* ── FOOTER ── */
-    footer {
-      background: var(--navy); padding: 32px 48px;
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
-      border-top: 1px solid rgba(255,255,255,0.06);
-    }
-    .foot-logo { display: flex; align-items: center; gap: 10px; }
-    .foot-logo img { width: 28px; height: 28px; border-radius: 7px; background: white; padding: 3px; object-fit: contain; }
-    .foot-logo span { font-weight: 900; font-size: 13px; color: rgba(255,255,255,0.6); }
-    .foot-copy { font-size: 11px; color: rgba(255,255,255,0.2); font-weight: 600; }
-    @media(max-width:600px) { footer { padding: 24px 20px; } }
+/* Right: stage indicator dots */
+.j-dots {
+  position:absolute; right:max(24px,env(safe-area-inset-right,0px));
+  top:50%; transform:translateY(-50%);
+  display:flex; flex-direction:column; gap:8px;
+}
+.j-dot {
+  width:5px; height:5px; border-radius:50%;
+  background:rgba(0,0,0,.2);
+  transition:height .4s, background .4s, border-radius .4s;
+  cursor:pointer;
+}
+.j-dot.active { height:20px; border-radius:3px; background:var(--orange); }
+.j-dark .j-dot { background:rgba(255,255,255,.25); }
+.j-dark .j-dot.active { background:var(--orange); }
 
-    /* ── AOS ── */
-    .aos { opacity: 0; transition: opacity 0.7s, transform 0.7s; }
-    .aos-up { transform: translateY(32px); }
-    .aos-left { transform: translateX(-32px); }
-    .aos-right { transform: translateX(32px); }
-    .aos-scale { transform: scale(0.9); }
-    .aos.in { opacity: 1 !important; transform: none !important; }
-  </style>
+/* Journey section header */
+.j-header {
+  padding:80px max(28px,env(safe-area-inset-left,0px)) 0;
+  max-width:1200px; margin:0 auto; position:absolute; top:0; left:0; right:0;
+  display:flex; align-items:center; justify-content:space-between;
+  pointer-events:none;
+}
+.j-header-label {
+  font-family:var(--ff-head); font-size:11px; font-weight:800;
+  letter-spacing:2px; text-transform:uppercase; color:var(--gray);
+  transition:color .4s;
+}
+.j-dark .j-header-label { color:rgba(255,255,255,.35); }
+.j-header-num {
+  font-family:var(--ff-head); font-size:13px; font-weight:700; color:var(--gray);
+  transition:color .4s;
+}
+.j-dark .j-header-num { color:rgba(255,255,255,.35); }
+
+@media(max-width:700px) {
+  .j-labels { display:none; }
+  .j-content { padding:0 48px; }
+}
+
+/* ═══════════════════════════════════════════
+   BRANCH SECTIONS
+═══════════════════════════════════════════ */
+.branch {
+  min-height:100dvh; display:flex; align-items:center;
+  position:relative; overflow:hidden;
+  padding:80px max(28px,env(safe-area-inset-left,0px));
+}
+.branch-inner {
+  max-width:1200px; margin:0 auto; width:100%;
+  display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;
+}
+.branch.flip .branch-inner { direction:rtl; }
+.branch.flip .branch-inner > * { direction:ltr; }
+
+/* Branch colors */
+.b-baby    { background:#fff9f9; }
+.b-hareket { background:#f6fdf8; }
+.b-cim     { background:#f4f8ff; }
+.b-atletik { background:var(--navy); }
+.b-fitness { background:#0d0820; }
+.b-kick    { background:#0a0a0a; }
+.b-pilates { background:#f4fdfc; }
+
+.branch-tag {
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--ff-head); font-size:11px; font-weight:800;
+  letter-spacing:2px; text-transform:uppercase;
+  padding:5px 12px; border-radius:100px; margin-bottom:16px;
+  border:1.5px solid;
+}
+.b-baby    .branch-tag { background:#fff1f2; color:#be123c; border-color:#fecdd3; }
+.b-hareket .branch-tag { background:#dcfce7; color:#15803d; border-color:#bbf7d0; }
+.b-cim     .branch-tag { background:#dbeafe; color:#1d4ed8; border-color:#bfdbfe; }
+.b-atletik .branch-tag { background:rgba(249,115,22,.12); color:#fb923c; border-color:rgba(249,115,22,.25); }
+.b-fitness .branch-tag { background:rgba(167,139,250,.12); color:#a78bfa; border-color:rgba(167,139,250,.25); }
+.b-kick    .branch-tag { background:rgba(234,179,8,.1); color:#facc15; border-color:rgba(234,179,8,.25); }
+.b-pilates .branch-tag { background:#ccfbf1; color:#0f766e; border-color:#99f6e4; }
+
+.branch-h2 {
+  font-family:var(--ff-head); font-weight:800;
+  font-size:clamp(32px,4vw,58px); letter-spacing:-1.5px; line-height:1.08;
+  margin-bottom:16px; color:var(--navy);
+}
+.b-atletik .branch-h2,
+.b-fitness .branch-h2,
+.b-kick    .branch-h2 { color:#fff; }
+
+.branch-desc {
+  font-size:16px; line-height:1.75; color:var(--gray);
+  max-width:420px; margin-bottom:28px;
+}
+.b-atletik .branch-desc,
+.b-fitness .branch-desc,
+.b-kick    .branch-desc { color:rgba(255,255,255,.45); }
+
+.branch-metas { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:28px; }
+.branch-meta {
+  display:inline-flex; align-items:center; gap:6px;
+  font-family:var(--ff-head); font-size:12px; font-weight:700;
+  padding:6px 12px; border-radius:100px;
+  background:rgba(0,0,0,.04); color:var(--gray); border:1px solid var(--border);
+}
+.b-atletik .branch-meta,
+.b-fitness .branch-meta,
+.b-kick    .branch-meta {
+  background:rgba(255,255,255,.06);
+  color:rgba(255,255,255,.5);
+  border-color:rgba(255,255,255,.1);
+}
+
+.branch-cta {
+  display:inline-flex; align-items:center; gap:10px;
+  font-family:var(--ff-head); font-weight:700; font-size:15px;
+  padding:13px 24px; border-radius:12px;
+  transition:all .2s;
+}
+.branch-cta-primary {
+  background:var(--orange); color:#fff;
+  box-shadow:0 6px 20px rgba(249,115,22,.3);
+}
+.branch-cta-primary:hover { background:var(--orange2); transform:translateY(-2px); }
+.branch-cta-dark {
+  background:#fff; color:var(--navy);
+}
+.branch-cta-dark:hover { background:var(--orange3); }
+.branch-cta-gold {
+  background:#facc15; color:#1a1000;
+}
+.branch-cta-gold:hover { background:#fde047; transform:translateY(-2px); }
+
+/* Branch illustration area */
+.branch-illo {
+  display:flex; justify-content:center; align-items:center;
+  position:relative; min-height:360px;
+}
+.branch-illo svg {
+  max-width:100%; width:100%; max-height:380px;
+}
+
+/* Branch reveal animation */
+.branch-left-wrap, .branch-illo { opacity:0; transform:translateY(30px); transition:opacity .8s, transform .8s; }
+.branch-left-wrap.in, .branch-illo.in { opacity:1; transform:none; }
+.branch-illo.in { transition-delay:.15s; }
+
+@media(max-width:900px) {
+  .branch { padding:70px 20px; }
+  .branch-inner { grid-template-columns:1fr; gap:36px; direction:ltr !important; }
+  .branch-illo { order:-1; min-height:240px; }
+  .branch.flip .branch-inner > * { direction:ltr; }
+}
+
+/* ═══════════════════════════════════════════
+   STATS
+═══════════════════════════════════════════ */
+.stats {
+  background:var(--navy2); display:flex; flex-wrap:wrap;
+  border-top:1px solid rgba(255,255,255,.06);
+}
+.stat { flex:1; min-width:120px; padding:32px 20px; text-align:center; border-right:1px solid rgba(255,255,255,.07); }
+.stat:last-child { border-right:none; }
+.stat-n { display:block; font-family:var(--ff-head); font-weight:800; font-size:40px; color:var(--orange); }
+.stat-l { font-size:11px; font-weight:600; color:rgba(255,255,255,.35); margin-top:5px; letter-spacing:.5px; text-transform:uppercase; }
+
+/* ═══════════════════════════════════════════
+   CTA
+═══════════════════════════════════════════ */
+.cta {
+  background:var(--cream); padding:100px max(28px,env(safe-area-inset-left,0px));
+  text-align:center; position:relative; overflow:hidden;
+}
+.cta-word {
+  position:absolute; bottom:-5%; left:50%; transform:translateX(-50%);
+  font-family:var(--ff-head); font-weight:800; white-space:nowrap;
+  font-size:clamp(60px,12vw,160px); letter-spacing:-5px; color:rgba(0,0,0,.035);
+  pointer-events:none; user-select:none;
+}
+.cta-inner { max-width:600px; margin:0 auto; position:relative; }
+.cta-h2 {
+  font-family:var(--ff-head); font-weight:800;
+  font-size:clamp(32px,4vw,54px); letter-spacing:-1.5px; line-height:1.1;
+  color:var(--navy); margin-bottom:14px;
+}
+.cta-sub { font-size:16px; color:var(--gray); line-height:1.7; margin-bottom:10px; }
+.cta-note {
+  font-size:13px; color:rgba(0,0,0,.35); margin-bottom:36px;
+  font-style:italic;
+}
+.cta-btns { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:36px; }
+.cta-info { display:flex; justify-content:center; gap:24px; flex-wrap:wrap; }
+.cta-info-item {
+  display:flex; align-items:center; gap:7px;
+  font-size:13px; color:var(--gray); font-weight:600;
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer {
+  background:var(--navy);
+  padding:28px max(28px,env(safe-area-inset-left,0px));
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
+  border-top:1px solid rgba(255,255,255,.05);
+}
+.foot-brand { display:flex; align-items:center; gap:10px; }
+.foot-brand img { width:26px; height:26px; border-radius:7px; background:#fff; padding:3px; object-fit:contain; }
+.foot-brand span { font-family:var(--ff-head); font-weight:700; font-size:13px; color:rgba(255,255,255,.5); }
+.foot-copy { font-size:11px; color:rgba(255,255,255,.2); font-weight:500; }
+
+/* ═══════════════════════════════════════════
+   MOTION SAFETY
+═══════════════════════════════════════════ */
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+  .j-chip { opacity:1 !important; transform:none !important; }
+  .branch-left-wrap, .branch-illo { opacity:1 !important; transform:none !important; }
+}
+</style>
 </head>
 <body>
 
-<!-- ── NAV ── -->
+<!-- ═══ NAV ═══ -->
 <nav id="nav">
-  <a href="#" class="nav-logo">
+  <a href="#" class="nav-brand">
     <img src="logo.jpg" alt="Kids Station">
-    <div class="nav-logo-text">
-      <div class="nav-logo-name">Kids Station</div>
-      <div class="nav-logo-sub">Ataşehir</div>
+    <div class="nav-brand-text">
+      <div class="name">Kids Station</div>
+      <div class="sub">Ataşehir</div>
     </div>
   </a>
-  <div class="nav-actions">
-    <a href="https://wa.me/905XXXXXXXXX?text=Merhaba%2C%20bilgi%20almak%20istiyorum." target="_blank" class="btn-wa">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.994 1.994C6.479 1.994 2 6.473 2 11.988c0 1.76.459 3.413 1.261 4.845L2 22.007l5.335-1.397A9.955 9.955 0 0011.994 22c5.515 0 9.994-4.479 9.994-9.994s-4.479-10.012-9.994-10.012zm0 18.206a8.182 8.182 0 01-4.17-1.141l-.299-.178-3.096.811.825-3.015-.196-.311A8.153 8.153 0 013.812 11.988c0-4.516 3.672-8.188 8.182-8.188s8.188 3.672 8.188 8.188-3.672 8.212-8.188 8.212z"/></svg>
-      <span>WhatsApp</span>
+  <div class="nav-right">
+    <a href="https://wa.me/905XXXXXXXXX?text=Merhaba" target="_blank" rel="noopener" class="nav-wa">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.994 1.994C6.479 1.994 2 6.473 2 11.988c0 1.76.459 3.413 1.261 4.845L2 22.007l5.335-1.397A9.955 9.955 0 0011.994 22c5.515 0 9.994-4.479 9.994-9.994s-4.479-10.012-9.994-10.012zm0 18.206a8.182 8.182 0 01-4.17-1.141l-.299-.178-3.096.811.825-3.015-.196-.311A8.153 8.153 0 013.812 11.988c0-4.516 3.672-8.188 8.182-8.188s8.188 3.672 8.188 8.188-3.672 8.212-8.188 8.212z"/></svg>
+      <span class="nav-wa-text">WhatsApp</span>
     </a>
-    <a href="panel.html" class="btn-staff">
-      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+    <a href="panel.html" class="nav-staff" aria-label="Personel Girişi">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
       Personel
     </a>
   </div>
 </nav>
 
-<!-- ── HERO ── -->
-<section class="hero" id="hero">
-  <div class="hero-blob hero-blob-1"></div>
-  <div class="hero-blob hero-blob-2"></div>
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="hero" aria-label="Ana bölüm">
+  <div class="hero-canvas" aria-hidden="true">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-line hero-line-1"></div>
+    <div class="hero-line hero-line-2"></div>
+    <div class="hero-line hero-line-3"></div>
+  </div>
   <div class="hero-inner">
-    <div class="hero-left">
-      <div class="hero-eyebrow aos aos-up">Ataşehir'in Çocuk Spor Merkezi</div>
-      <h1 class="hero-title aos aos-up" style="transition-delay:.08s">
-        Her yaşta<br>her çocuğa<br><em>özel program</em>
+    <div>
+      <div class="hero-eyebrow">Ataşehir'in Çocuk Spor Merkezi</div>
+      <h1 class="hero-h1" id="hero-title">
+        Her yaşta,<br>her çocuğa<br><em>özel bir yolculuk.</em>
       </h1>
-      <p class="hero-desc aos aos-up" style="transition-delay:.16s">
-        18 aydan 13 yaşa kadar, çocuğunuzun gelişim dönemine özel tasarlanmış spor programları. Uzman kadromuzla çocuğunuzun potansiyelini birlikte keşfedin.
-      </p>
-      <div class="hero-btns aos aos-up" style="transition-delay:.24s">
-        <a href="https://wa.me/905XXXXXXXXX?text=Merhaba%2C%20%C3%BCcretsiz%20deneme%20dersi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" class="btn-primary">
-          🎯 Ücretsiz Deneme Dersi
+      <p class="hero-desc">18 aydan 13 yaşa kadar. Uzman kadro, özel gelişim programları ve çocuğunuzu merkeze alan bir anlayış.</p>
+      <div class="hero-actions">
+        <a href="https://kidsstationatasehir.com/basvuru" target="_blank" rel="noopener" class="btn-orange">
+          Ücretsiz Deneme Dersi
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
-        <a href="#age" class="btn-outline">Yaş Rehberi ↓</a>
+        <a href="#journey-track" class="btn-ghost">Gelişim Yolculuğu</a>
       </div>
     </div>
-    <div class="hero-visual aos aos-right" style="transition-delay:.1s">
-      <div class="char-card">
-        <div class="hero-floating-badge hfb-1">🏆 7 Branş</div>
-        <div class="hero-floating-badge hfb-2">✅ Ücretsiz Deneme</div>
-        <div class="char-top">
-          <div class="char-avatar">🏃</div>
-          <div class="char-info">
-            <h3>Çocuğunuz İçin<br>En Doğru Program</h3>
-            <p>Yaşına göre önerilen programı bulun</p>
+    <div class="hero-visual" id="hero-visual" aria-hidden="true">
+      <div class="hero-card" id="hero-card">
+        <div class="hbadge hbadge-1">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>
+          Ücretsiz Deneme
+        </div>
+        <div class="hbadge hbadge-2">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          150+ Öğrenci
+        </div>
+        <div class="hero-card-top">
+          <div class="hct-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <div class="hct-text">
+            <div class="label">Çocuğunuza Uygun Programı Bulun</div>
+            <div class="sub">Yaşına göre önerilen programlar</div>
           </div>
         </div>
-        <div class="char-age-bar">
-          <div class="char-age-label">Gelişim Yolculuğu</div>
-          <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:var(--muted);margin-bottom:6px;">
-            <span>18 ay</span><span>5 yaş</span><span>9 yaş</span><span>13 yaş</span>
-          </div>
-          <div class="char-age-track">
-            <div class="char-age-fill" style="width:100%"></div>
-          </div>
+        <div class="hero-age-row">
+          <span>18 ay</span><span>5 yaş</span><span>9 yaş</span><span>13 yaş</span>
         </div>
-        <div class="char-tags">
-          <span class="char-tag orange">🤸 Cimnastik</span>
-          <span class="char-tag green">🏃 Atletik</span>
-          <span class="char-tag blue">👶 Baby Gym</span>
+        <div class="hero-age-track"><div class="hero-age-fill"></div></div>
+        <div class="hero-prog-list">
+          <div class="hero-prog-item"><div class="hpi-dot" style="background:#f43f5e"></div><span class="hpi-name">Baby Gym</span><span class="hpi-age">18 ay+</span></div>
+          <div class="hero-prog-item"><div class="hpi-dot" style="background:#1d4ed8"></div><span class="hpi-name">Cimnastik</span><span class="hpi-age">3–11 yaş</span></div>
+          <div class="hero-prog-item"><div class="hpi-dot" style="background:#f97316"></div><span class="hpi-name">Atletik Performans</span><span class="hpi-age">4–13 yaş</span></div>
         </div>
       </div>
     </div>
   </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    <span>Keşfet</span>
+  </div>
 </section>
 
-<!-- ── STATS ── -->
-<div class="stats-ribbon">
-  <div class="stat-cell aos aos-up"><span class="stat-n" data-to="150">0</span><div class="stat-l">Aktif Öğrenci</div></div>
-  <div class="stat-cell aos aos-up" style="transition-delay:.08s"><span class="stat-n" data-to="7">0</span><div class="stat-l">Program</div></div>
-  <div class="stat-cell aos aos-up" style="transition-delay:.16s"><span class="stat-n" data-to="18">18</span><div class="stat-l">Aydan İtibaren</div></div>
-  <div class="stat-cell aos aos-up" style="transition-delay:.24s"><span class="stat-n" data-to="13">13</span><div class="stat-l">Yaşına Kadar</div></div>
+<!-- ═══ JOURNEY ═══ -->
+<div id="journey-track" role="region" aria-label="Gelişim yolculuğu">
+  <div id="journey-pin">
+    <div class="j-header">
+      <span class="j-header-label">Gelişim Yolculuğu</span>
+      <span class="j-header-num" id="j-stagenum">01 / 06</span>
+    </div>
+    <div class="j-deco-num" id="j-deco">01</div>
+
+    <div class="j-labels" aria-hidden="true">
+      <div class="j-label-item active" data-s="0">18–30 ay</div>
+      <div class="j-label-item" data-s="1">3 yaş</div>
+      <div class="j-label-item" data-s="2">4–5 yaş</div>
+      <div class="j-label-item" data-s="3">6–8 yaş</div>
+      <div class="j-label-item" data-s="4">9–11 yaş</div>
+      <div class="j-label-item" data-s="5">12–13 yaş</div>
+    </div>
+
+    <div class="j-content">
+      <div class="j-age-big" id="j-age">18–30</div>
+      <div class="j-unit" id="j-unit">ay</div>
+      <h2 class="j-headline" id="j-hl">İlk adımlar</h2>
+      <p class="j-desc" id="j-desc">Anne-babayla birlikte hareket eden, düşen, kalkan ve gülümseyen çocuklar. Sporla dost olmanın tam vakti.</p>
+      <div class="j-chips" id="j-chips" role="list"></div>
+    </div>
+
+    <div class="j-dots" role="tablist" aria-label="Yaş grupları">
+      <div class="j-dot active" data-s="0" role="tab" aria-selected="true" tabindex="0"></div>
+      <div class="j-dot" data-s="1" role="tab" aria-selected="false" tabindex="0"></div>
+      <div class="j-dot" data-s="2" role="tab" aria-selected="false" tabindex="0"></div>
+      <div class="j-dot" data-s="3" role="tab" aria-selected="false" tabindex="0"></div>
+      <div class="j-dot" data-s="4" role="tab" aria-selected="false" tabindex="0"></div>
+      <div class="j-dot" data-s="5" role="tab" aria-selected="false" tabindex="0"></div>
+    </div>
+  </div>
 </div>
 
-<!-- ── AGE PYRAMID ── -->
-<section class="age-section" id="age">
-  <div class="age-inner">
-    <div class="section-eyebrow aos aos-up">Yaş Rehberi</div>
-    <h2 class="section-title aos aos-up" style="transition-delay:.08s">Çocuğunuz kaç yaşında?</h2>
-    <p class="section-desc aos aos-up" style="transition-delay:.16s">
-      Her gelişim dönemine uygun programımız var. Aşağıdan çocuğunuzun yaş grubunu bulun ve hangi programların onun için ideal olduğunu keşfedin.
-    </p>
+<!-- ═══ STATS ═══ -->
+<div class="stats" role="region" aria-label="İstatistikler">
+  <div class="stat"><span class="stat-n" data-to="150">0</span><div class="stat-l">Aktif Öğrenci</div></div>
+  <div class="stat"><span class="stat-n" data-to="7">0</span><div class="stat-l">Program</div></div>
+  <div class="stat"><span class="stat-n" data-to="18" data-suf=" ay">0</span><div class="stat-l">Minimum Yaş</div></div>
+  <div class="stat"><span class="stat-n" data-to="13" data-suf=" yaş">0</span><div class="stat-l">Maksimum Yaş</div></div>
+</div>
 
-    <div class="pyramid">
-
-      <!-- 18 ay -->
-      <div class="pyramid-row">
-        <div class="age-node">
-          <div class="age-dot"></div>
-          <div class="age-label">18 ay</div>
-        </div>
-        <div class="age-programs">
-          <span class="prog-chip c-baby"><span class="pill-icon">👶</span> Baby Gym</span>
-        </div>
+<!-- ═══ BRANCH: BABY GYM ═══ -->
+<section class="branch b-baby" id="b-baby" aria-label="Baby Gym programı">
+  <div class="branch-inner">
+    <div class="branch-left-wrap">
+      <div class="branch-tag">Baby Gym</div>
+      <h2 class="branch-h2">Spor,<br>küçükten<br>başlar.</h2>
+      <p class="branch-desc">18 aydan itibaren anne-baba eşliğinde temel hareket becerileri, denge ve koordinasyon. Spor sevgisinin ilk tohumları burada ekilir.</p>
+      <div class="branch-metas">
+        <span class="branch-meta">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          18 ay – 3 yaş
+        </span>
+        <span class="branch-meta">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+          Grup ders
+        </span>
+        <span class="branch-meta">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          Ücretsiz deneme
+        </span>
       </div>
-      <hr class="pyramid-divider">
-
-      <!-- 2 yaş -->
-      <div class="pyramid-row">
-        <div class="age-node">
-          <div class="age-dot"></div>
-          <div class="age-label">2 yaş</div>
-        </div>
-        <div class="age-programs">
-          <span class="prog-chip c-baby"><span class="pill-icon">👶</span> Baby Gym</span>
-          <span class="prog-chip c-hareket"><span class="pill-icon">🏃</span> Hareket Eğitimi</span>
-        </div>
-      </div>
-      <hr class="pyramid-divider">
-
-      <!-- 3 yaş -->
-      <div class="pyramid-row">
-        <div class="age-node">
-          <div class="age-dot"></div>
-          <div class="age-label">3 yaş</div>
-        </div>
-        <div class="age-programs">
-          <span class="prog-chip c-baby"><span class="pill-icon">👶</span> Baby Gym</span>
-          <span class="prog-chip c-hareket"><span class="pill-icon">🏃</span> Hareket Eğitimi</span>
-          <span class="prog-chip c-cim"><span class="pill-icon">🤸</span> Cimnastik</span>
-        </div>
-      </div>
-      <hr class="pyramid-divider">
-
-      <!-- 4–5 yaş -->
-      <div class="pyramid-row">
-        <div class="age-node">
-          <div class="age-dot"></div>
-          <div class="age-label">4–5 yaş</div>
-        </div>
-        <div class="age-programs">
-          <span class="prog-chip c-hareket"><span class="pill-icon">🏃</span> Hareket Eğitimi</span>
-          <span class="prog-chip c-cim"><span class="pill-icon">🤸</span> Cimnastik</span>
-          <span class="prog-chip c-atletik"><span class="pill-icon">⚡</span> Atletik Performans</span>
-        </div>
-      </div>
-      <hr class="pyramid-divider">
-
-      <!-- 6–8 yaş -->
-      <div class="pyramid-row">
-        <div class="age-node">
-          <div class="age-dot"></div>
-          <div class="age-label">6–8 yaş</div>
-        </div>
-        <div class="age-programs">
-          <span class="prog-chip c-cim"><span class="pill-icon">🤸</span> Cimnastik</span>
-          <span class="prog-chip c-atletik"><span class="pill-icon">⚡</span> Atletik Performans</span>
-          <span class="prog-chip c-fitness"><span class="pill-icon">💪</span> Çocuk Fitness</span>
-          <span class="prog-chip c-kick"><span class="pill-icon">🥊</span> Kick Boks <span class="chip-note">özel ders</span></span>
-        </div>
-      </div>
-      <hr class="pyramid-divider">
-
-      <!-- 9–11 yaş -->
-      <div class="pyramid-row">
-        <div class="age-node">
-          <div class="age-dot"></div>
-          <div class="age-label">9–11 yaş</div>
-        </div>
-        <div class="age-programs">
-          <span class="prog-chip c-cim"><span class="pill-icon">🤸</span> Cimnastik</span>
-          <span class="prog-chip c-atletik"><span class="pill-icon">⚡</span> Atletik Performans</span>
-          <span class="prog-chip c-fitness"><span class="pill-icon">💪</span> Çocuk Fitness</span>
-          <span class="prog-chip c-kick"><span class="pill-icon">🥊</span> Kick Boks <span class="chip-note">özel ders</span></span>
-          <span class="prog-chip c-pilates"><span class="pill-icon">🧘</span> Reformer Pilates <span class="chip-note">özel ders</span></span>
-        </div>
-      </div>
-      <hr class="pyramid-divider">
-
-      <!-- 12–13 yaş -->
-      <div class="pyramid-row">
-        <div class="age-node">
-          <div class="age-dot" style="background:var(--orange-dark); box-shadow:0 0 0 2px var(--orange-dark)"></div>
-          <div class="age-label">12–13 yaş</div>
-        </div>
-        <div class="age-programs">
-          <span class="prog-chip c-atletik"><span class="pill-icon">⚡</span> Atletik Performans</span>
-          <span class="prog-chip c-fitness"><span class="pill-icon">💪</span> Çocuk Fitness</span>
-          <span class="prog-chip c-kick"><span class="pill-icon">🥊</span> Kick Boks <span class="chip-note">özel ders</span></span>
-          <span class="prog-chip c-pilates"><span class="pill-icon">🧘</span> Reformer Pilates <span class="chip-note">özel ders</span></span>
-        </div>
-      </div>
-
+      <a href="https://kidsstationatasehir.com/basvuru" target="_blank" rel="noopener" class="branch-cta branch-cta-primary">
+        Kayıt Formu
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
     </div>
-
-    <p style="margin-top:28px; font-size:13px; color:var(--muted); font-weight:600; padding-left:94px;">
-      * Yaş aralıkları tahminidir, çocuğun gelişim düzeyine göre değişebilir. Ücretsiz deneme dersinde birlikte değerlendiririz.
-    </p>
-  </div>
-</section>
-
-<!-- ── PROGRAMS ── -->
-<section class="programs-section" id="programs">
-  <div class="programs-inner">
-    <div class="section-eyebrow aos aos-up">7 Program</div>
-    <h2 class="section-title aos aos-up" style="transition-delay:.08s">Branşlarımız</h2>
-    <p class="section-desc aos aos-up" style="transition-delay:.16s">
-      Her program, o yaş grubunun gelişim ihtiyaçları gözetilerek uzman kadromuz tarafından tasarlanmıştır.
-    </p>
-    <div class="prog-grid">
-
-      <div class="prog-card c-baby aos aos-up">
-        <span class="prog-icon">👶</span>
-        <div class="prog-name">Baby Gym</div>
-        <div class="prog-age-badge">📅 18 ay – 3 yaş</div>
-        <p class="prog-desc">Anne-baba eşliğinde temel hareket becerileri, denge ve koordinasyon. Spor sevgisinin ilk tohumları burada ekilir.</p>
-      </div>
-
-      <div class="prog-card c-hareket aos aos-up" style="transition-delay:.06s">
-        <span class="prog-icon">🏃</span>
-        <div class="prog-name">Hareket Eğitimi</div>
-        <div class="prog-age-badge">📅 2 – 5 yaş</div>
-        <p class="prog-desc">Koşma, zıplama, tırmanma ve denge egzersizleri. Temel motor becerilerin eğlenceli aktivitelerle geliştirilmesi.</p>
-      </div>
-
-      <div class="prog-card c-cim aos aos-up" style="transition-delay:.12s">
-        <span class="prog-icon">🤸</span>
-        <div class="prog-name">Cimnastik</div>
-        <div class="prog-age-badge">📅 3 – 11 yaş</div>
-        <p class="prog-desc">Esneklik, güç ve koordinasyon. Cimnastik, tüm sporların altyapısını oluşturan temel hareket kalıplarını öğretir.</p>
-      </div>
-
-      <div class="prog-card c-atletik aos aos-up" style="transition-delay:.06s">
-        <span class="prog-icon">⚡</span>
-        <div class="prog-name">Atletik Performans</div>
-        <div class="prog-age-badge">📅 4 – 13 yaş</div>
-        <p class="prog-desc">Hız, çeviklik, güç ve dayanıklılık. Sporcuların genel atletik kapasitesini üst düzeye çıkarmak için kapsamlı antrenman.</p>
-      </div>
-
-      <div class="prog-card c-fitness aos aos-up" style="transition-delay:.12s">
-        <span class="prog-icon">💪</span>
-        <div class="prog-name">Çocuk Fitness</div>
-        <div class="prog-age-badge">📅 6 – 13 yaş</div>
-        <p class="prog-desc">Çocuklara özel ağırlık ve kondisyon çalışmaları. Vücut farkındalığı, sağlıklı hareket alışkanlıkları ve özgüven gelişimi.</p>
-      </div>
-
-      <div class="prog-card c-kick aos aos-up" style="transition-delay:.06s">
-        <span class="prog-icon">🥊</span>
-        <div class="prog-name">Kick Boks</div>
-        <div class="prog-age-badge">📅 Özel Ders</div>
-        <p class="prog-desc">Disiplin, öz savunma ve koordinasyon. Birebir özel ders formatında kişiye özel program ve tempoda ilerleme.</p>
-        <div class="prog-special">⭐ Yalnızca özel ders</div>
-      </div>
-
-      <div class="prog-card c-pilates aos aos-up" style="transition-delay:.12s">
-        <span class="prog-icon">🧘</span>
-        <div class="prog-name">Reformer Pilates</div>
-        <div class="prog-age-badge">📅 Özel Ders</div>
-        <p class="prog-desc">Reformer aleti ile postür düzeltme, esneklik ve core güçlendirme. Çocuklara ve gençlere özel protokollerle kişiselleştirilmiş seans.</p>
-        <div class="prog-special">⭐ Yalnızca özel ders</div>
-      </div>
-
+    <div class="branch-illo" aria-hidden="true">
+      <!-- Baby Gym: arch structure with hanging rings -->
+      <svg viewBox="0 0 400 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bg-baby" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1f2"/><stop offset="1" stop-color="#fce7f3"/></linearGradient>
+          <linearGradient id="arch-g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fb7185"/><stop offset="1" stop-color="#f43f5e"/></linearGradient>
+        </defs>
+        <circle cx="200" cy="170" r="155" fill="url(#bg-baby)"/>
+        <!-- Main arch -->
+        <path d="M60 300 Q60 80 200 80 Q340 80 340 300" stroke="url(#arch-g)" stroke-width="14" stroke-linecap="round" fill="none"/>
+        <!-- Hanging strings -->
+        <line x1="140" y1="80" x2="140" y2="115" stroke="#fecdd3" stroke-width="3"/>
+        <line x1="200" y1="80" x2="200" y2="100" stroke="#fecdd3" stroke-width="3"/>
+        <line x1="260" y1="80" x2="260" y2="118" stroke="#fecdd3" stroke-width="3"/>
+        <!-- Hanging rings/balls -->
+        <circle cx="140" cy="130" r="17" fill="#fb7185"/>
+        <circle cx="140" cy="130" r="17" fill="none" stroke="#f43f5e" stroke-width="2"/>
+        <circle cx="200" cy="118" r="21" fill="#fda4af"/>
+        <circle cx="200" cy="118" r="21" fill="none" stroke="#fb7185" stroke-width="2"/>
+        <circle cx="260" cy="134" r="15" fill="#fb7185"/>
+        <!-- Inner rings (hollow) -->
+        <circle cx="140" cy="130" r="8" fill="none" stroke="#fff" stroke-width="3"/>
+        <circle cx="200" cy="118" r="10" fill="none" stroke="#fff" stroke-width="3"/>
+        <!-- Base mat -->
+        <ellipse cx="200" cy="308" rx="168" ry="14" fill="#fecdd3" opacity=".6"/>
+        <!-- Baby figure -->
+        <circle cx="168" cy="258" r="20" fill="#fda4af"/><!-- head -->
+        <ellipse cx="168" cy="288" rx="16" ry="10" fill="#fb7185" opacity=".7"/><!-- body -->
+        <!-- Arms reaching up -->
+        <path d="M156 268 Q144 248 148 232" stroke="#fda4af" stroke-width="10" stroke-linecap="round"/>
+        <path d="M180 268 Q192 248 192 232" stroke="#fda4af" stroke-width="10" stroke-linecap="round"/>
+        <!-- Dots decorative -->
+        <circle cx="88" cy="140" r="6" fill="#fecdd3"/>
+        <circle cx="310" cy="140" r="8" fill="#fecdd3"/>
+        <circle cx="80" cy="220" r="5" fill="#fed7e7"/>
+        <circle cx="318" cy="210" r="6" fill="#fed7e7"/>
+      </svg>
     </div>
   </div>
 </section>
 
-<!-- ── WHY US ── -->
-<section class="why-section">
-  <div class="why-inner">
-    <div class="section-eyebrow" style="background:rgba(249,115,22,0.15); color:var(--orange);">Neden Kids Station?</div>
-    <h2 class="section-title" style="color:white; margin-top:8px;">Fark yaratan detaylar</h2>
-    <div class="why-grid">
-      <div class="why-cell aos aos-up">
-        <div class="why-num">01</div>
-        <div class="why-label">Gelişim Odaklı</div>
-        <p class="why-text">Her çocuğun gelişim hızı farklıdır. Programlarımız bireysel ilerlemeye göre ayarlanır, kıyaslama yoktur.</p>
+<!-- ═══ BRANCH: HAREKET EĞİTİMİ ═══ -->
+<section class="branch b-hareket flip" id="b-hareket" aria-label="Hareket Eğitimi programı">
+  <div class="branch-inner">
+    <div class="branch-left-wrap">
+      <div class="branch-tag">Hareket Eğitimi</div>
+      <h2 class="branch-h2">Koşmak,<br>zıplamak,<br>keşfetmek.</h2>
+      <p class="branch-desc">2–5 yaş arası çocuklar için temel motor becerilerin eğlenceli aktivitelerle geliştirilmesi. Her hareket bir öğrenme fırsatıdır.</p>
+      <div class="branch-metas">
+        <span class="branch-meta">2 – 5 yaş</span>
+        <span class="branch-meta">Grup ders</span>
+        <span class="branch-meta">Ücretsiz deneme</span>
       </div>
-      <div class="why-cell aos aos-up" style="transition-delay:.06s">
-        <div class="why-num">02</div>
-        <div class="why-label">Uzman Kadro</div>
-        <p class="why-text">Çocuk gelişimi alanında uzmanlaşmış antrenörler. Her yaş grubuna özel pedagojik yaklaşım.</p>
-      </div>
-      <div class="why-cell aos aos-up" style="transition-delay:.12s">
-        <div class="why-num">03</div>
-        <div class="why-label">Aile İletişimi</div>
-        <p class="why-text">Dijital takip sistemi ile aileleri çocuklarının gelişiminden anlık haberdar ediyoruz.</p>
-      </div>
-      <div class="why-cell aos aos-up" style="transition-delay:.18s">
-        <div class="why-num">04</div>
-        <div class="why-label">Güvenli Ortam</div>
-        <p class="why-text">Ataşehir'deki modern tesisimizde çocuğunuz hem güvende hem de en iyi ekipmanlarla çalışır.</p>
-      </div>
+      <a href="https://kidsstationatasehir.com/basvuru" target="_blank" rel="noopener" class="branch-cta branch-cta-primary">
+        Kayıt Formu
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="branch-illo" aria-hidden="true">
+      <!-- Running child with motion trails -->
+      <svg viewBox="0 0 400 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bg-har" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dcfce7"/><stop offset="1" stop-color="#bbf7d0"/></linearGradient>
+          <linearGradient id="fig-g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4ade80"/><stop offset="1" stop-color="#16a34a"/></linearGradient>
+        </defs>
+        <circle cx="200" cy="160" r="148" fill="url(#bg-har)"/>
+        <!-- Motion trail lines -->
+        <path d="M40 160 Q80 155 110 162" stroke="#86efac" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5" opacity=".7"/>
+        <path d="M35 180 Q75 173 105 182" stroke="#86efac" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 7" opacity=".5"/>
+        <path d="M50 140 Q85 136 112 143" stroke="#86efac" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 6" opacity=".4"/>
+        <!-- Running figure (mid-stride) -->
+        <!-- Left leg back -->
+        <path d="M210 230 Q220 265 215 295" stroke="url(#fig-g)" stroke-width="18" stroke-linecap="round"/>
+        <!-- Right leg forward -->
+        <path d="M200 225 Q185 260 165 280" stroke="url(#fig-g)" stroke-width="18" stroke-linecap="round"/>
+        <!-- Body -->
+        <path d="M195 160 Q200 185 205 220" stroke="url(#fig-g)" stroke-width="22" stroke-linecap="round"/>
+        <!-- Head -->
+        <circle cx="200" cy="145" r="26" fill="#4ade80"/>
+        <circle cx="200" cy="145" r="26" fill="url(#fig-g)" opacity=".7"/>
+        <!-- Right arm back -->
+        <path d="M205 185 Q240 195 268 185" stroke="#15803d" stroke-width="14" stroke-linecap="round"/>
+        <!-- Left arm forward -->
+        <path d="M195 180 Q164 165 138 158" stroke="#15803d" stroke-width="14" stroke-linecap="round"/>
+        <!-- Ground shadow -->
+        <ellipse cx="195" cy="302" rx="55" ry="8" fill="#86efac" opacity=".5"/>
+        <!-- Small dots like footprints -->
+        <ellipse cx="140" cy="298" rx="9" ry="5" fill="#86efac" opacity=".6" transform="rotate(-15,140,298)"/>
+        <ellipse cx="110" cy="285" rx="8" ry="4" fill="#86efac" opacity=".4" transform="rotate(-15,110,285)"/>
+      </svg>
     </div>
   </div>
 </section>
 
-<!-- ── CTA ── -->
-<section class="cta-section">
-  <div class="cta-bg-text">KIDS STATION</div>
+<!-- ═══ BRANCH: CİMNASTİK ═══ -->
+<section class="branch b-cim" id="b-cim" aria-label="Cimnastik programı">
+  <div class="branch-inner">
+    <div class="branch-left-wrap">
+      <div class="branch-tag">Cimnastik</div>
+      <h2 class="branch-h2">Denge.<br>Esneklik.<br>Özgüven.</h2>
+      <p class="branch-desc">3–11 yaş için esneklik, güç ve koordinasyon. Cimnastik, tüm sporların altyapısını oluşturan temel hareket kalıplarını öğretir. En erken başlayan en çok kazanır.</p>
+      <div class="branch-metas">
+        <span class="branch-meta">3 – 11 yaş</span>
+        <span class="branch-meta">Grup ders</span>
+        <span class="branch-meta">Ücretsiz deneme</span>
+      </div>
+      <a href="https://kidsstationatasehir.com/basvuru" target="_blank" rel="noopener" class="branch-cta branch-cta-primary">
+        Kayıt Formu
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="branch-illo" aria-hidden="true">
+      <!-- Gymnastics beam arabesque -->
+      <svg viewBox="0 0 400 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bg-cim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dbeafe"/><stop offset="1" stop-color="#bfdbfe"/></linearGradient>
+          <linearGradient id="cim-g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+        </defs>
+        <circle cx="200" cy="170" r="155" fill="url(#bg-cim)"/>
+        <!-- Beam -->
+        <rect x="40" y="254" width="320" height="16" rx="8" fill="#93c5fd"/>
+        <!-- Beam legs -->
+        <line x1="100" y1="270" x2="100" y2="308" stroke="#60a5fa" stroke-width="10" stroke-linecap="round"/>
+        <line x1="300" y1="270" x2="300" y2="308" stroke="#60a5fa" stroke-width="10" stroke-linecap="round"/>
+        <!-- Arabesque figure -->
+        <!-- Standing left foot on beam -->
+        <ellipse cx="178" cy="254" rx="18" ry="7" fill="#1d4ed8" opacity=".7"/>
+        <!-- Standing leg -->
+        <path d="M178 252 Q180 220 185 205" stroke="url(#cim-g)" stroke-width="16" stroke-linecap="round"/>
+        <!-- Extended right leg (back-high, arabesque) -->
+        <path d="M190 215 Q230 210 285 190" stroke="url(#cim-g)" stroke-width="14" stroke-linecap="round"/>
+        <!-- Hip/pelvis -->
+        <ellipse cx="192" cy="210" rx="18" ry="10" fill="#2563eb"/>
+        <!-- Torso leaning forward -->
+        <path d="M192 205 Q185 180 175 162" stroke="url(#cim-g)" stroke-width="18" stroke-linecap="round"/>
+        <!-- Head -->
+        <circle cx="170" cy="150" r="22" fill="#3b82f6"/>
+        <circle cx="170" cy="150" r="22" fill="url(#cim-g)" opacity=".5"/>
+        <!-- Left arm extended forward -->
+        <path d="M174 168 Q145 162 112 168" stroke="#1d4ed8" stroke-width="12" stroke-linecap="round"/>
+        <!-- Right arm back -->
+        <path d="M180 168 Q210 158 240 150" stroke="#1d4ed8" stroke-width="12" stroke-linecap="round"/>
+        <!-- Decorative arc (motion trace) -->
+        <path d="M120 195 Q160 155 200 170" stroke="#93c5fd" stroke-width="2" stroke-dasharray="5 5" opacity=".6"/>
+        <!-- Stars -->
+        <path d="M78 100 L82 110 L92 110 L84 117 L87 128 L78 121 L70 128 L73 117 L65 110 L75 110Z" fill="#bfdbfe" opacity=".5"/>
+        <path d="M318 85 L321 93 L329 93 L323 98 L325 106 L318 101 L311 106 L313 98 L307 93 L315 93Z" fill="#bfdbfe" opacity=".5"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BRANCH: ATLETİK PERFORMANS ═══ -->
+<section class="branch b-atletik flip" id="b-atletik" aria-label="Atletik Performans programı">
+  <div class="branch-inner">
+    <div class="branch-left-wrap">
+      <div class="branch-tag">Atletik Performans</div>
+      <h2 class="branch-h2">Hız.<br>Güç.<br>Koordinasyon.</h2>
+      <p class="branch-desc">4–13 yaş için hız, çeviklik, güç ve dayanıklılık. Sporcuların genel atletik kapasitesini üst düzeye çıkarmak için kapsamlı ve bilimsel antrenman yaklaşımı.</p>
+      <div class="branch-metas">
+        <span class="branch-meta">4 – 13 yaş</span>
+        <span class="branch-meta">Grup ders</span>
+        <span class="branch-meta">Ücretsiz deneme</span>
+      </div>
+      <a href="https://kidsstationatasehir.com/basvuru" target="_blank" rel="noopener" class="branch-cta branch-cta-dark">
+        Kayıt Formu
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="branch-illo" aria-hidden="true">
+      <!-- Sprint start + energy lines -->
+      <svg viewBox="0 0 400 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="atl-g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fb923c"/><stop offset="1" stop-color="#f97316"/></linearGradient>
+          <radialGradient id="atl-bg" cx="50%" cy="50%"><stop stop-color="rgba(249,115,22,.12)"/><stop offset="1" stop-color="transparent"/></radialGradient>
+        </defs>
+        <circle cx="200" cy="160" r="150" fill="url(#atl-bg)"/>
+        <!-- Energy lines radiating from sprinter -->
+        <path d="M120 100 L40 60" stroke="rgba(249,115,22,.35)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M105 125 L20 105" stroke="rgba(249,115,22,.25)" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M108 155 L18 148" stroke="rgba(249,115,22,.2)" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M118 182 L35 192" stroke="rgba(249,115,22,.2)" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M134 205 L62 228" stroke="rgba(249,115,22,.15)" stroke-width="1" stroke-linecap="round"/>
+        <!-- Sprint figure – explosive start position -->
+        <!-- Back leg extended -->
+        <path d="M205 215 Q235 240 275 255" stroke="url(#atl-g)" stroke-width="20" stroke-linecap="round"/>
+        <!-- Front leg bent forward -->
+        <path d="M195 210 Q175 240 158 265" stroke="url(#atl-g)" stroke-width="20" stroke-linecap="round"/>
+        <!-- Torso forward lean -->
+        <path d="M200 165 Q202 190 200 212" stroke="url(#atl-g)" stroke-width="22" stroke-linecap="round"/>
+        <!-- Head -->
+        <circle cx="202" cy="148" r="24" fill="#fb923c"/>
+        <!-- Right arm back (up) -->
+        <path d="M206 185 Q245 170 272 155" stroke="#c2410c" stroke-width="14" stroke-linecap="round"/>
+        <!-- Left arm forward (down) -->
+        <path d="M194 180 Q164 195 142 210" stroke="#c2410c" stroke-width="14" stroke-linecap="round"/>
+        <!-- Ground line -->
+        <line x1="80" y1="275" x2="340" y2="275" stroke="rgba(249,115,22,.2)" stroke-width="2"/>
+        <!-- Lane markers -->
+        <line x1="140" y1="265" x2="145" y2="285" stroke="rgba(249,115,22,.4)" stroke-width="2"/>
+        <line x1="200" y1="265" x2="205" y2="285" stroke="rgba(249,115,22,.4)" stroke-width="2"/>
+        <line x1="260" y1="265" x2="265" y2="285" stroke="rgba(249,115,22,.4)" stroke-width="2"/>
+        <!-- Impact circle -->
+        <circle cx="200" cy="170" r="80" fill="none" stroke="rgba(249,115,22,.1)" stroke-width="1" stroke-dasharray="6 6"/>
+        <circle cx="200" cy="170" r="50" fill="none" stroke="rgba(249,115,22,.12)" stroke-width="1" stroke-dasharray="4 8"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BRANCH: ÇOCUK FİTNESS ═══ -->
+<section class="branch b-fitness" id="b-fitness" aria-label="Çocuk Fitness programı">
+  <div class="branch-inner">
+    <div class="branch-left-wrap">
+      <div class="branch-tag">Çocuk Fitness</div>
+      <h2 class="branch-h2">Güç.<br>Odak.<br>Karakter.</h2>
+      <p class="branch-desc">6–13 yaş için çocuklara özel kondisyon çalışmaları. Vücut farkındalığı, sağlıklı hareket alışkanlıkları ve özgüven gelişimi. Erken dönemde temellenen fiziksel güç, yaşam boyu sürer.</p>
+      <div class="branch-metas">
+        <span class="branch-meta">6 – 13 yaş</span>
+        <span class="branch-meta">Grup ders</span>
+        <span class="branch-meta">Ücretsiz deneme</span>
+      </div>
+      <a href="https://kidsstationatasehir.com/basvuru" target="_blank" rel="noopener" class="branch-cta" style="background:#a855f7;color:#fff;border-radius:12px;font-family:var(--ff-head);font-weight:700;font-size:15px;padding:13px 24px;display:inline-flex;align-items:center;gap:10px;transition:all .2s;box-shadow:0 6px 20px rgba(168,85,247,.3)">
+        Kayıt Formu
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="branch-illo" aria-hidden="true">
+      <!-- Pull-up figure -->
+      <svg viewBox="0 0 400 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="fit-g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#7e22ce"/></linearGradient>
+          <radialGradient id="fit-bg" cx="50%" cy="50%"><stop stop-color="rgba(167,139,250,.12)"/><stop offset="1" stop-color="transparent"/></radialGradient>
+        </defs>
+        <circle cx="200" cy="170" r="155" fill="url(#fit-bg)"/>
+        <!-- Pull-up bar -->
+        <line x1="80" y1="80" x2="320" y2="80" stroke="#a855f7" stroke-width="12" stroke-linecap="round"/>
+        <!-- Bar supports (to ceiling) -->
+        <line x1="110" y1="30" x2="110" y2="80" stroke="#7e22ce" stroke-width="8" stroke-linecap="round"/>
+        <line x1="290" y1="30" x2="290" y2="80" stroke="#7e22ce" stroke-width="8" stroke-linecap="round"/>
+        <!-- Ceiling bar -->
+        <line x1="80" y1="30" x2="320" y2="30" stroke="#6b21a8" stroke-width="6" stroke-linecap="round"/>
+        <!-- Pull-up figure – arms gripping bar, chin above -->
+        <!-- Arms gripping -->
+        <path d="M160 80 Q162 110 170 130" stroke="url(#fit-g)" stroke-width="14" stroke-linecap="round"/>
+        <path d="M240 80 Q238 110 230 130" stroke="url(#fit-g)" stroke-width="14" stroke-linecap="round"/>
+        <!-- Head above bar level -->
+        <circle cx="200" cy="62" r="22" fill="#c084fc"/>
+        <circle cx="200" cy="62" r="22" fill="url(#fit-g)" opacity=".6"/>
+        <!-- Body hanging -->
+        <path d="M200 128 Q200 185 198 230" stroke="url(#fit-g)" stroke-width="20" stroke-linecap="round"/>
+        <!-- Left leg -->
+        <path d="M193 230 Q180 265 175 295" stroke="url(#fit-g)" stroke-width="16" stroke-linecap="round"/>
+        <!-- Right leg (crossed) -->
+        <path d="M203 230 Q215 262 220 288" stroke="url(#fit-g)" stroke-width="16" stroke-linecap="round"/>
+        <!-- Effort indicators (small circles) -->
+        <circle cx="140" cy="130" r="5" fill="rgba(192,132,252,.4)"/>
+        <circle cx="265" cy="125" r="4" fill="rgba(192,132,252,.3)"/>
+        <circle cx="130" cy="165" r="3" fill="rgba(192,132,252,.25)"/>
+        <circle cx="272" cy="160" r="4" fill="rgba(192,132,252,.25)"/>
+        <!-- Rep counter decorative -->
+        <rect x="300" y="180" width="52" height="28" rx="8" fill="rgba(168,85,247,.15)" stroke="rgba(168,85,247,.3)" stroke-width="1"/>
+        <text x="326" y="199" font-size="13" font-weight="800" fill="#c084fc" text-anchor="middle" font-family="system-ui">×8</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BRANCH: KİCK BOKS ═══ -->
+<section class="branch b-kick flip" id="b-kick" aria-label="Kick Boks programı">
+  <div class="branch-inner">
+    <div class="branch-left-wrap">
+      <div class="branch-tag">Kick Boks</div>
+      <h2 class="branch-h2">Disiplin.<br>Güç.<br>Öz savunma.</h2>
+      <p class="branch-desc">Bireysel özel ders formatında kişiye özel program ve tempoda ilerleme. Kick Boks, sadece güç değil — odak, disiplin ve öz güven inşa eder. Grup dersi yoktur.</p>
+      <div class="branch-metas">
+        <span class="branch-meta">Tüm yaşlar</span>
+        <span class="branch-meta">Yalnızca özel ders</span>
+      </div>
+      <a href="https://wa.me/905XXXXXXXXX?text=Merhaba%2C%20Kick%20Boks%20%C3%B6zel%20ders%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" class="branch-cta branch-cta-gold">
+        Bilgi Al
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="branch-illo" aria-hidden="true">
+      <!-- Kick silhouette + impact -->
+      <svg viewBox="0 0 400 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="kick-bg" cx="60%" cy="45%"><stop stop-color="rgba(234,179,8,.12)"/><stop offset="1" stop-color="transparent"/></radialGradient>
+          <linearGradient id="kick-g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#facc15"/><stop offset="1" stop-color="#ca8a04"/></linearGradient>
+        </defs>
+        <circle cx="200" cy="170" r="155" fill="url(#kick-bg)"/>
+        <!-- Impact circles at kick point -->
+        <circle cx="285" cy="145" r="65" fill="none" stroke="rgba(234,179,8,.15)" stroke-width="1.5"/>
+        <circle cx="285" cy="145" r="45" fill="none" stroke="rgba(234,179,8,.2)" stroke-width="1.5"/>
+        <circle cx="285" cy="145" r="25" fill="rgba(234,179,8,.1)"/>
+        <!-- Energy burst lines from impact -->
+        <line x1="310" y1="120" x2="340" y2="95" stroke="rgba(250,204,21,.5)" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="318" y1="142" x2="354" y2="138" stroke="rgba(250,204,21,.4)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="308" y1="165" x2="344" y2="175" stroke="rgba(250,204,21,.35)" stroke-width="2" stroke-linecap="round"/>
+        <line x1="288" y1="108" x2="295" y2="72" stroke="rgba(250,204,21,.4)" stroke-width="2" stroke-linecap="round"/>
+        <!-- Kicker figure -->
+        <!-- Standing left leg (planted) -->
+        <path d="M168 265 Q165 240 162 215" stroke="url(#kick-g)" stroke-width="20" stroke-linecap="round"/>
+        <!-- Right leg kick (high horizontal) -->
+        <path d="M168 220 Q220 190 282 148" stroke="url(#kick-g)" stroke-width="20" stroke-linecap="round"/>
+        <!-- Hip/body -->
+        <ellipse cx="170" cy="215" rx="18" ry="10" fill="#facc15" opacity=".8"/>
+        <!-- Torso upright -->
+        <path d="M172 215 Q172 185 175 165" stroke="url(#kick-g)" stroke-width="22" stroke-linecap="round"/>
+        <!-- Head -->
+        <circle cx="178" cy="150" r="23" fill="#facc15"/>
+        <!-- Left arm guard up -->
+        <path d="M174 182 Q148 170 128 162" stroke="#ca8a04" stroke-width="14" stroke-linecap="round"/>
+        <!-- Right arm guard -->
+        <path d="M180 180 Q196 162 206 150" stroke="#ca8a04" stroke-width="14" stroke-linecap="round"/>
+        <!-- Ground shadow -->
+        <ellipse cx="168" cy="278" rx="40" ry="8" fill="rgba(250,204,21,.15)"/>
+        <!-- Standing foot -->
+        <ellipse cx="168" cy="272" rx="20" ry="8" fill="rgba(250,204,21,.5)"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BRANCH: REFORMER PİLATES ═══ -->
+<section class="branch b-pilates" id="b-pilates" aria-label="Reformer Pilates programı">
+  <div class="branch-inner">
+    <div class="branch-left-wrap">
+      <div class="branch-tag">Reformer Pilates</div>
+      <h2 class="branch-h2">Hizalama.<br>Denge.<br>Yenilenme.</h2>
+      <p class="branch-desc">Reformer aleti ile postür düzeltme, esneklik ve core güçlendirme. Çocuklara ve gençlere özel protokollerle kişiselleştirilmiş seans. Sadece birebir özel ders formatında sunulmaktadır.</p>
+      <div class="branch-metas">
+        <span class="branch-meta">Tüm yaşlar</span>
+        <span class="branch-meta">Yalnızca özel ders</span>
+      </div>
+      <a href="https://wa.me/905XXXXXXXXX?text=Merhaba%2C%20Reformer%20Pilates%20%C3%B6zel%20ders%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" class="branch-cta branch-cta-primary" style="background:#0d9488">
+        Bilgi Al
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="branch-illo" aria-hidden="true">
+      <!-- Reformer machine + figure in extension -->
+      <svg viewBox="0 0 420 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bg-pil" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ccfbf1"/><stop offset="1" stop-color="#99f6e4"/></linearGradient>
+          <linearGradient id="pil-g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2dd4bf"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+        </defs>
+        <ellipse cx="210" cy="150" rx="185" ry="130" fill="url(#bg-pil)"/>
+        <!-- Reformer frame -->
+        <rect x="40" y="195" width="340" height="22" rx="8" fill="#5eead4" opacity=".5"/>
+        <rect x="40" y="203" width="340" height="6" rx="3" fill="#2dd4bf" opacity=".4"/>
+        <!-- Reformer legs -->
+        <line x1="70" y1="217" x2="70" y2="248" stroke="#5eead4" stroke-width="8" stroke-linecap="round"/>
+        <line x1="350" y1="217" x2="350" y2="248" stroke="#5eead4" stroke-width="8" stroke-linecap="round"/>
+        <!-- Reformer headrest block -->
+        <rect x="40" y="175" width="68" height="22" rx="6" fill="#2dd4bf" opacity=".6"/>
+        <!-- Carriage -->
+        <rect x="118" y="183" width="210" height="14" rx="5" fill="#14b8a6" opacity=".7"/>
+        <!-- Springs (decorative lines) -->
+        <path d="M108 195 Q113 188 118 195 Q123 202 128 195 Q133 188 138 195 Q143 202 148 195" stroke="#5eead4" stroke-width="2.5" fill="none"/>
+        <path d="M285 195 Q290 188 295 195 Q300 202 305 195 Q310 188 315 195 Q320 202 325 195 Q330 188 335 195" stroke="#5eead4" stroke-width="2.5" fill="none"/>
+        <!-- Figure lying in extension -->
+        <!-- Head on headrest -->
+        <circle cx="88" cy="168" r="19" fill="#2dd4bf"/>
+        <circle cx="88" cy="168" r="19" fill="url(#pil-g)" opacity=".5"/>
+        <!-- Body -->
+        <path d="M105 172 Q185 175 285 183" stroke="url(#pil-g)" stroke-width="20" stroke-linecap="round"/>
+        <!-- Right leg (foot on footbar, extended) -->
+        <path d="M285 185 Q320 185 358 183" stroke="url(#pil-g)" stroke-width="16" stroke-linecap="round"/>
+        <!-- Left leg parallel -->
+        <path d="M285 198 Q320 198 358 196" stroke="#0f766e" stroke-width="14" stroke-linecap="round"/>
+        <!-- Right arm extended above head -->
+        <path d="M94 158 Q72 145 50 142" stroke="#0f766e" stroke-width="12" stroke-linecap="round"/>
+        <!-- Left arm -->
+        <path d="M94 173 Q72 170 50 170" stroke="#0f766e" stroke-width="12" stroke-linecap="round"/>
+        <!-- Foot resting on footbar -->
+        <ellipse cx="362" cy="185" rx="12" ry="7" fill="#2dd4bf" opacity=".7"/>
+        <!-- Horizontal reference lines (alignment) -->
+        <line x1="40" y1="140" x2="380" y2="140" stroke="rgba(45,212,191,.15)" stroke-width="1" stroke-dasharray="6 8"/>
+        <line x1="40" y1="168" x2="380" y2="168" stroke="rgba(45,212,191,.12)" stroke-width="1" stroke-dasharray="4 10"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STATS ═══ -->
+<div class="stats">
+  <div class="stat"><span class="stat-n" data-to="150">0</span><div class="stat-l">Aktif Öğrenci</div></div>
+  <div class="stat"><span class="stat-n" data-to="7">0</span><div class="stat-l">Program</div></div>
+  <div class="stat"><span class="stat-n" data-to="5">0</span><div class="stat-l">Yıl Deneyim</div></div>
+  <div class="stat"><span class="stat-n" data-to="98">0</span><div class="stat-l">% Memnuniyet</div></div>
+</div>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta" id="contact">
+  <div class="cta-word" aria-hidden="true">KIDS STATION</div>
   <div class="cta-inner">
-    <h2 class="cta-title aos aos-up">Ücretsiz deneme<br>dersiyle başlayın</h2>
-    <p class="cta-sub aos aos-up" style="transition-delay:.08s">Çocuğunuz için en doğru programı birlikte belirleyelim. Kayıt gerektirmez, hiçbir yükümlülük yoktur.</p>
-    <div class="cta-btns aos aos-up" style="transition-delay:.16s">
-      <a href="https://wa.me/905XXXXXXXXX?text=Merhaba%2C%20%C3%BCcretsiz%20deneme%20dersi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" class="btn-primary" style="font-size:16px; padding:17px 36px;">
-        💬 WhatsApp'tan Kayıt Ol
+    <h2 class="cta-h2">İlk adımı<br>birlikte atalım.</h2>
+    <p class="cta-sub">Çocuğunuz için en doğru programı ücretsiz deneme dersinde birlikte değerlendirelim.</p>
+    <p class="cta-note">* Ücretsiz deneme yalnızca grup dersleri için geçerlidir. Bireysel dersler için WhatsApp üzerinden bilgi alabilirsiniz.</p>
+    <div class="cta-btns">
+      <a href="https://kidsstationatasehir.com/basvuru" target="_blank" rel="noopener" class="btn-orange" style="font-size:16px;padding:15px 32px">
+        Ücretsiz Deneme Kayıt Formu
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="https://wa.me/905XXXXXXXXX" target="_blank" rel="noopener" class="btn-ghost" style="border-color:var(--border);color:var(--navy)">
+        WhatsApp ile İletişim
       </a>
     </div>
     <div class="cta-info">
-      <span class="cta-info-item">📍 Ataşehir, İstanbul</span>
-      <span class="cta-info-item">📞 0XXX XXX XX XX</span>
-      <span class="cta-info-item">🕐 Hft içi 09:00 – 21:00</span>
+      <span class="cta-info-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Ataşehir, İstanbul
+      </span>
+      <span class="cta-info-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Hft içi 09:00 – 21:00
+      </span>
+      <span class="cta-info-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        0XXX XXX XX XX
+      </span>
     </div>
   </div>
 </section>
 
-<!-- ── FOOTER ── -->
+<!-- ═══ FOOTER ═══ -->
 <footer>
-  <div class="foot-logo">
+  <div class="foot-brand">
     <img src="logo.jpg" alt="Kids Station">
     <span>Kids Station Ataşehir</span>
   </div>
@@ -700,45 +1134,202 @@
 </footer>
 
 <script>
-// Nav scroll
+gsap.registerPlugin(ScrollTrigger);
+
+/* ─── NAV ─── */
+const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => {
-  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+  nav.classList.toggle('scrolled', window.scrollY > 50);
 }, { passive: true });
 
-// AOS
-const aoObs = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); aoObs.unobserve(e.target); }
+/* ─── HERO MOUSE PARALLAX ─── */
+const heroCard = document.getElementById('hero-card');
+if(heroCard && window.matchMedia('(hover:hover)').matches) {
+  document.getElementById('hero').addEventListener('mousemove', e => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left - rect.width  / 2) / rect.width;
+    const y = (e.clientY - rect.top  - rect.height / 2) / rect.height;
+    gsap.to(heroCard, { rotationY: x * 6, rotationX: -y * 4, duration: .8, ease:'power2.out', transformPerspective:1000 });
   });
-}, { threshold: 0.1 });
-document.querySelectorAll('.aos').forEach(el => aoObs.observe(el));
+  document.getElementById('hero').addEventListener('mouseleave', () => {
+    gsap.to(heroCard, { rotationY: 0, rotationX: 0, duration: 1, ease:'power2.out' });
+  });
+}
 
-// Pyramid rows
-const pyrObs = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.classList.add('in');
-      pyrObs.unobserve(e.target);
+/* ─── JOURNEY ─── */
+const STAGES = [
+  {
+    age:'18–30', unit:'ay',
+    hl:'İlk adımlar',
+    desc:'Anne-babayla birlikte hareket eden, düşen, kalkan ve gülümseyen çocuklar. Sporla dost olmanın tam vakti.',
+    bg:'#fff9f5', dark:false,
+    chips:[{n:'Baby Gym',c:'c0',priv:false}]
+  },
+  {
+    age:'3', unit:'yaş',
+    hl:'Keşif dönemi',
+    desc:'Denge, koordinasyon ve temel hareket becerileri. Her çocuğun kendi ritminde ilerlediği, eğlencenin ön planda olduğu bir dönem.',
+    bg:'#f5fdf7', dark:false,
+    chips:[{n:'Baby Gym',c:'c0',priv:false},{n:'Hareket Eğitimi',c:'c1',priv:false}]
+  },
+  {
+    age:'4–5', unit:'yaş',
+    hl:'Temel atma',
+    desc:'Spor alışkanlıkları hayata yerleşir. Bu yaşta edinilen koordinasyon ve disiplin, ilerideki tüm spor performansının temelidir.',
+    bg:'#f4f8ff', dark:false,
+    chips:[{n:'Hareket Eğitimi',c:'c1',priv:false},{n:'Cimnastik',c:'c2',priv:false},{n:'Atletik Performans',c:'c3',priv:false}]
+  },
+  {
+    age:'6–8', unit:'yaş',
+    hl:'Gelişim ivmesi',
+    desc:'Motor becerilerin en hızlı geliştiği dönem. Birden fazla programla çocuğunuzun kapasitesini genişletmenin ideal zamanı.',
+    bg:'#fffbf0', dark:false,
+    chips:[{n:'Cimnastik',c:'c2',priv:false},{n:'Atletik Performans',c:'c3',priv:false},{n:'Çocuk Fitness',c:'c4',priv:false},{n:'Kick Boks',c:'c5',priv:true}]
+  },
+  {
+    age:'9–11', unit:'yaş',
+    hl:'Performans dönemi',
+    desc:'Güç, hız ve dayanıklılık bir arada gelişir. Çocuklar artık hedef koyabilir ve gelişimlerini hissedebilir.',
+    bg:'#faf5ff', dark:false,
+    chips:[{n:'Cimnastik',c:'c2',priv:false},{n:'Atletik Performans',c:'c3',priv:false},{n:'Çocuk Fitness',c:'c4',priv:false},{n:'Kick Boks',c:'c5',priv:true},{n:'Reformer Pilates',c:'c6',priv:true}]
+  },
+  {
+    age:'12–13', unit:'yaş',
+    hl:'Şampiyonluk çağı',
+    desc:'Hedefler netleşir. Spor bir yaşam biçimine dönüşür. Bu yaşta doğru antrenman, tüm potansiyeli açığa çıkarır.',
+    bg:'#06112b', dark:true,
+    chips:[{n:'Atletik Performans',c:'c3',priv:false},{n:'Çocuk Fitness',c:'c4',priv:false},{n:'Kick Boks',c:'c5',priv:true},{n:'Reformer Pilates',c:'c6',priv:true}]
+  }
+];
+
+const jPin    = document.getElementById('journey-pin');
+const jAge    = document.getElementById('j-age');
+const jUnit   = document.getElementById('j-unit');
+const jHl     = document.getElementById('j-hl');
+const jDesc   = document.getElementById('j-desc');
+const jChips  = document.getElementById('j-chips');
+const jDeco   = document.getElementById('j-deco');
+const jStageNum = document.getElementById('j-stagenum');
+const jLabelEls = document.querySelectorAll('.j-label-item');
+const jDotEls   = document.querySelectorAll('.j-dot');
+
+let curStage = -1;
+
+function setStage(i) {
+  if(i === curStage) return;
+  curStage = i;
+  const s = STAGES[i];
+
+  /* Background */
+  jPin.style.background = s.bg;
+  jPin.classList.toggle('j-dark', s.dark);
+
+  /* Big number deco */
+  jDeco.textContent = String(i + 1).padStart(2,'0');
+
+  /* Stage counter */
+  jStageNum.textContent = String(i + 1).padStart(2,'0') + ' / 06';
+
+  /* Animate content out then in */
+  gsap.to([jAge, jUnit, jHl, jDesc], {
+    opacity: 0, y: -18, duration: .22, ease:'power2.in',
+    onComplete: () => {
+      jAge.textContent  = s.age;
+      jUnit.textContent = s.unit;
+      jHl.textContent   = s.hl;
+      jDesc.textContent = s.desc;
+      gsap.fromTo([jAge, jUnit, jHl, jDesc],
+        { opacity:0, y:18 },
+        { opacity:1, y:0, duration:.35, ease:'power2.out', stagger:.04 }
+      );
     }
   });
-}, { threshold: 0.15 });
-document.querySelectorAll('.pyramid-row').forEach((row, i) => {
-  row.style.transitionDelay = (i * 0.08) + 's';
-  pyrObs.observe(row);
+
+  /* Chips */
+  const existing = jChips.querySelectorAll('.j-chip');
+  existing.forEach(c => { c.classList.remove('show'); });
+  setTimeout(() => {
+    jChips.innerHTML = '';
+    s.chips.forEach((ch, ci) => {
+      const el = document.createElement('span');
+      el.className = 'j-chip ' + ch.c;
+      el.setAttribute('role','listitem');
+      el.textContent = ch.n;
+      if(ch.priv) {
+        const badge = document.createElement('span');
+        badge.className = 'j-chip-priv';
+        badge.textContent = 'özel';
+        el.appendChild(badge);
+      }
+      jChips.appendChild(el);
+      setTimeout(() => el.classList.add('show'), ci * 70);
+    });
+  }, 160);
+
+  /* Labels */
+  jLabelEls.forEach((el, idx) => el.classList.toggle('active', idx === i));
+
+  /* Dots */
+  jDotEls.forEach((el, idx) => {
+    el.classList.toggle('active', idx === i);
+    el.setAttribute('aria-selected', String(idx === i));
+  });
+}
+
+setStage(0);
+
+/* Dot click */
+jDotEls.forEach((dot, i) => {
+  dot.addEventListener('click', () => {
+    const track = document.getElementById('journey-track');
+    const trackTop = track.getBoundingClientRect().top + window.scrollY;
+    const trackH   = track.offsetHeight - window.innerHeight;
+    const target   = trackTop + (i / (STAGES.length - 1)) * trackH;
+    window.scrollTo({ top: target, behavior: 'smooth' });
+  });
+  dot.addEventListener('keydown', e => {
+    if(e.key === 'Enter' || e.key === ' ') dot.click();
+  });
 });
 
-// Count up
-const coObs = new IntersectionObserver((entries) => {
+/* ScrollTrigger – watch journey progress */
+ScrollTrigger.create({
+  trigger: '#journey-track',
+  start: 'top top',
+  end: 'bottom bottom',
+  onUpdate: self => {
+    const p  = self.progress;
+    const si = Math.min(Math.floor(p * STAGES.length), STAGES.length - 1);
+    setStage(si);
+  }
+});
+
+/* ─── BRANCH REVEALS ─── */
+const revObs = new IntersectionObserver(entries => {
   entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    const el = e.target, target = +el.dataset.to;
-    if (isNaN(target)) return;
-    let v = 0, step = target / 40;
+    if(!e.isIntersecting) return;
+    e.target.querySelectorAll('.branch-left-wrap, .branch-illo').forEach((el, i) => {
+      setTimeout(() => el.classList.add('in'), i * 150);
+    });
+    revObs.unobserve(e.target);
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.branch').forEach(b => revObs.observe(b));
+
+/* ─── COUNT UP ─── */
+const coObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(!e.isIntersecting) return;
+    const el = e.target;
+    const to = +el.dataset.to;
+    const suf = el.dataset.suf || '+';
+    if(isNaN(to)) return;
+    let v = 0, step = to / 45;
     const t = setInterval(() => {
-      v = Math.min(v + step, target);
-      el.textContent = Math.round(v) + (target > 20 ? '+' : '');
-      if (v >= target) clearInterval(t);
-    }, 25);
+      v = Math.min(v + step, to);
+      el.textContent = Math.round(v) + suf;
+      if(v >= to) clearInterval(t);
+    }, 22);
     coObs.unobserve(el);
   });
 }, { threshold: 0.5 });
