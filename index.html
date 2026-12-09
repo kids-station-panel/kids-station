@@ -1,249 +1,623 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Kids Station" />
-  <meta name="theme-color" content="#1a2e6e" />
-  <title>Kids Station Ataşehir</title>
-  <meta name="description" content="Çocuğunuz için ücretsiz deneme dersi randevusu alın. Spora yolculuk burada başlar!" />
-  <meta property="og:title" content="Kids Station Ataşehir – Deneme Dersi Kaydı" />
-  <meta property="og:description" content="Çocuğunuz için ücretsiz deneme dersi randevusu alın. Spora yolculuk burada başlar!" />
-  <meta property="og:site_name" content="Kids Station Ataşehir" />
-  <meta property="og:image" content="https://kidsstationatasehir.com/logo.jpg" />
-  <meta name="theme-color" content="#1e3a5f" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Kids Station" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="icon-192.png" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Kids Station Ataşehir – Çocuk Spor Merkezi</title>
+  <meta name="description" content="Çocuğunuzun spor yolculuğu burada başlar. Futbol, jimnastik, basketbol ve daha fazlası. Ücretsiz deneme dersi için hemen yazılın!">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="theme-color" content="#06112b">
+  <meta property="og:title" content="Kids Station Ataşehir – Çocuk Spor Merkezi">
+  <meta property="og:description" content="Çocuğunuzun spor yolculuğu burada başlar.">
+  <meta property="og:image" content="logo.jpg">
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
-  <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyCQHb0oEx22LCrbnfWVgC_m0rdnS0_COy8",
-      authDomain: "kids-station-2eec5.firebaseapp.com",
-      projectId: "kids-station-2eec5",
-      storageBucket: "kids-station-2eec5.firebasestorage.app",
-      messagingSenderId: "953604122451",
-      appId: "1:953604122451:web:5cd8797a8803d9f776a3a6",
-      measurementId: "G-LBMJ4E3GN8"
-    };
-    firebase.initializeApp(firebaseConfig);
-  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { overflow-x: hidden; max-width: 100vw; }
-    body { font-family: 'Nunito', 'Segoe UI', sans-serif; background: #f0f4ff; }
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-thumb { background: #1e5cb3; border-radius: 3px; }
-    #root { overflow-x: hidden; max-width: 100vw; }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes popIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
-    @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-    .fade-in { animation: fadeIn 0.35s ease forwards; }
-    .pop-in { animation: popIn 0.3s ease forwards; }
-
-    .nav-btn:hover { opacity: 0.85; transform: scale(1.04); }
-    .nav-btn { transition: all 0.15s; }
-    .card-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(30,58,110,0.18) !important; }
-    .card-hover { transition: all 0.2s; }
-    input:focus, select:focus { border-color: #1e5cb3 !important; box-shadow: 0 0 0 3px rgba(30,92,179,0.15); }
-    input, select { transition: all 0.2s; }
-    button:active { transform: scale(0.97); }
-
-    /* ── RESPONSIVE ───────────────────────────────────────── */
-
-    /* ── NAV SCROLL ─────────────────────────────────────── */
-    .nav-scroll {
-      display: flex;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-      gap: 0;
-    }
-    .nav-scroll::-webkit-scrollbar { display: none; }
-    /* Mobil: sabit genişlik, yatay scroll */
-    .nav-scroll .nav-btn {
-      flex: 0 0 auto;
-      min-width: 58px;
-    }
-    /* Tablet+ (≥601px): tüm container genişliğini eşit doldur */
-    @media (min-width: 601px) {
-      .nav-scroll .nav-btn {
-        flex: 1 1 0;
-        min-width: 0;
-      }
+    :root {
+      --navy: #06112b;
+      --blue: #1e5cb3;
+      --electric: #4f8ef7;
+      --gold: #f59e0b;
+      --green: #22c55e;
+      --white: #ffffff;
     }
 
-    /* ── GRID ────────────────────────────────────────────── */
-    .grid-2col {
-      display: grid !important;
-      grid-template-columns: repeat(2, 1fr) !important;
-    }
-    .grid-3col {
-      display: grid !important;
-      grid-template-columns: repeat(3, 1fr) !important;
-    }
+    html { scroll-behavior: smooth; }
 
-    /* ── STAT CARDS ──────────────────────────────────────── */
-    .stat-cards {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    /* ── PAGE TITLE ──────────────────────────────────────── */
-    .ks-page-title { font-size: 26px; font-weight: 900; }
-
-    /* ── CALENDAR SCROLL ─────────────────────────────────── */
-    .cal-scroll {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    /* ── TABLE SCROLL ────────────────────────────────────── */
-    .table-scroll {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    /* ── CARD ────────────────────────────────────────────── */
-    .ks-card { overflow-x: hidden; }
-
-    /* ── MAIN CONTENT ────────────────────────────────────── */
-    .ks-main-content { -webkit-overflow-scrolling: touch; }
-
-    /* ── iPhone SAFE AREA ────────────────────────────────── */
-    .ks-header-top, .ks-safe-header {
-      padding-top: max(env(safe-area-inset-top, 0px), 0px);
-    }
     body {
-      padding-bottom: env(safe-area-inset-bottom, 0px);
-    }
-    /* Avatar aspect-ratio fix */
-    .ks-avatar-btn {
-      aspect-ratio: 1 / 1;
-      border-radius: 50% !important;
-      overflow: hidden !important;
-      flex-shrink: 0 !important;
+      font-family: 'Nunito', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
     }
 
-    /* ── TABLET (≤ 768px) ────────────────────────────────── */
-    @media (max-width: 768px) {
-      .ks-header-top { padding: 10px 12px 0 !important; }
-      .ks-header-row { margin-bottom: 8px !important; }
-      .ks-panel-label { display: none !important; }
-      .ks-btn-label { display: none !important; }
-      .ks-header-btn { padding: 8px 10px !important; min-height: 36px !important; }
-      .ks-main-content { padding: 14px 10px 24px !important; }
-      .ks-card { padding: 16px 14px !important; }
-      button { min-height: 40px; }
-      .nav-scroll .nav-btn { min-height: 52px; font-size: 10px !important; }
-      .nav-scroll .nav-btn > span:first-child { font-size: 16px !important; }
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 36px;
+      background: rgba(6,17,43,0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      transition: padding 0.3s;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none; color: white;
+    }
+    .nav-brand img {
+      width: 38px; height: 38px; border-radius: 10px;
+      object-fit: contain; background: white; padding: 4px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    }
+    .nav-brand-text { line-height: 1.2; }
+    .nav-brand-name { font-weight: 900; font-size: 14px; }
+    .nav-brand-sub { font-size: 11px; opacity: 0.5; font-weight: 600; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-wa {
+      display: flex; align-items: center; gap: 7px;
+      background: #25d366; color: white; text-decoration: none;
+      padding: 9px 18px; border-radius: 100px;
+      font-weight: 800; font-size: 13px; transition: all 0.2s;
+    }
+    .nav-wa:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,0.4); }
+    .nav-staff {
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.45); text-decoration: none;
+      padding: 8px 14px; border-radius: 100px;
+      font-weight: 700; font-size: 11px; transition: all 0.2s;
+    }
+    .nav-staff:hover { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.8); }
+    .nav-staff .label { display: none; }
+    @media(min-width:600px){ .nav-staff .label { display: inline; } }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 100px 24px 80px;
+      overflow: hidden;
+    }
+    .hero-aurora {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 60% at 15% 60%, rgba(30,92,179,0.5) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 85% 20%, rgba(79,142,247,0.35) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 40% at 55% 85%, rgba(245,158,11,0.2) 0%, transparent 55%);
+      animation: aurora 10s ease-in-out infinite alternate;
+    }
+    @keyframes aurora {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0.75; transform: scale(1.05); }
+    }
+    .hero-grid {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse at 50% 50%, black 30%, transparent 70%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 50%, black 30%, transparent 70%);
+    }
+    .hero-particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .p { position: absolute; opacity: 0; animation: pfloat linear infinite; }
+    @keyframes pfloat {
+      0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+      5% { opacity: 0.18; }
+      95% { opacity: 0.18; }
+      100% { transform: translateY(-15vh) rotate(720deg); opacity: 0; }
+    }
+    .hero-logo {
+      width: 110px; height: 110px; border-radius: 26px;
+      object-fit: contain; background: white; padding: 10px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.1);
+      margin-bottom: 28px; position: relative;
+      animation: logoin 1s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    @keyframes logoin { from { opacity:0; transform:scale(.5) translateY(24px); } to { opacity:1; transform:none; } }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(79,142,247,0.15); border: 1px solid rgba(79,142,247,0.35);
+      color: #93c5fd; padding: 7px 18px; border-radius: 100px;
+      font-size: 13px; font-weight: 800; letter-spacing: .3px;
+      margin-bottom: 22px; position: relative;
+      animation: fadeup .9s .3s both;
+    }
+    @keyframes fadeup { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:none; } }
+    .hero-title {
+      font-size: clamp(32px, 6.5vw, 76px);
+      font-weight: 900; line-height: 1.08; letter-spacing: -1.5px;
+      margin-bottom: 20px; position: relative;
+      animation: fadeup .9s .5s both;
+    }
+    .hero-title .grad {
+      background: linear-gradient(130deg, #93c5fd 0%, #4f8ef7 40%, #f59e0b 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero-sub {
+      font-size: clamp(15px, 2.2vw, 19px); color: rgba(255,255,255,0.6);
+      font-weight: 600; max-width: 580px; line-height: 1.65;
+      margin-bottom: 38px; position: relative;
+      animation: fadeup .9s .7s both;
+    }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; animation: fadeup .9s .9s both; }
+    .btn-p {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(130deg, #1e5cb3, #4f8ef7);
+      color: white; text-decoration: none;
+      padding: 16px 32px; border-radius: 100px;
+      font-weight: 900; font-size: 16px; border: none; cursor: pointer;
+      box-shadow: 0 10px 36px rgba(30,92,179,0.55); transition: all 0.25s;
+      font-family: inherit;
+    }
+    .btn-p:hover { transform: translateY(-3px); box-shadow: 0 18px 48px rgba(30,92,179,0.65); }
+    .btn-s {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.18);
+      color: white; text-decoration: none;
+      padding: 14px 28px; border-radius: 100px;
+      font-weight: 800; font-size: 16px; cursor: pointer; transition: all 0.25s;
+      font-family: inherit;
+    }
+    .btn-s:hover { background: rgba(255,255,255,0.14); transform: translateY(-3px); }
+    .scroll-hint {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      opacity: 0.4; animation: bounce 2.2s infinite;
+    }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0);} 55%{transform:translateX(-50%) translateY(9px);} }
+    .scroll-hint span { font-size: 10px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; }
+
+    /* ── STATS ── */
+    .stats-row {
+      display: flex; justify-content: center; flex-wrap: wrap;
+      background: rgba(255,255,255,0.03);
+      border-top: 1px solid rgba(255,255,255,0.07);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .stat {
+      flex: 1; min-width: 130px; padding: 28px 20px;
+      text-align: center; border-right: 1px solid rgba(255,255,255,0.07);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-n {
+      display: block; font-size: 38px; font-weight: 900; line-height: 1;
+      background: linear-gradient(135deg, var(--electric), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .stat-l { font-size: 12px; color: rgba(255,255,255,0.45); font-weight: 700; margin-top: 5px; }
+
+    /* ── JOURNEY ── */
+    #journey { position: relative; }
+    .j-sticky {
+      position: sticky; top: 0; height: 100vh;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .j-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(30,92,179,0.4) 0%, transparent 65%);
+      transition: background 0.9s ease;
+    }
+    .j-inner {
+      position: relative; z-index: 2;
+      max-width: 980px; width: 100%; padding: 0 24px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    .j-visual { position: relative; height: 300px; display: flex; align-items: center; justify-content: center; }
+    .j-scene {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transform: scale(0.85);
+      transition: opacity 0.55s, transform 0.55s;
+    }
+    .j-scene.on { opacity: 1; transform: scale(1); }
+    .j-emoji {
+      font-size: 130px; line-height: 1;
+      filter: drop-shadow(0 20px 60px rgba(0,0,0,0.5));
+      animation: pulse 3s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{transform:scale(1) rotate(-2deg);} 50%{transform:scale(1.06) rotate(2deg);} }
+    .j-texts { position: relative; min-height: 240px; }
+    .j-text {
+      position: absolute; top: 0; left: 0; right: 0;
+      opacity: 0; transform: translateY(18px);
+      transition: opacity 0.55s, transform 0.55s;
+    }
+    .j-text.on { opacity: 1; transform: translateY(0); }
+    .j-num { font-size: 90px; font-weight: 900; opacity: 0.06; line-height: 1; margin-bottom: -16px; }
+    .j-title {
+      font-size: clamp(26px, 3.5vw, 44px); font-weight: 900;
+      line-height: 1.12; margin-bottom: 16px;
+    }
+    .j-desc { font-size: 15px; color: rgba(255,255,255,0.6); font-weight: 600; line-height: 1.75; }
+    .j-dots {
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 8px; z-index: 3;
+    }
+    .j-dot {
+      width: 8px; height: 8px; border-radius: 100px;
+      background: rgba(255,255,255,0.2); transition: all 0.35s; cursor: pointer;
+    }
+    .j-dot.on { width: 26px; background: var(--electric); }
+
+    /* Mobile journey */
+    @media(max-width:680px){
+      .j-inner { grid-template-columns: 1fr; gap: 20px; text-align: center; }
+      .j-visual { height: 180px; }
+      .j-emoji { font-size: 90px; }
+      .j-texts { min-height: 200px; }
+      .j-num { font-size: 60px; }
     }
 
-    /* ── MOBİL (≤ 600px) ────────────────────────────────── */
-    @media (max-width: 600px) {
-      /* Header */
-      .ks-header-top { padding: 8px 10px 0 !important; }
-      .ks-header-row { margin-bottom: 6px !important; }
-      .ks-user-name { font-size: 11px !important; max-width: 100px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .ks-user-role { font-size: 10px !important; }
-      .ks-header-actions { gap: 6px !important; }
-      .ks-header-btn { padding: 6px 8px !important; font-size: 16px !important; min-height: 34px !important; }
+    /* ── SECTIONS COMMON ── */
+    .sec { padding: 90px 24px; }
+    .sec-inner { max-width: 1100px; margin: 0 auto; }
+    .sec-tag {
+      display: inline-block;
+      background: rgba(79,142,247,0.14); border: 1px solid rgba(79,142,247,0.28);
+      color: #93c5fd; padding: 6px 16px; border-radius: 100px;
+      font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .sec-title { font-size: clamp(28px, 4vw, 50px); font-weight: 900; line-height: 1.12; margin-bottom: 14px; }
+    .sec-sub { font-size: 16px; color: rgba(255,255,255,0.55); font-weight: 600; max-width: 580px; line-height: 1.65; }
 
-      /* Nav */
-      .nav-scroll .nav-btn { min-width: 56px; font-size: 10px !important; padding: 7px 4px 9px !important; }
-      .nav-scroll .nav-btn > span:first-child { font-size: 16px !important; }
+    /* ── BRANCHES ── */
+    .branches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%,260px), 1fr));
+      gap: 18px; margin-top: 50px;
+    }
+    .bc {
+      background: rgba(255,255,255,0.055);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 20px; padding: 28px 22px;
+      transition: all 0.3s;
+      opacity: 0; transform: translateY(28px);
+    }
+    .bc.vis { opacity: 1; transform: translateY(0); }
+    .bc:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(79,142,247,0.4);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .bc-emoji { font-size: 46px; display: block; margin-bottom: 14px; }
+    .bc-name { font-size: 20px; font-weight: 900; margin-bottom: 8px; }
+    .bc-age {
+      display: inline-block; background: rgba(79,142,247,0.18); color: #93c5fd;
+      border-radius: 100px; padding: 3px 12px; font-size: 11px; font-weight: 800; margin-bottom: 10px;
+    }
+    .bc-desc { font-size: 13px; color: rgba(255,255,255,0.5); font-weight: 600; line-height: 1.65; }
 
-      /* Grid: mobilde 1 kolon */
-      .grid-2col { grid-template-columns: 1fr !important; }
-      .grid-3col { grid-template-columns: repeat(2, 1fr) !important; }
+    /* ── BENEFITS ── */
+    .bens-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%,230px), 1fr));
+      gap: 18px; margin-top: 50px;
+    }
+    .ben {
+      text-align: center; padding: 36px 22px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px; transition: all 0.3s;
+      opacity: 0; transform: translateY(28px);
+    }
+    .ben.vis { opacity: 1; transform: translateY(0); }
+    .ben:hover { background: rgba(79,142,247,0.1); border-color: rgba(79,142,247,0.3); transform: translateY(-4px); }
+    .ben-icon { font-size: 50px; display: block; margin-bottom: 16px; }
+    .ben-title { font-size: 18px; font-weight: 900; margin-bottom: 10px; }
+    .ben-text { font-size: 13px; color: rgba(255,255,255,0.5); font-weight: 600; line-height: 1.65; }
 
-      /* Stat cards: 2x2 */
-      .stat-cards { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-
-      /* Content */
-      .ks-main-content { padding: 12px 8px 20px !important; }
-      .ks-page-title { font-size: 20px !important; }
-
-      /* Login */
-      .ks-login-card { padding: 28px 20px !important; }
-
-      /* Modal */
-      .ks-modal-inner { padding: 22px 16px !important; max-height: 88vh !important; }
+    /* ── CTA ── */
+    .cta-sec {
+      padding: 90px 24px;
+      background: linear-gradient(135deg, rgba(30,92,179,0.25), rgba(79,142,247,0.15));
+      border-top: 1px solid rgba(79,142,247,0.18);
+      border-bottom: 1px solid rgba(79,142,247,0.18);
+      text-align: center;
+    }
+    .cta-title { font-size: clamp(28px, 5vw, 54px); font-weight: 900; margin-bottom: 14px; }
+    .cta-sub { font-size: 17px; color: rgba(255,255,255,0.6); font-weight: 600; margin-bottom: 36px; }
+    .cta-info {
+      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 36px;
+    }
+    .cta-chip {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px; padding: 12px 20px;
+      font-size: 14px; font-weight: 700; color: rgba(255,255,255,0.75);
     }
 
-    /* ── KÜÇÜK MOBİL (≤ 390px) ──────────────────────────── */
-    @media (max-width: 390px) {
-      .ks-header-btn { padding: 5px 7px !important; }
-      .ks-header-actions { gap: 4px !important; }
-      .nav-scroll .nav-btn { min-width: 50px; }
-      .stat-cards { gap: 6px; }
+    /* ── FOOTER ── */
+    footer {
+      padding: 36px 24px; border-top: 1px solid rgba(255,255,255,0.07); text-align: center;
+    }
+    .foot-brand {
+      display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 14px;
+    }
+    .foot-brand img {
+      width: 30px; height: 30px; border-radius: 8px; background: white; padding: 3px; object-fit: contain;
+    }
+    .foot-brand span { font-weight: 900; font-size: 14px; }
+    .foot-copy { font-size: 12px; color: rgba(255,255,255,0.28); font-weight: 600; }
+
+    /* ── REVEAL ── */
+    .rev { opacity: 0; transform: translateY(28px); transition: opacity .7s, transform .7s; }
+    .rev.vis { opacity: 1; transform: none; }
+
+    /* ── MOBILE NAV ── */
+    @media(max-width:500px){
+      nav { padding: 12px 16px; }
+      .nav-wa span.txt { display: none; }
     }
   </style>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script async src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script>if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}</script>
 </head>
 <body>
-<div id="ks-splash" style="position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#06112b 0%,#0f2460 60%,#1e5cb3 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity 0.35s ease">
-  <img src="/logo.jpg" alt="Kids Station" style="width:100px;height:100px;border-radius:20px;object-fit:contain;background:#fff;padding:8px;box-shadow:0 8px 32px rgba(0,0,0,0.4)">
-  <div style="width:48px;height:48px;border:4px solid rgba(255,255,255,0.2);border-top-color:#fff;border-radius:50%;animation:ks-spin 0.75s linear infinite"></div>
-  <style>@keyframes ks-spin{to{transform:rotate(360deg)}}</style>
+
+<!-- NAVBAR -->
+<nav id="nav">
+  <a href="#" class="nav-brand">
+    <img src="logo.jpg" alt="Kids Station">
+    <div class="nav-brand-text">
+      <div class="nav-brand-name">Kids Station</div>
+      <div class="nav-brand-sub">Ataşehir Spor Merkezi</div>
+    </div>
+  </a>
+  <div class="nav-actions">
+    <a href="https://wa.me/905XXXXXXXXX?text=Merhaba%2C%20deneme%20dersi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" class="nav-wa">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.994 1.994C6.479 1.994 2 6.473 2 11.988c0 1.76.459 3.413 1.261 4.845L2 22.007l5.335-1.397A9.955 9.955 0 0011.994 22c5.515 0 9.994-4.479 9.994-9.994s-4.479-10.012-9.994-10.012zm0 18.206a8.182 8.182 0 01-4.17-1.141l-.299-.178-3.096.811.825-3.015-.196-.311A8.153 8.153 0 013.812 11.988c0-4.516 3.672-8.188 8.182-8.188s8.188 3.672 8.188 8.188-3.672 8.212-8.188 8.212z"/></svg>
+      <span class="txt">WhatsApp</span>
+    </a>
+    <a href="panel.html" class="nav-staff">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+      <span class="label">Personel Girişi</span>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-aurora"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-particles" id="ptcl"></div>
+  <img src="logo.jpg" alt="Kids Station Ataşehir" class="hero-logo">
+  <div class="hero-badge">⭐ Ataşehir'in Çocuk Spor Merkezi</div>
+  <h1 class="hero-title">Çocuğunuzun Spor<br><span class="grad">Yolculuğu Burada</span> Başlar</h1>
+  <p class="hero-sub">Futbol, jimnastik, basketbol ve daha pek çok branşta uzman antrenörlerimizle çocuğunuzun fiziksel ve sosyal gelişimine katkı sağlıyoruz.</p>
+  <div class="hero-btns">
+    <a href="https://wa.me/905XXXXXXXXX?text=Merhaba%2C%20%C3%BCcretsiz%20deneme%20dersi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" class="btn-p">
+      🎯 Ücretsiz Deneme Dersi
+    </a>
+    <a href="#branches" class="btn-s">Branşlarımız →</a>
+  </div>
+  <div class="scroll-hint">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    <span>Keşfet</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-row">
+  <div class="stat rev"><span class="stat-n" data-to="150">0</span><div class="stat-l">Aktif Öğrenci</div></div>
+  <div class="stat rev"><span class="stat-n" data-to="9">0</span><div class="stat-l">Branş</div></div>
+  <div class="stat rev"><span class="stat-n" data-to="10">0</span><div class="stat-l">Uzman Antrenör</div></div>
+  <div class="stat rev"><span class="stat-n" data-to="5">0</span><div class="stat-l">Yıl Deneyim</div></div>
 </div>
-<div id="root"></div>
-<!-- Acil splash kapatma + hata yakalayıcı -->
+
+<!-- SCROLL JOURNEY -->
+<div id="journey">
+  <div class="j-sticky">
+    <div class="j-bg" id="jbg"></div>
+    <div class="j-inner">
+      <!-- Visual -->
+      <div class="j-visual">
+        <div class="j-scene on" id="js0"><span class="j-emoji">🌟</span></div>
+        <div class="j-scene" id="js1"><span class="j-emoji">⚽</span></div>
+        <div class="j-scene" id="js2"><span class="j-emoji">🤸</span></div>
+        <div class="j-scene" id="js3"><span class="j-emoji">🏀</span></div>
+        <div class="j-scene" id="js4"><span class="j-emoji">🏆</span></div>
+      </div>
+      <!-- Text -->
+      <div class="j-texts">
+        <div class="j-text on" id="jt0">
+          <div class="j-num">01</div>
+          <h2 class="j-title">Her Çocuk Bir Şampiyon Adayıdır</h2>
+          <p class="j-desc">Kids Station Ataşehir olarak her çocuğun kendi potansiyelini keşfetmesine destek oluyoruz. Spor sadece hareket değil, bir yaşam biçimidir.</p>
+        </div>
+        <div class="j-text" id="jt1">
+          <div class="j-num">02</div>
+          <h2 class="j-title">Futbol ile Takım Ruhu</h2>
+          <p class="j-desc">Futbol sahasında sadece top koşturmuyoruz. Çocuklarımız takım çalışmasını, iletişimi ve disiplini öğreniyor. Haftada 2–3 antrenman, 5–14 yaş arası.</p>
+        </div>
+        <div class="j-text" id="jt2">
+          <div class="j-num">03</div>
+          <h2 class="j-title">Jimnastik ile Esneklik ve Denge</h2>
+          <p class="j-desc">Jimnastik, bedenin en doğal gelişim yoludur. Koordinasyon, denge ve esneklik küçük yaşta temellenir. 4–10 yaş arası başlamak büyük avantaj.</p>
+        </div>
+        <div class="j-text" id="jt3">
+          <div class="j-num">04</div>
+          <h2 class="j-title">Basketbol ile Hız ve Strateji</h2>
+          <p class="j-desc">Çabuk düşünme, hızlı karar verme ve takım stratejisi. Basketbol hem zihni hem de bedeni geliştiren eşsiz bir spordur. 7–14 yaş arası.</p>
+        </div>
+        <div class="j-text" id="jt4">
+          <div class="j-num">05</div>
+          <h2 class="j-title">Başarıya Birlikte Ulaşıyoruz</h2>
+          <p class="j-desc">Her çocuğun gelişimini takip ediyor, ailelerle birlikte büyüme yolculuğunda yer alıyoruz. Bu başarı, hepimizin başarısıdır.</p>
+        </div>
+      </div>
+    </div>
+    <!-- Dots -->
+    <div class="j-dots" id="jdots">
+      <div class="j-dot on" onclick="goScene(0)"></div>
+      <div class="j-dot" onclick="goScene(1)"></div>
+      <div class="j-dot" onclick="goScene(2)"></div>
+      <div class="j-dot" onclick="goScene(3)"></div>
+      <div class="j-dot" onclick="goScene(4)"></div>
+    </div>
+  </div>
+</div>
+
+<!-- BRANCHES -->
+<section class="sec" id="branches">
+  <div class="sec-inner">
+    <div class="rev">
+      <div class="sec-tag">Programlarımız</div>
+      <h2 class="sec-title">Hangi Branşta<br>Parlamak İstiyorsunuz?</h2>
+      <p class="sec-sub">9 farklı branşta uzman antrenörlerimiz çocuğunuzu en iyi şekilde yetiştiriyor.</p>
+    </div>
+    <div class="branches-grid">
+      <div class="bc"><span class="bc-emoji">⚽</span><div class="bc-name">Futbol</div><span class="bc-age">5–14 yaş</span><p class="bc-desc">Takım ruhu, koordinasyon ve kondisyon. Haftada 2–3 antrenman.</p></div>
+      <div class="bc"><span class="bc-emoji">🤸</span><div class="bc-name">Jimnastik</div><span class="bc-age">4–10 yaş</span><p class="bc-desc">Esneklik, denge ve beden farkındalığı. Küçük yaşlarda en doğal gelişim.</p></div>
+      <div class="bc"><span class="bc-emoji">🏀</span><div class="bc-name">Basketbol</div><span class="bc-age">7–14 yaş</span><p class="bc-desc">Hız, strateji ve yüksek enerji. Basketbol düşünmeyi hızlandırır.</p></div>
+      <div class="bc"><span class="bc-emoji">🏊</span><div class="bc-name">Yüzme</div><span class="bc-age">3+ yaş</span><p class="bc-desc">En temel hayatta kalma becerisi. Suya erken alışmak büyük avantaj.</p></div>
+      <div class="bc"><span class="bc-emoji">🎾</span><div class="bc-name">Tenis</div><span class="bc-age">6–14 yaş</span><p class="bc-desc">Konsantrasyon, el-göz koordinasyonu ve sabır. Bir yaşam boyu sporu.</p></div>
+      <div class="bc"><span class="bc-emoji">🏐</span><div class="bc-name">Voleybol</div><span class="bc-age">8–15 yaş</span><p class="bc-desc">Takım koordinasyonu ve yüksek sıçrama gücü. Zevkli ve sosyal.</p></div>
+      <div class="bc"><span class="bc-emoji">💃</span><div class="bc-name">Dans</div><span class="bc-age">4–12 yaş</span><p class="bc-desc">Ritim, yaratıcılık ve özgüven. Çocuğun duygusal ifadesini geliştirir.</p></div>
+      <div class="bc"><span class="bc-emoji">🥊</span><div class="bc-name">Boks</div><span class="bc-age">8–14 yaş</span><p class="bc-desc">Öz savunma, disiplin ve kondisyon. Kontrollü ortamda güvenle öğrenme.</p></div>
+      <div class="bc"><span class="bc-emoji">🥋</span><div class="bc-name">Karate</div><span class="bc-age">5–14 yaş</span><p class="bc-desc">Disiplin, saygı ve öz kontrol. Doğu sporlarının en güzel değerleri.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="sec" style="background:rgba(255,255,255,0.02);">
+  <div class="sec-inner">
+    <div class="rev" style="text-align:center; margin-bottom:48px;">
+      <div class="sec-tag">Neden Spor?</div>
+      <h2 class="sec-title">Sporun Çocuğunuza Kattıkları</h2>
+    </div>
+    <div class="bens-grid">
+      <div class="ben"><span class="ben-icon">💪</span><div class="ben-title">Fiziksel Gelişim</div><p class="ben-text">Kemik ve kas gelişimi, koordinasyon ve motor becerilerin en hızlı ilerlediği yaşlarda doğru antrenman hayati önem taşır.</p></div>
+      <div class="ben"><span class="ben-icon">🤝</span><div class="ben-title">Sosyal Beceriler</div><p class="ben-text">Takım çalışması, paylaşma ve iletişim. Spor, çocuğun sosyal dünyasını zenginleştiren en doğal ortamı sağlar.</p></div>
+      <div class="ben"><span class="ben-icon">🧠</span><div class="ben-title">Özgüven</div><p class="ben-text">Her başarı, her ilerleme çocuğun öz algısını olumlu yönde şekillendirir. Spor, en güçlü özgüven kaynağıdır.</p></div>
+      <div class="ben"><span class="ben-icon">🎯</span><div class="ben-title">Disiplin & Odak</div><p class="ben-text">Düzenli antrenman alışkanlığı, okul başarısına ve hayatın tüm alanlarına yansıyan disiplin ve odak gücü kazandırır.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+  <div class="sec-inner rev">
+    <h2 class="cta-title">İlk Adımı Birlikte Atalım</h2>
+    <p class="cta-sub">Ücretsiz deneme dersinde çocuğunuzun en sevdiği branşı birlikte keşfedelim.</p>
+    <a href="https://wa.me/905XXXXXXXXX?text=Merhaba%2C%20%C3%BCcretsiz%20deneme%20dersi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" class="btn-p" style="margin:0 auto; font-size:17px; padding:18px 40px;">
+      💬 WhatsApp'tan Kayıt Ol
+    </a>
+    <div class="cta-info">
+      <div class="cta-chip">📍 Ataşehir, İstanbul</div>
+      <div class="cta-chip">📞 0XXX XXX XX XX</div>
+      <div class="cta-chip">🕐 Hft içi 09:00–21:00</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-brand">
+    <img src="logo.jpg" alt="Kids Station">
+    <span>Kids Station Ataşehir</span>
+  </div>
+  <p class="foot-copy">© 2026 Kids Station Ataşehir. Tüm hakları saklıdır.</p>
+</footer>
+
 <script>
-  window.onerror = function(msg, src, line) {
-    var s = document.getElementById('ks-splash');
-    if (s) s.style.display = 'none';
-    document.getElementById('root').innerHTML =
-      '<div style="padding:30px;font-family:sans-serif;max-width:500px;margin:40px auto;background:#fee2e2;border-radius:12px;border:2px solid #ef4444">' +
-      '<h2 style="color:#991b1b;margin:0 0 12px">⚠️ Uygulama Hatası</h2>' +
-      '<p style="color:#7f1d1d;font-size:14px;margin:0 0 8px"><b>Hata:</b> ' + msg + '</p>' +
-      '<p style="color:#7f1d1d;font-size:12px;margin:0 0 16px"><b>Kaynak:</b> ' + src + ' — Satır: ' + line + '</p>' +
-      '<button onclick="location.reload()" style="background:#dc2626;color:#fff;border:none;padding:10px 20px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer">🔄 Yenile</button>' +
-      '</div>';
-    return false;
-  };
-  (function() {
-    var t = setTimeout(function() {
-      var s = document.getElementById('ks-splash');
-      if (s) { s.style.opacity = '0'; setTimeout(function() { if(s.parentNode) s.parentNode.removeChild(s); }, 400); }
-    }, 8000);
-    window._ksSplashTimer = t;
-  })();
-</script>
-<script src="app.min.js?v=119"></script>
-<script>
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("/sw.js").then(function(reg) {
-      // Yeni SW varsa hemen aktive et (cache sorunlarını önler)
-      if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
-      reg.addEventListener('updatefound', function() {
-        var nw = reg.installing;
-        if (nw) nw.addEventListener('statechange', function() {
-          if (nw.state === 'installed' && reg.active) {
-            nw.postMessage({ type: 'SKIP_WAITING' });
-          }
-        });
-      });
-    }).catch(function() {});
+gsap.registerPlugin(ScrollTrigger);
+
+// ── SCROLL JOURNEY ──
+const SCENES = 5;
+document.getElementById('journey').style.height = (SCENES * 100) + 'vh';
+
+const jBgs = [
+  'radial-gradient(ellipse at 25% 50%, rgba(30,92,179,0.45) 0%, transparent 65%)',
+  'radial-gradient(ellipse at 70% 35%, rgba(22,163,74,0.38) 0%, transparent 65%)',
+  'radial-gradient(ellipse at 50% 70%, rgba(139,92,246,0.38) 0%, transparent 65%)',
+  'radial-gradient(ellipse at 20% 55%, rgba(234,88,12,0.38) 0%, transparent 65%)',
+  'radial-gradient(ellipse at 75% 50%, rgba(245,158,11,0.42) 0%, transparent 65%)',
+];
+
+let cur = 0;
+
+function goScene(i) {
+  document.getElementById('js' + cur)?.classList.remove('on');
+  document.getElementById('jt' + cur)?.classList.remove('on');
+  document.querySelectorAll('.j-dot')[cur]?.classList.remove('on');
+  cur = i;
+  document.getElementById('js' + i)?.classList.add('on');
+  document.getElementById('jt' + i)?.classList.add('on');
+  document.querySelectorAll('.j-dot')[i]?.classList.add('on');
+  document.getElementById('jbg').style.background = jBgs[i];
+}
+
+goScene(0);
+
+ScrollTrigger.create({
+  trigger: '#journey',
+  start: 'top top',
+  end: 'bottom bottom',
+  scrub: true,
+  onUpdate(self) {
+    const s = Math.min(SCENES - 1, Math.floor(self.progress * SCENES));
+    if (s !== cur) goScene(s);
   }
+});
+
+// ── PARTICLES ──
+const emojis = ['⚽','🏀','🤸','🎾','⭐','🏆','💫','🏐','🥊'];
+const ptcl = document.getElementById('ptcl');
+for (let i = 0; i < 14; i++) {
+  const d = document.createElement('div');
+  d.className = 'p';
+  d.textContent = emojis[i % emojis.length];
+  d.style.cssText = `left:${Math.random()*100}%;font-size:${18+Math.random()*18}px;animation-duration:${9+Math.random()*14}s;animation-delay:${Math.random()*18}s`;
+  ptcl.appendChild(d);
+}
+
+// ── INTERSECTION OBSERVER ──
+const io = new IntersectionObserver((es) => {
+  es.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('vis'), i * 70);
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.rev, .bc, .ben').forEach(el => io.observe(el));
+
+// ── COUNT UP ──
+const co = new IntersectionObserver((es) => {
+  es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, target = +el.dataset.to;
+    let v = 0, step = target / 45;
+    const t = setInterval(() => {
+      v = Math.min(v + step, target);
+      el.textContent = Math.round(v) + '+';
+      if (v >= target) clearInterval(t);
+    }, 28);
+    co.unobserve(el);
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('[data-to]').forEach(el => co.observe(el));
+
+// ── NAVBAR COMPACT ON SCROLL ──
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').style.padding = window.scrollY > 50 ? '10px 36px' : '16px 36px';
+}, { passive: true });
 </script>
 </body>
 </html>

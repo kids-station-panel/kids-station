@@ -2,7 +2,7 @@
   "name": "Kids Station Ataşehir",
   "short_name": "Kids Station",
   "description": "Kids Station Ataşehir – Spor Merkezi",
-  "start_url": "/?panel=1",
+  "start_url": "/panel.html?panel=1",
   "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",

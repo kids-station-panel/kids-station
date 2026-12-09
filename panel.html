@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Kids Station" />
+  <meta name="theme-color" content="#1a2e6e" />
+  <title>Kids Station Ataşehir</title>
+  <meta name="description" content="Çocuğunuz için ücretsiz deneme dersi randevusu alın. Spora yolculuk burada başlar!" />
+  <meta property="og:title" content="Kids Station Ataşehir – Deneme Dersi Kaydı" />
+  <meta property="og:description" content="Çocuğunuz için ücretsiz deneme dersi randevusu alın. Spora yolculuk burada başlar!" />
+  <meta property="og:site_name" content="Kids Station Ataşehir" />
+  <meta property="og:image" content="https://kidsstationatasehir.com/logo.jpg" />
+  <meta name="theme-color" content="#1e3a5f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kids Station" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCQHb0oEx22LCrbnfWVgC_m0rdnS0_COy8",
+      authDomain: "kids-station-2eec5.firebaseapp.com",
+      projectId: "kids-station-2eec5",
+      storageBucket: "kids-station-2eec5.firebasestorage.app",
+      messagingSenderId: "953604122451",
+      appId: "1:953604122451:web:5cd8797a8803d9f776a3a6",
+      measurementId: "G-LBMJ4E3GN8"
+    };
+    firebase.initializeApp(firebaseConfig);
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { overflow-x: hidden; max-width: 100vw; }
+    body { font-family: 'Nunito', 'Segoe UI', sans-serif; background: #f0f4ff; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-thumb { background: #1e5cb3; border-radius: 3px; }
+    #root { overflow-x: hidden; max-width: 100vw; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeIn 0.35s ease forwards; }
+    .pop-in { animation: popIn 0.3s ease forwards; }
+
+    .nav-btn:hover { opacity: 0.85; transform: scale(1.04); }
+    .nav-btn { transition: all 0.15s; }
+    .card-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(30,58,110,0.18) !important; }
+    .card-hover { transition: all 0.2s; }
+    input:focus, select:focus { border-color: #1e5cb3 !important; box-shadow: 0 0 0 3px rgba(30,92,179,0.15); }
+    input, select { transition: all 0.2s; }
+    button:active { transform: scale(0.97); }
+
+    /* ── RESPONSIVE ───────────────────────────────────────── */
+
+    /* ── NAV SCROLL ─────────────────────────────────────── */
+    .nav-scroll {
+      display: flex;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      gap: 0;
+    }
+    .nav-scroll::-webkit-scrollbar { display: none; }
+    /* Mobil: sabit genişlik, yatay scroll */
+    .nav-scroll .nav-btn {
+      flex: 0 0 auto;
+      min-width: 58px;
+    }
+    /* Tablet+ (≥601px): tüm container genişliğini eşit doldur */
+    @media (min-width: 601px) {
+      .nav-scroll .nav-btn {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+    }
+
+    /* ── GRID ────────────────────────────────────────────── */
+    .grid-2col {
+      display: grid !important;
+      grid-template-columns: repeat(2, 1fr) !important;
+    }
+    .grid-3col {
+      display: grid !important;
+      grid-template-columns: repeat(3, 1fr) !important;
+    }
+
+    /* ── STAT CARDS ──────────────────────────────────────── */
+    .stat-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    /* ── PAGE TITLE ──────────────────────────────────────── */
+    .ks-page-title { font-size: 26px; font-weight: 900; }
+
+    /* ── CALENDAR SCROLL ─────────────────────────────────── */
+    .cal-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* ── TABLE SCROLL ────────────────────────────────────── */
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* ── CARD ────────────────────────────────────────────── */
+    .ks-card { overflow-x: hidden; }
+
+    /* ── MAIN CONTENT ────────────────────────────────────── */
+    .ks-main-content { -webkit-overflow-scrolling: touch; }
+
+    /* ── iPhone SAFE AREA ────────────────────────────────── */
+    .ks-header-top, .ks-safe-header {
+      padding-top: max(env(safe-area-inset-top, 0px), 0px);
+    }
+    body {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    /* Avatar aspect-ratio fix */
+    .ks-avatar-btn {
+      aspect-ratio: 1 / 1;
+      border-radius: 50% !important;
+      overflow: hidden !important;
+      flex-shrink: 0 !important;
+    }
+
+    /* ── TABLET (≤ 768px) ────────────────────────────────── */
+    @media (max-width: 768px) {
+      .ks-header-top { padding: 10px 12px 0 !important; }
+      .ks-header-row { margin-bottom: 8px !important; }
+      .ks-panel-label { display: none !important; }
+      .ks-btn-label { display: none !important; }
+      .ks-header-btn { padding: 8px 10px !important; min-height: 36px !important; }
+      .ks-main-content { padding: 14px 10px 24px !important; }
+      .ks-card { padding: 16px 14px !important; }
+      button { min-height: 40px; }
+      .nav-scroll .nav-btn { min-height: 52px; font-size: 10px !important; }
+      .nav-scroll .nav-btn > span:first-child { font-size: 16px !important; }
+    }
+
+    /* ── MOBİL (≤ 600px) ────────────────────────────────── */
+    @media (max-width: 600px) {
+      /* Header */
+      .ks-header-top { padding: 8px 10px 0 !important; }
+      .ks-header-row { margin-bottom: 6px !important; }
+      .ks-user-name { font-size: 11px !important; max-width: 100px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .ks-user-role { font-size: 10px !important; }
+      .ks-header-actions { gap: 6px !important; }
+      .ks-header-btn { padding: 6px 8px !important; font-size: 16px !important; min-height: 34px !important; }
+
+      /* Nav */
+      .nav-scroll .nav-btn { min-width: 56px; font-size: 10px !important; padding: 7px 4px 9px !important; }
+      .nav-scroll .nav-btn > span:first-child { font-size: 16px !important; }
+
+      /* Grid: mobilde 1 kolon */
+      .grid-2col { grid-template-columns: 1fr !important; }
+      .grid-3col { grid-template-columns: repeat(2, 1fr) !important; }
+
+      /* Stat cards: 2x2 */
+      .stat-cards { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+
+      /* Content */
+      .ks-main-content { padding: 12px 8px 20px !important; }
+      .ks-page-title { font-size: 20px !important; }
+
+      /* Login */
+      .ks-login-card { padding: 28px 20px !important; }
+
+      /* Modal */
+      .ks-modal-inner { padding: 22px 16px !important; max-height: 88vh !important; }
+    }
+
+    /* ── KÜÇÜK MOBİL (≤ 390px) ──────────────────────────── */
+    @media (max-width: 390px) {
+      .ks-header-btn { padding: 5px 7px !important; }
+      .ks-header-actions { gap: 4px !important; }
+      .nav-scroll .nav-btn { min-width: 50px; }
+      .stat-cards { gap: 6px; }
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script async src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}</script>
+</head>
+<body>
+<div id="ks-splash" style="position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#06112b 0%,#0f2460 60%,#1e5cb3 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity 0.35s ease">
+  <img src="/logo.jpg" alt="Kids Station" style="width:100px;height:100px;border-radius:20px;object-fit:contain;background:#fff;padding:8px;box-shadow:0 8px 32px rgba(0,0,0,0.4)">
+  <div style="width:48px;height:48px;border:4px solid rgba(255,255,255,0.2);border-top-color:#fff;border-radius:50%;animation:ks-spin 0.75s linear infinite"></div>
+  <style>@keyframes ks-spin{to{transform:rotate(360deg)}}</style>
+</div>
+<div id="root"></div>
+<!-- Acil splash kapatma + hata yakalayıcı -->
+<script>
+  window.onerror = function(msg, src, line) {
+    var s = document.getElementById('ks-splash');
+    if (s) s.style.display = 'none';
+    document.getElementById('root').innerHTML =
+      '<div style="padding:30px;font-family:sans-serif;max-width:500px;margin:40px auto;background:#fee2e2;border-radius:12px;border:2px solid #ef4444">' +
+      '<h2 style="color:#991b1b;margin:0 0 12px">⚠️ Uygulama Hatası</h2>' +
+      '<p style="color:#7f1d1d;font-size:14px;margin:0 0 8px"><b>Hata:</b> ' + msg + '</p>' +
+      '<p style="color:#7f1d1d;font-size:12px;margin:0 0 16px"><b>Kaynak:</b> ' + src + ' — Satır: ' + line + '</p>' +
+      '<button onclick="location.reload()" style="background:#dc2626;color:#fff;border:none;padding:10px 20px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer">🔄 Yenile</button>' +
+      '</div>';
+    return false;
+  };
+  (function() {
+    var t = setTimeout(function() {
+      var s = document.getElementById('ks-splash');
+      if (s) { s.style.opacity = '0'; setTimeout(function() { if(s.parentNode) s.parentNode.removeChild(s); }, 400); }
+    }, 8000);
+    window._ksSplashTimer = t;
+  })();
+</script>
+<script src="app.min.js?v=120"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/sw.js").then(function(reg) {
+      // Yeni SW varsa hemen aktive et (cache sorunlarını önler)
+      if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+      reg.addEventListener('updatefound', function() {
+        var nw = reg.installing;
+        if (nw) nw.addEventListener('statechange', function() {
+          if (nw.state === 'installed' && reg.active) {
+            nw.postMessage({ type: 'SKIP_WAITING' });
+          }
+        });
+      });
+    }).catch(function() {});
+  }
+</script>
+</body>
+</html>
