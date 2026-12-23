@@ -64,21 +64,25 @@ if(page==="notifications")return/*#__PURE__*/React.createElement("div",{classNam
 if(page==="announcements")return/*#__PURE__*/React.createElement("div",{className:"fade-in"},/*#__PURE__*/React.createElement("div",{className:"ks-page-title",style:{marginBottom:4,color:C.text}},"📢 Duyurular"),/*#__PURE__*/React.createElement("div",{style:{fontSize:14,color:C.textDim,marginBottom:18,fontWeight:600}},"Tüm duyurular"),(announcements||[]).length===0?/*#__PURE__*/React.createElement(Card,null,/*#__PURE__*/React.createElement("div",{style:{textAlign:"center",padding:"32px 0",color:C.textDim,fontSize:14}},"Henüz duyuru yok.")):(announcements||[]).slice().reverse().map(a=>/*#__PURE__*/React.createElement(Card,{key:a.id,style:{marginBottom:12}},/*#__PURE__*/React.createElement("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:8}},/*#__PURE__*/React.createElement("div",{style:{fontWeight:900,fontSize:15,color:C.text}},a.title),/*#__PURE__*/React.createElement("div",{style:{fontSize:11,color:C.textDim,fontWeight:600,flexShrink:0,marginLeft:8}},fmtDate(a.date))),/*#__PURE__*/React.createElement("div",{style:{fontSize:13,color:C.textMid,fontWeight:600,lineHeight:1.6}},a.content),a.important&&/*#__PURE__*/React.createElement(Badge,{color:C.red,style:{marginTop:8}},"❗ Önemli"))));// ── MESAJLAR (aktif) ──
 if(page==="messages")return/*#__PURE__*/React.createElement("div",{className:"fade-in"},/*#__PURE__*/React.createElement("div",{className:"ks-page-title",style:{marginBottom:4,color:C.text}},"💬 Mesajlar"),/*#__PURE__*/React.createElement("div",{style:{fontSize:14,color:C.textDim,marginBottom:18,fontWeight:600}},"Mesajlaşma"),/*#__PURE__*/React.createElement(MessagesPage,{members:members,channels:channels||[],setChannels:setChannels||(()=>{}),channelMessages:channelMessages||[],setChannelMessages:setChannelMessages||(()=>{}),isAdmin:false,currentUser:user}));// ── TAKVİM ──
 if(page==="bilgiGuncelleme")return/*#__PURE__*/React.createElement(function({pendingRegs,setPendingRegs,members,setMembers,groups,branches,canEdit}){
+  // Persistent state - survives parent re-renders which cause component remount
+  if(!window._ksBga)window._ksBga={view:"list",selected:null};
   const isMobile=useIsMobile(600);
   const containerRef=React.useRef(null);
-  const[view,setView]=React.useState("list");
-  const[selected,setSelected]=React.useState(null);
+  const[view,setViewRaw]=React.useState(window._ksBga.view);
+  const[selected,setSelectedRaw]=React.useState(window._ksBga.selected);
+  const setView=(v)=>{window._ksBga.view=v;setViewRaw(v);};
+  const setSelected=(s)=>{window._ksBga.selected=s;setSelectedRaw(s);};
   const[filter,setFilter]=React.useState("bekliyor");
   const[search,setSearch]=React.useState("");
   const[matchMode,setMatchMode]=React.useState(null);
   const[matchSearch,setMatchSearch]=React.useState("");
   const[selectedMatch,setSelectedMatch]=React.useState(null);
   const[saving,setSaving]=React.useState(false);
-  const[approveForm,setApproveForm]=React.useState({branchName:"",lessonType:"Grup",selectedGroupIds:[],totalLessons:8,usedLessons:0,startDate:"",endDate:"",weeklyDays:[],notes:""});
+  const[approveForm,setApproveForm]=React.useState({branchName:"",branchId:null,lessonType:"Grup",selectedGroupIds:[],totalLessons:8,usedLessons:0,startDate:"",endDate:"",weeklyDays:[],notes:""});
   const db=firebase.firestore();
   const statusLabel={bekliyor:"Bekliyor",onaylandi:"Onaylandı",reddedildi:"Reddedildi",inceleniyor:"İnceleniyor"};
   const statusColor={bekliyor:C.orange,onaylandi:C.green,reddedildi:C.red,inceleniyor:C.blue};
-  const goView=(v)=>{setView(v);setTimeout(()=>{if(containerRef.current)containerRef.current.scrollTop=0;},0);};
+  const goView=(v)=>{setView(v);setTimeout(()=>{if(containerRef.current)containerRef.current.scrollTop=0;},50);};
   const filtered=(pendingRegs||[]).filter(r=>{
     const matchF=filter==="hepsi"||r.status===filter;
     const q=search.toLowerCase();
@@ -93,7 +97,7 @@ if(page==="bilgiGuncelleme")return/*#__PURE__*/React.createElement(function({pen
   };
   const openDetail=(reg)=>{
     setSelected(reg);
-    setApproveForm({branchName:"",lessonType:"Grup",selectedGroupIds:[],totalLessons:8,usedLessons:0,startDate:"",endDate:"",weeklyDays:[],notes:""});
+    setApproveForm({branchName:"",branchId:null,lessonType:"Grup",selectedGroupIds:[],totalLessons:8,usedLessons:0,startDate:"",endDate:"",weeklyDays:[],notes:""});
     setMatchMode(null);
     setMatchSearch((reg.studentName||"").split(" ")[0]||"");
     setSelectedMatch(null);
@@ -118,6 +122,8 @@ if(page==="bilgiGuncelleme")return/*#__PURE__*/React.createElement(function({pen
     catch(e){showKsToast("⚠️ Hata: "+e.message,C.red);}
     setSaving(false);
   };
+  // Get group's branch name via branchId lookup (groups use branchId, not branchName directly)
+  const getGroupBranchName=(g)=>(branches||[]).find(b=>b.id===g.branchId)?.name||g.branchName||"";
   const toggleGroupSel=(groupId)=>{
     const sel=approveForm.selectedGroupIds;
     const newSel=sel.includes(groupId)?sel.filter(id=>id!==groupId):[...sel,groupId];
@@ -139,7 +145,7 @@ if(page==="bilgiGuncelleme")return/*#__PURE__*/React.createElement(function({pen
       const childId=Date.now()+1;
       const childName=((reg.studentFirstName||"")+" "+(reg.studentLastName||"")).trim()||reg.studentName||"";
       const pkg=Number(approveForm.totalLessons)>0?{name:approveForm.branchName+" Paketi",totalLessons:Number(approveForm.totalLessons)||8,usedLessons:Number(approveForm.usedLessons)||0,startDate:approveForm.startDate||null,endDate:approveForm.endDate||null,weeklyDays:approveForm.weeklyDays||[],createdAt:now}:null;
-      const enrollment={id:Date.now()+2,branchName:approveForm.branchName,lessonType:approveForm.lessonType||"Grup",groupIds:approveForm.selectedGroupIds||[],activePackage:pkg,packageHistory:[],attendance:[]};
+      const enrollment={id:Date.now()+2,branchName:approveForm.branchName,branchId:approveForm.branchId||null,lessonType:approveForm.lessonType||"Grup",groupIds:approveForm.selectedGroupIds||[],activePackage:pkg,packageHistory:[],attendance:[]};
       const newChild={id:childId,parentId:parentId,name:childName,birthDate:reg.birthDate||null,status:"Aktif",trainerNote:reg.trainerNote||"",photo:null,reports:[],source:"Bilgi Güncelleme Formu",healthInfo:reg.healthInfo||null,enrollments:[enrollment],addedAt:now};
       if(matchMode==="existing"&&selectedMatch){
         const updated={...selectedMatch,children:[...(selectedMatch.children||[]),newChild],_order:Date.now()};
@@ -158,10 +164,10 @@ if(page==="bilgiGuncelleme")return/*#__PURE__*/React.createElement(function({pen
         batch.update(fsDb.collection("groups").doc(String(g.id)),{studentIds:newIds});
         return{...g,studentIds:newIds};
       });
-      if(typeof setGroups==="function")setGroups(updatedGroupsLocal);
       batch.update(fsDb.collection("bilgiGuncelleme").doc(reg.id),{status:"onaylandi",reviewedAt:now,linkedMemberId:parentId,linkedChildId:childId,adminNote:approveForm.notes||null});
       setPendingRegs(prev=>prev.map(r=>r.id===reg.id?{...r,status:"onaylandi",linkedMemberId:parentId,linkedChildId:childId}:r));
       await batch.commit();
+      window._ksBga={view:"list",selected:null};
       showKsToast("✅ Öğrenci başarıyla sisteme eklendi!",C.green);
       goView("list");
     }catch(e){showKsToast("⚠️ Kayıt hatası: "+e.message,C.red);console.error(e);}
@@ -217,11 +223,19 @@ if(page==="bilgiGuncelleme")return/*#__PURE__*/React.createElement(function({pen
   if(view==="detail"&&selected){
     const reg=selected;
     const hMap={chronic:"Kronik rahatsızlık",allergy:"Alerji",medication:"Düzenli ilaç",special:"Özel durum"};
-    const dynBranches=(branches&&branches.length>0)?branches.map(b=>b.name):["Futbol","Jimnastik","Yüzme","Basketbol","Tenis","Dans"];
-    const availGroups=(groups||[]).filter(g=>g.isActive!==false&&(!approveForm.branchName||g.branchName===approveForm.branchName));
+    // Branch list from branches prop
+    const dynBranches=branches&&branches.length>0?branches:[{id:null,name:"Futbol"},{id:null,name:"Jimnastik"},{id:null,name:"Yüzme"},{id:null,name:"Basketbol"},{id:null,name:"Tenis"},{id:null,name:"Dans"}];
+    // Filter groups by branchId (primary) or branchName (fallback), case-insensitive
+    const availGroups=(groups||[]).filter(g=>{
+      if(g.isActive===false)return false;
+      if(!approveForm.branchName)return true;
+      const selBranch=dynBranches.find(b=>b.name===approveForm.branchName);
+      if(selBranch&&selBranch.id&&g.branchId&&String(g.branchId)===String(selBranch.id))return true;
+      return(g.branchName||"").toLowerCase().trim()===approveForm.branchName.toLowerCase().trim();
+    });
     const lessonsLeft=Number(approveForm.totalLessons||0)-Number(approveForm.usedLessons||0);
     return/*#__PURE__*/React.createElement("div",{ref:containerRef,style:{padding:isMobile?"12px":"24px",maxWidth:720}},
-      React.createElement("button",{onClick:()=>goView("list"),style:{marginBottom:16,padding:"8px 18px",borderRadius:10,border:"none",cursor:"pointer",background:C.card,color:C.text,fontWeight:700,fontSize:14}},"← Listeye Dön"),
+      React.createElement("button",{onClick:()=>{window._ksBga={view:"list",selected:null};goView("list");},style:{marginBottom:16,padding:"8px 18px",borderRadius:10,border:"none",cursor:"pointer",background:C.card,color:C.text,fontWeight:700,fontSize:14}},"← Listeye Dön"),
       React.createElement(Card,null,
         React.createElement(CardTitle,{color:C.blue,icon:"👤"},"Öğrenci Bilgileri"),
         React.createElement("div",{style:{display:"grid",gridTemplateColumns:isMobile?"1fr":"1fr 1fr",gap:"8px 16px"}},
@@ -261,9 +275,13 @@ if(page==="bilgiGuncelleme")return/*#__PURE__*/React.createElement(function({pen
       React.createElement(Card,{style:{marginTop:12}},
         React.createElement(CardTitle,{color:C.blue,icon:"🏫"},"2. Branş ve Ders Türü"),
         React.createElement("div",{style:{display:"flex",gap:10,flexWrap:"wrap",alignItems:"center"}},
-          React.createElement("select",{value:approveForm.branchName,onChange:e=>{setApproveForm(prev=>({...prev,branchName:e.target.value,selectedGroupIds:[],weeklyDays:[]}));},style:{flex:1,minWidth:140,padding:"10px",borderRadius:8,border:"1px solid "+C.border,background:C.bg,color:C.text,fontSize:14}},
+          React.createElement("select",{value:approveForm.branchName,onChange:e=>{
+            const name=e.target.value;
+            const branchObj=dynBranches.find(b=>b.name===name)||{};
+            setApproveForm(prev=>({...prev,branchName:name,branchId:branchObj.id||null,selectedGroupIds:[],weeklyDays:[]}));
+          },style:{flex:1,minWidth:140,padding:"10px",borderRadius:8,border:"1px solid "+C.border,background:C.bg,color:C.text,fontSize:14}},
             React.createElement("option",{value:""},"-- Branş Seçin --"),
-            dynBranches.map(b=>React.createElement("option",{key:b,value:b},b))
+            dynBranches.map(b=>React.createElement("option",{key:b.id||b.name,value:b.name},b.name))
           ),
           React.createElement("div",{style:{display:"flex",gap:6}},
             ["Grup","Bireysel"].map(lt=>
@@ -274,7 +292,7 @@ if(page==="bilgiGuncelleme")return/*#__PURE__*/React.createElement(function({pen
       ),
       approveForm.lessonType==="Grup"&&React.createElement(Card,{style:{marginTop:12}},
         React.createElement(CardTitle,{color:C.green,icon:"👥"},"3. Grup Seçimi"),
-        availGroups.length===0?React.createElement("div",{style:{color:C.textDim,fontSize:14,textAlign:"center",padding:"16px 0"}},approveForm.branchName?"Bu branşa ait aktif grup bulunamadı.":"Lütfen önce branş seçin."):
+        availGroups.length===0?React.createElement("div",{style:{color:C.textDim,fontSize:14,textAlign:"center",padding:"16px 0"}},approveForm.branchName?("\""+approveForm.branchName+"\" branşına ait aktif grup bulunamadı. Grup oluşturulduktan sonra ekleyebilirsiniz."):"Lütfen önce branş seçin."):
         React.createElement("div",{style:{display:"flex",flexDirection:"column",gap:8}},
           availGroups.map(g=>
             React.createElement("div",{key:g.id,onClick:()=>toggleGroupSel(g.id),style:{padding:"12px 16px",borderRadius:12,cursor:"pointer",display:"flex",justifyContent:"space-between",alignItems:"center",border:"2px solid "+(approveForm.selectedGroupIds.includes(g.id)?C.green:C.border),background:approveForm.selectedGroupIds.includes(g.id)?C.green+"11":C.card}},
@@ -312,7 +330,7 @@ if(page==="bilgiGuncelleme")return/*#__PURE__*/React.createElement(function({pen
           React.createElement("span",{style:{color:C.text,fontSize:14}},"ders hakkı tanımlanacak")
         )
       ),
-      React.createElement("div",{style:{display:"flex",gap:10,marginTop:16,flexWrap:"wrap"}},
+      React.createElement("div",{style:{display:"flex",gap:10,marginTop:16,flexWrap:"wrap",paddingBottom:40}},
         React.createElement("button",{onClick:handleApprove,disabled:saving,style:{flex:1,minWidth:140,padding:"14px",borderRadius:12,border:"none",cursor:saving?"not-allowed":"pointer",background:saving?C.border:C.green,color:"#fff",fontWeight:900,fontSize:15,boxShadow:saving?"none":"0 4px 16px "+C.green+"44"}},saving?"⏳ Kaydediliyor...":"✅ Kaydı Onayla"),
         React.createElement("button",{onClick:handleHold,disabled:saving,style:{padding:"14px 20px",borderRadius:12,border:"none",cursor:"pointer",background:C.blue+"22",color:C.blue,fontWeight:800,fontSize:14}},"🔖 İncele"),
         React.createElement("button",{onClick:handleReject,disabled:saving,style:{padding:"14px 20px",borderRadius:12,border:"none",cursor:"pointer",background:C.red+"22",color:C.red,fontWeight:800,fontSize:14}},"✖ Reddet")
@@ -455,21 +473,25 @@ const activeUserIds=new Set((appUsers||[]).filter(u=>u.status!=="deleted").map(u
 finance:null,reports:/*#__PURE__*/React.createElement(ReportsPage,{members:members,staff:visibleStaff,canEdit:canEdit}),notifications:/*#__PURE__*/React.createElement(NotificationsPage,{members:members,finance:finance,staff:visibleStaff,groups:groups||[],dismissedNotifs:dismissedNotifs,setDismissedNotifs:setDismissedNotifs,readNotifs:readNotifs,setReadNotifs:setReadNotifs}),calendar:/*#__PURE__*/React.createElement(CalendarPage,{members:members,staff:visibleStaff,schedule:schedule,setSchedule:setSchedule,isAdmin:canEdit,currentUser:user,canAdd:canEdit,branches:branches,userAccounts:appUsers,groups:(groups||[]).filter(g=>g.isActive!==false)}),advanced:/*#__PURE__*/React.createElement(AdvancedReportsPage,{members:members,staff:visibleStaff}),messages:/*#__PURE__*/React.createElement(MessagesPage,{members:members,channels:channels,setChannels:setChannels,channelMessages:channelMessages,setChannelMessages:setChannelMessages,isAdmin:canEdit,currentUser:user}),users:/*#__PURE__*/React.createElement(UserManagementPage,{canEdit:canEdit,onPreviewTeacher:u=>setPreviewTeacher({...u,role:"teacher"}),onTeacherCreated:(uid,name,email,phone,branch)=>{const today=new Date().toISOString().slice(0,10);const newStaffRecord={id:uid,name,email,phone:phone||"",role:"Antrenör",employmentType:"Tam Zamanlı",shift:"Sabah",emergencyContact:"",address:"",birthDate:"",startDate:today,branches:branch?[branch]:[],salary:0,salaryHistory:[],notes:"",username:uid,userId:uid,photo:null,individualStudents:[],isTeacherAccount:true,userStatus:"active"};// Doğrudan Firestore'a yaz — batch delete-recreate'ten daha güvenilir
 db.collection("staff").doc(String(uid)).set({...newStaffRecord,_order:Date.now()}).then(()=>console.log("[KS] Staff kaydı oluşturuldu:",uid)).catch(e=>console.warn("[KS] Staff yazma hatası:",e));// React state optimistic güncelle (setStaff kullanmıyoruz — fsSave conflict önlemek için)
 setStaffRaw(prev=>{if(prev.find(s=>s.id===uid||s.userId===uid))return prev;return[...prev,newStaffRecord];});},onTeacherStatusChange:(uid,newStatus)=>{db.collection("staff").doc(String(uid)).update({userStatus:newStatus}).catch(e=>console.warn("[KS] Staff status güncelleme hatası:",e));setStaffRaw(prev=>prev.map(s=>s.userId===uid||s.id===uid||s.username===uid?{...s,userStatus:newStatus}:s));},onTeacherEdited:(uid,name,phone)=>{db.collection("staff").doc(String(uid)).update({name,phone:phone||""}).catch(e=>console.warn("[KS] Staff edit hatası:",e));setStaffRaw(prev=>prev.map(s=>s.userId===uid||s.id===uid||s.username===uid?{...s,name,phone:phone||s.phone}:s));},branches:branches}),branches:/*#__PURE__*/React.createElement(BranchesPage,{branches:branches,setBranches:setBranches,canEdit:canEdit}),groups:/*#__PURE__*/React.createElement(GroupsPage,{groups:groups,setGroups:setGroups,branches:branches,staff:visibleStaff,members:members,setMembers:setMembers,canEdit:canEdit,userAccounts:appUsers}),att_table:/*#__PURE__*/React.createElement(AttendanceTablePage,{groups:groups,members:members,attendance:attendance}),activity:/*#__PURE__*/React.createElement(ActivityPage,{visibleStaff:visibleStaff}),mesai:/*#__PURE__*/React.createElement(MesaiPage,{timeEntries:timeEntries,staff:visibleStaff}),bilgiGuncelleme:/*#__PURE__*/React.createElement(function({pendingRegs,setPendingRegs,members,setMembers,groups,branches,canEdit}){
+  // Persistent state - survives parent re-renders which cause component remount
+  if(!window._ksBga)window._ksBga={view:"list",selected:null};
   const isMobile=useIsMobile(600);
   const containerRef=React.useRef(null);
-  const[view,setView]=React.useState("list");
-  const[selected,setSelected]=React.useState(null);
+  const[view,setViewRaw]=React.useState(window._ksBga.view);
+  const[selected,setSelectedRaw]=React.useState(window._ksBga.selected);
+  const setView=(v)=>{window._ksBga.view=v;setViewRaw(v);};
+  const setSelected=(s)=>{window._ksBga.selected=s;setSelectedRaw(s);};
   const[filter,setFilter]=React.useState("bekliyor");
   const[search,setSearch]=React.useState("");
   const[matchMode,setMatchMode]=React.useState(null);
   const[matchSearch,setMatchSearch]=React.useState("");
   const[selectedMatch,setSelectedMatch]=React.useState(null);
   const[saving,setSaving]=React.useState(false);
-  const[approveForm,setApproveForm]=React.useState({branchName:"",lessonType:"Grup",selectedGroupIds:[],totalLessons:8,usedLessons:0,startDate:"",endDate:"",weeklyDays:[],notes:""});
+  const[approveForm,setApproveForm]=React.useState({branchName:"",branchId:null,lessonType:"Grup",selectedGroupIds:[],totalLessons:8,usedLessons:0,startDate:"",endDate:"",weeklyDays:[],notes:""});
   const db=firebase.firestore();
   const statusLabel={bekliyor:"Bekliyor",onaylandi:"Onaylandı",reddedildi:"Reddedildi",inceleniyor:"İnceleniyor"};
   const statusColor={bekliyor:C.orange,onaylandi:C.green,reddedildi:C.red,inceleniyor:C.blue};
-  const goView=(v)=>{setView(v);setTimeout(()=>{if(containerRef.current)containerRef.current.scrollTop=0;},0);};
+  const goView=(v)=>{setView(v);setTimeout(()=>{if(containerRef.current)containerRef.current.scrollTop=0;},50);};
   const filtered=(pendingRegs||[]).filter(r=>{
     const matchF=filter==="hepsi"||r.status===filter;
     const q=search.toLowerCase();
@@ -484,7 +506,7 @@ setStaffRaw(prev=>{if(prev.find(s=>s.id===uid||s.userId===uid))return prev;retur
   };
   const openDetail=(reg)=>{
     setSelected(reg);
-    setApproveForm({branchName:"",lessonType:"Grup",selectedGroupIds:[],totalLessons:8,usedLessons:0,startDate:"",endDate:"",weeklyDays:[],notes:""});
+    setApproveForm({branchName:"",branchId:null,lessonType:"Grup",selectedGroupIds:[],totalLessons:8,usedLessons:0,startDate:"",endDate:"",weeklyDays:[],notes:""});
     setMatchMode(null);
     setMatchSearch((reg.studentName||"").split(" ")[0]||"");
     setSelectedMatch(null);
@@ -509,6 +531,8 @@ setStaffRaw(prev=>{if(prev.find(s=>s.id===uid||s.userId===uid))return prev;retur
     catch(e){showKsToast("⚠️ Hata: "+e.message,C.red);}
     setSaving(false);
   };
+  // Get group's branch name via branchId lookup (groups use branchId, not branchName directly)
+  const getGroupBranchName=(g)=>(branches||[]).find(b=>b.id===g.branchId)?.name||g.branchName||"";
   const toggleGroupSel=(groupId)=>{
     const sel=approveForm.selectedGroupIds;
     const newSel=sel.includes(groupId)?sel.filter(id=>id!==groupId):[...sel,groupId];
@@ -530,7 +554,7 @@ setStaffRaw(prev=>{if(prev.find(s=>s.id===uid||s.userId===uid))return prev;retur
       const childId=Date.now()+1;
       const childName=((reg.studentFirstName||"")+" "+(reg.studentLastName||"")).trim()||reg.studentName||"";
       const pkg=Number(approveForm.totalLessons)>0?{name:approveForm.branchName+" Paketi",totalLessons:Number(approveForm.totalLessons)||8,usedLessons:Number(approveForm.usedLessons)||0,startDate:approveForm.startDate||null,endDate:approveForm.endDate||null,weeklyDays:approveForm.weeklyDays||[],createdAt:now}:null;
-      const enrollment={id:Date.now()+2,branchName:approveForm.branchName,lessonType:approveForm.lessonType||"Grup",groupIds:approveForm.selectedGroupIds||[],activePackage:pkg,packageHistory:[],attendance:[]};
+      const enrollment={id:Date.now()+2,branchName:approveForm.branchName,branchId:approveForm.branchId||null,lessonType:approveForm.lessonType||"Grup",groupIds:approveForm.selectedGroupIds||[],activePackage:pkg,packageHistory:[],attendance:[]};
       const newChild={id:childId,parentId:parentId,name:childName,birthDate:reg.birthDate||null,status:"Aktif",trainerNote:reg.trainerNote||"",photo:null,reports:[],source:"Bilgi Güncelleme Formu",healthInfo:reg.healthInfo||null,enrollments:[enrollment],addedAt:now};
       if(matchMode==="existing"&&selectedMatch){
         const updated={...selectedMatch,children:[...(selectedMatch.children||[]),newChild],_order:Date.now()};
@@ -549,10 +573,10 @@ setStaffRaw(prev=>{if(prev.find(s=>s.id===uid||s.userId===uid))return prev;retur
         batch.update(fsDb.collection("groups").doc(String(g.id)),{studentIds:newIds});
         return{...g,studentIds:newIds};
       });
-      if(typeof setGroups==="function")setGroups(updatedGroupsLocal);
       batch.update(fsDb.collection("bilgiGuncelleme").doc(reg.id),{status:"onaylandi",reviewedAt:now,linkedMemberId:parentId,linkedChildId:childId,adminNote:approveForm.notes||null});
       setPendingRegs(prev=>prev.map(r=>r.id===reg.id?{...r,status:"onaylandi",linkedMemberId:parentId,linkedChildId:childId}:r));
       await batch.commit();
+      window._ksBga={view:"list",selected:null};
       showKsToast("✅ Öğrenci başarıyla sisteme eklendi!",C.green);
       goView("list");
     }catch(e){showKsToast("⚠️ Kayıt hatası: "+e.message,C.red);console.error(e);}
@@ -608,11 +632,19 @@ setStaffRaw(prev=>{if(prev.find(s=>s.id===uid||s.userId===uid))return prev;retur
   if(view==="detail"&&selected){
     const reg=selected;
     const hMap={chronic:"Kronik rahatsızlık",allergy:"Alerji",medication:"Düzenli ilaç",special:"Özel durum"};
-    const dynBranches=(branches&&branches.length>0)?branches.map(b=>b.name):["Futbol","Jimnastik","Yüzme","Basketbol","Tenis","Dans"];
-    const availGroups=(groups||[]).filter(g=>g.isActive!==false&&(!approveForm.branchName||g.branchName===approveForm.branchName));
+    // Branch list from branches prop
+    const dynBranches=branches&&branches.length>0?branches:[{id:null,name:"Futbol"},{id:null,name:"Jimnastik"},{id:null,name:"Yüzme"},{id:null,name:"Basketbol"},{id:null,name:"Tenis"},{id:null,name:"Dans"}];
+    // Filter groups by branchId (primary) or branchName (fallback), case-insensitive
+    const availGroups=(groups||[]).filter(g=>{
+      if(g.isActive===false)return false;
+      if(!approveForm.branchName)return true;
+      const selBranch=dynBranches.find(b=>b.name===approveForm.branchName);
+      if(selBranch&&selBranch.id&&g.branchId&&String(g.branchId)===String(selBranch.id))return true;
+      return(g.branchName||"").toLowerCase().trim()===approveForm.branchName.toLowerCase().trim();
+    });
     const lessonsLeft=Number(approveForm.totalLessons||0)-Number(approveForm.usedLessons||0);
     return/*#__PURE__*/React.createElement("div",{ref:containerRef,style:{padding:isMobile?"12px":"24px",maxWidth:720}},
-      React.createElement("button",{onClick:()=>goView("list"),style:{marginBottom:16,padding:"8px 18px",borderRadius:10,border:"none",cursor:"pointer",background:C.card,color:C.text,fontWeight:700,fontSize:14}},"← Listeye Dön"),
+      React.createElement("button",{onClick:()=>{window._ksBga={view:"list",selected:null};goView("list");},style:{marginBottom:16,padding:"8px 18px",borderRadius:10,border:"none",cursor:"pointer",background:C.card,color:C.text,fontWeight:700,fontSize:14}},"← Listeye Dön"),
       React.createElement(Card,null,
         React.createElement(CardTitle,{color:C.blue,icon:"👤"},"Öğrenci Bilgileri"),
         React.createElement("div",{style:{display:"grid",gridTemplateColumns:isMobile?"1fr":"1fr 1fr",gap:"8px 16px"}},
@@ -652,9 +684,13 @@ setStaffRaw(prev=>{if(prev.find(s=>s.id===uid||s.userId===uid))return prev;retur
       React.createElement(Card,{style:{marginTop:12}},
         React.createElement(CardTitle,{color:C.blue,icon:"🏫"},"2. Branş ve Ders Türü"),
         React.createElement("div",{style:{display:"flex",gap:10,flexWrap:"wrap",alignItems:"center"}},
-          React.createElement("select",{value:approveForm.branchName,onChange:e=>{setApproveForm(prev=>({...prev,branchName:e.target.value,selectedGroupIds:[],weeklyDays:[]}));},style:{flex:1,minWidth:140,padding:"10px",borderRadius:8,border:"1px solid "+C.border,background:C.bg,color:C.text,fontSize:14}},
+          React.createElement("select",{value:approveForm.branchName,onChange:e=>{
+            const name=e.target.value;
+            const branchObj=dynBranches.find(b=>b.name===name)||{};
+            setApproveForm(prev=>({...prev,branchName:name,branchId:branchObj.id||null,selectedGroupIds:[],weeklyDays:[]}));
+          },style:{flex:1,minWidth:140,padding:"10px",borderRadius:8,border:"1px solid "+C.border,background:C.bg,color:C.text,fontSize:14}},
             React.createElement("option",{value:""},"-- Branş Seçin --"),
-            dynBranches.map(b=>React.createElement("option",{key:b,value:b},b))
+            dynBranches.map(b=>React.createElement("option",{key:b.id||b.name,value:b.name},b.name))
           ),
           React.createElement("div",{style:{display:"flex",gap:6}},
             ["Grup","Bireysel"].map(lt=>
@@ -665,7 +701,7 @@ setStaffRaw(prev=>{if(prev.find(s=>s.id===uid||s.userId===uid))return prev;retur
       ),
       approveForm.lessonType==="Grup"&&React.createElement(Card,{style:{marginTop:12}},
         React.createElement(CardTitle,{color:C.green,icon:"👥"},"3. Grup Seçimi"),
-        availGroups.length===0?React.createElement("div",{style:{color:C.textDim,fontSize:14,textAlign:"center",padding:"16px 0"}},approveForm.branchName?"Bu branşa ait aktif grup bulunamadı.":"Lütfen önce branş seçin."):
+        availGroups.length===0?React.createElement("div",{style:{color:C.textDim,fontSize:14,textAlign:"center",padding:"16px 0"}},approveForm.branchName?("\""+approveForm.branchName+"\" branşına ait aktif grup bulunamadı. Grup oluşturulduktan sonra ekleyebilirsiniz."):"Lütfen önce branş seçin."):
         React.createElement("div",{style:{display:"flex",flexDirection:"column",gap:8}},
           availGroups.map(g=>
             React.createElement("div",{key:g.id,onClick:()=>toggleGroupSel(g.id),style:{padding:"12px 16px",borderRadius:12,cursor:"pointer",display:"flex",justifyContent:"space-between",alignItems:"center",border:"2px solid "+(approveForm.selectedGroupIds.includes(g.id)?C.green:C.border),background:approveForm.selectedGroupIds.includes(g.id)?C.green+"11":C.card}},
@@ -703,7 +739,7 @@ setStaffRaw(prev=>{if(prev.find(s=>s.id===uid||s.userId===uid))return prev;retur
           React.createElement("span",{style:{color:C.text,fontSize:14}},"ders hakkı tanımlanacak")
         )
       ),
-      React.createElement("div",{style:{display:"flex",gap:10,marginTop:16,flexWrap:"wrap"}},
+      React.createElement("div",{style:{display:"flex",gap:10,marginTop:16,flexWrap:"wrap",paddingBottom:40}},
         React.createElement("button",{onClick:handleApprove,disabled:saving,style:{flex:1,minWidth:140,padding:"14px",borderRadius:12,border:"none",cursor:saving?"not-allowed":"pointer",background:saving?C.border:C.green,color:"#fff",fontWeight:900,fontSize:15,boxShadow:saving?"none":"0 4px 16px "+C.green+"44"}},saving?"⏳ Kaydediliyor...":"✅ Kaydı Onayla"),
         React.createElement("button",{onClick:handleHold,disabled:saving,style:{padding:"14px 20px",borderRadius:12,border:"none",cursor:"pointer",background:C.blue+"22",color:C.blue,fontWeight:800,fontSize:14}},"🔖 İncele"),
         React.createElement("button",{onClick:handleReject,disabled:saving,style:{padding:"14px 20px",borderRadius:12,border:"none",cursor:"pointer",background:C.red+"22",color:C.red,fontWeight:800,fontSize:14}},"✖ Reddet")
