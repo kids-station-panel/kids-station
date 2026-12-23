@@ -260,10 +260,10 @@ if(page==="bilgiGuncelleme")return/*#__PURE__*/React.createElement(function({pen
           reg.email&&React.createElement("div",null,React.createElement("div",{style:{fontSize:11,color:C.textDim,fontWeight:700}},"E-POSTA"),React.createElement("div",{style:{fontWeight:700}},reg.email)),
           (reg.district||reg.neighborhood)&&React.createElement("div",null,React.createElement("div",{style:{fontSize:11,color:C.textDim,fontWeight:700}},"İLÇE / MAHALLE"),React.createElement("div",{style:{fontWeight:700}},(reg.district||"")+(reg.neighborhood?" / "+reg.neighborhood:"")))
         ),
-        reg.healthInfo&&Object.values(reg.healthInfo).some(v=>v)&&React.createElement("div",{style:{marginTop:12,background:C.orange+"11",borderRadius:10,padding:"10px 14px",border:"1px solid "+C.orange+"33"}},
+        reg.healthInfo&&Object.values(reg.healthInfo).some(v=>v&&v.ans==="yes")&&React.createElement("div",{style:{marginTop:12,background:C.orange+"11",borderRadius:10,padding:"10px 14px",border:"1px solid "+C.orange+"33"}},
           React.createElement("div",{style:{fontWeight:800,color:C.orange,marginBottom:6}},"⚕️ Sağlık Bilgileri"),
-          Object.entries(reg.healthInfo).filter(([,v])=>v).map(([k,v])=>
-            React.createElement("div",{key:k,style:{fontSize:13,color:C.text,marginBottom:2}},React.createElement("b",null,(hMap[k]||k)+": "),typeof v==="string"?v:"Evet")
+          Object.entries(reg.healthInfo).filter(([,v])=>v&&v.ans==="yes").map(([k,v])=>
+            React.createElement("div",{key:k,style:{fontSize:13,color:C.text,marginBottom:2}},React.createElement("b",null,(hMap[k]||k)+": "),(v&&v.detail)||"Evet")
           )
         )
       ),
@@ -682,10 +682,10 @@ setStaffRaw(prev=>{if(prev.find(s=>s.id===uid||s.userId===uid))return prev;retur
           reg.email&&React.createElement("div",null,React.createElement("div",{style:{fontSize:11,color:C.textDim,fontWeight:700}},"E-POSTA"),React.createElement("div",{style:{fontWeight:700}},reg.email)),
           (reg.district||reg.neighborhood)&&React.createElement("div",null,React.createElement("div",{style:{fontSize:11,color:C.textDim,fontWeight:700}},"İLÇE / MAHALLE"),React.createElement("div",{style:{fontWeight:700}},(reg.district||"")+(reg.neighborhood?" / "+reg.neighborhood:"")))
         ),
-        reg.healthInfo&&Object.values(reg.healthInfo).some(v=>v)&&React.createElement("div",{style:{marginTop:12,background:C.orange+"11",borderRadius:10,padding:"10px 14px",border:"1px solid "+C.orange+"33"}},
+        reg.healthInfo&&Object.values(reg.healthInfo).some(v=>v&&v.ans==="yes")&&React.createElement("div",{style:{marginTop:12,background:C.orange+"11",borderRadius:10,padding:"10px 14px",border:"1px solid "+C.orange+"33"}},
           React.createElement("div",{style:{fontWeight:800,color:C.orange,marginBottom:6}},"⚕️ Sağlık Bilgileri"),
-          Object.entries(reg.healthInfo).filter(([,v])=>v).map(([k,v])=>
-            React.createElement("div",{key:k,style:{fontSize:13,color:C.text,marginBottom:2}},React.createElement("b",null,(hMap[k]||k)+": "),typeof v==="string"?v:"Evet")
+          Object.entries(reg.healthInfo).filter(([,v])=>v&&v.ans==="yes").map(([k,v])=>
+            React.createElement("div",{key:k,style:{fontSize:13,color:C.text,marginBottom:2}},React.createElement("b",null,(hMap[k]||k)+": "),(v&&v.detail)||"Evet")
           )
         )
       ),
