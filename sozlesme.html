@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover"/>
+  <meta name="robots" content="noindex,nofollow"/>
+  <title>Dijital Üyelik Sözleşmesi – Kids Station Ataşehir</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html,body{min-height:100%;background:#f0f4ff;font-family:'Nunito','Segoe UI',sans-serif;color:#0f1d3d;}
+    body{padding:0 0 env(safe-area-inset-bottom,20px);}
+
+    .bg-header{background:linear-gradient(135deg,#1a2e6e 0%,#1e5cb3 100%);padding:max(env(safe-area-inset-top,0px),0px) 0 0;}
+    .header-inner{padding:16px 20px 20px;display:flex;align-items:center;gap:14px;}
+    .header-logo-box{width:48px;height:48px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+    .header-text h1{font-size:16px;font-weight:900;color:#fff;line-height:1.2;}
+    .header-text p{font-size:11px;color:rgba(255,255,255,.75);font-weight:600;margin-top:2px;}
+
+    .steps-bar{background:#1a2e6e;padding:0 20px 16px;}
+    .steps-row{display:flex;gap:5px;align-items:center;}
+    .step-seg{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.2);transition:background .3s;}
+    .step-seg.done{background:#27a844;}
+    .step-seg.active{background:#fff;}
+    .step-label{font-size:11px;color:rgba(255,255,255,.8);font-weight:800;margin-top:7px;text-align:center;}
+
+    .card{background:#fff;border-radius:16px;box-shadow:0 2px 16px rgba(26,46,110,.10);padding:20px;margin:14px 14px 0;}
+    .card-title{font-size:17px;font-weight:900;color:#1a2e6e;margin-bottom:4px;}
+    .card-desc{font-size:12px;color:#3d5080;font-weight:600;margin-bottom:16px;line-height:1.5;}
+
+    /* TEST banner */
+    .test-banner{background:#fef3c7;border:2px solid #f59e0b;border-radius:12px;padding:12px 16px;margin:14px 14px 0;text-align:center;}
+    .test-banner strong{font-size:13px;font-weight:900;color:#92400e;display:block;margin-bottom:2px;}
+    .test-banner span{font-size:12px;color:#78350f;font-weight:600;}
+    .otp-display{font-size:36px;font-weight:900;color:#d97706;letter-spacing:8px;display:block;margin:8px 0;}
+
+    /* Contract scroll area */
+    .contract-scroll{max-height:380px;overflow-y:auto;border:2px solid #dde4f5;border-radius:12px;padding:16px;margin-bottom:16px;line-height:1.7;font-size:13px;color:#1a2e6e;background:#f8faff;}
+    .contract-scroll h2{font-size:15px;font-weight:900;color:#1a2e6e;margin:12px 0 6px;text-align:center;}
+    .contract-scroll h3{font-size:13px;font-weight:800;color:#1a2e6e;margin:10px 0 4px;}
+    .contract-scroll p{margin-bottom:8px;}
+    .contract-scroll table{width:100%;border-collapse:collapse;margin:8px 0;}
+    .contract-scroll td{padding:6px 8px;border:1px solid #dde4f5;font-size:12px;vertical-align:top;}
+    .contract-scroll td:first-child{font-weight:800;width:38%;background:#f0f4ff;}
+    .read-progress{font-size:11px;color:#7a8caa;font-weight:700;text-align:right;margin-bottom:8px;}
+    .read-progress.done{color:#27a844;}
+
+    /* Consent items */
+    .consent-item{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:2px solid #dde4f5;border-radius:10px;cursor:pointer;margin-bottom:8px;transition:all .2s;}
+    .consent-item:has(input:checked){border-color:#1e5cb3;background:#f0f4ff;}
+    .consent-item input[type=checkbox]{width:20px;height:20px;accent-color:#1e5cb3;cursor:pointer;flex-shrink:0;margin-top:1px;}
+    .consent-item-text strong{display:block;font-size:13px;font-weight:800;color:#0f1d3d;}
+    .consent-item-text small{font-size:11px;color:#7a8caa;font-weight:600;line-height:1.4;}
+    .req-badge{display:inline-block;background:#fee2e2;color:#991b1b;font-size:9px;font-weight:900;padding:1px 5px;border-radius:4px;margin-left:4px;vertical-align:middle;}
+    .opt-badge{display:inline-block;background:#f0f4ff;color:#3d5080;font-size:9px;font-weight:900;padding:1px 5px;border-radius:4px;margin-left:4px;vertical-align:middle;}
+
+    /* Info rows */
+    .info-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0f4ff;font-size:13px;}
+    .info-row:last-child{border-bottom:none;}
+    .info-row .label{font-weight:800;color:#3d5080;}
+    .info-row .value{font-weight:700;color:#0f1d3d;text-align:right;}
+
+    /* OTP input */
+    .otp-input-wrap{display:flex;gap:8px;justify-content:center;margin:16px 0;}
+    .otp-box{width:46px;height:56px;border:2px solid #dde4f5;border-radius:10px;text-align:center;font-size:24px;font-weight:900;font-family:inherit;color:#1a2e6e;outline:none;transition:border-color .2s;}
+    .otp-box:focus{border-color:#1e5cb3;box-shadow:0 0 0 3px rgba(30,92,179,.12);}
+    .otp-box.filled{border-color:#1e5cb3;background:#f0f4ff;}
+    .otp-box.error{border-color:#e8192c;background:#fee2e2;}
+
+    /* Buttons */
+    .btn-primary{width:100%;padding:15px;background:linear-gradient(135deg,#1e5cb3,#1a2e6e);color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:900;font-family:inherit;cursor:pointer;transition:opacity .2s;}
+    .btn-primary:disabled{opacity:.4;cursor:not-allowed;}
+    .btn-secondary{width:100%;padding:13px;background:#f0f4ff;color:#1a2e6e;border:2px solid #dde4f5;border-radius:12px;font-size:14px;font-weight:800;font-family:inherit;cursor:pointer;margin-top:8px;}
+    .btn-green{background:linear-gradient(135deg,#16a34a,#15803d);}
+    .btn-sm{padding:8px 16px;border-radius:8px;font-size:12px;font-weight:800;border:none;cursor:pointer;font-family:inherit;}
+
+    /* Timer */
+    .otp-timer{font-size:12px;color:#7a8caa;font-weight:700;text-align:center;margin-top:8px;}
+    .otp-timer.expired{color:#e8192c;}
+
+    /* Success */
+    .success-icon{text-align:center;font-size:72px;margin:12px 0 8px;}
+    .contract-num{background:#f0f4ff;border:2px solid #dde4f5;border-radius:10px;padding:12px 16px;text-align:center;margin:12px 0;}
+    .contract-num strong{display:block;font-size:11px;font-weight:800;color:#3d5080;text-transform:uppercase;letter-spacing:1px;}
+    .contract-num span{font-size:20px;font-weight:900;color:#1a2e6e;letter-spacing:2px;}
+
+    /* Error */
+    .error-icon{text-align:center;font-size:64px;margin:16px 0 8px;}
+    .error-msg{background:#fee2e2;border:2px solid #fca5a5;border-radius:10px;padding:12px 16px;text-align:center;font-size:14px;font-weight:700;color:#991b1b;}
+
+    /* Evidence box */
+    .evidence-box{background:#f8faff;border:1.5px solid #dde4f5;border-radius:10px;padding:12px;margin-top:12px;}
+    .evidence-box strong{display:block;font-size:11px;font-weight:900;color:#3d5080;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+    .evidence-row{font-size:11px;color:#3d5080;font-weight:600;padding:3px 0;border-bottom:1px solid #eef2ff;}
+    .evidence-row:last-child{border-bottom:none;}
+    .evidence-row span{font-weight:800;color:#0f1d3d;}
+
+    /* Spinner */
+    .spinner{width:40px;height:40px;border:4px solid #dde4f5;border-top-color:#1e5cb3;border-radius:50%;animation:spin .8s linear infinite;margin:24px auto;}
+    @keyframes spin{to{transform:rotate(360deg);}}
+
+    /* Phone display */
+    .phone-box{background:#f0f4ff;border-radius:10px;padding:14px;text-align:center;margin:12px 0;}
+    .phone-box strong{display:block;font-size:22px;font-weight:900;color:#1a2e6e;letter-spacing:2px;}
+    .phone-box small{font-size:12px;color:#3d5080;font-weight:600;}
+
+    /* Warning */
+    .warn{background:#fef3c7;border:1.5px solid #f59e0b;border-radius:10px;padding:10px 14px;font-size:12px;font-weight:700;color:#78350f;margin-bottom:12px;}
+
+    .mt8{margin-top:8px;}
+    .mt16{margin-top:16px;}
+    #page-loading{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;gap:12px;}
+    #page-loading p{font-size:14px;font-weight:700;color:#3d5080;}
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="bg-header">
+  <div class="header-inner">
+    <div class="header-logo-box">🏃</div>
+    <div class="header-text">
+      <h1>Kids Station Ataşehir</h1>
+      <p id="hdr-subtitle">Dijital Üyelik Sözleşmesi</p>
+    </div>
+  </div>
+  <div class="steps-bar" id="steps-bar" style="display:none">
+    <div class="steps-row">
+      <div class="step-seg" id="seg1"></div>
+      <div class="step-seg" id="seg2"></div>
+      <div class="step-seg" id="seg3"></div>
+      <div class="step-seg" id="seg4"></div>
+    </div>
+    <div class="step-label" id="step-label"></div>
+  </div>
+</div>
+
+<!-- TEST BANNER -->
+<div class="test-banner" id="test-banner" style="display:none">
+  <strong>🧪 TEST MODU — Gerçek SMS gönderilmiyor</strong>
+  <span>Doğrulama kodu: <b class="otp-display" id="otp-display">------</b></span>
+  <span style="font-size:10px;">Gerçek SMS entegrasyonu tamamlandığında bu banner kaldırılacaktır.</span>
+</div>
+
+<!-- MAIN -->
+<div id="app-main"></div>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+<script>
+// ── Firebase ──────────────────────────────────────────────────────────────
+firebase.initializeApp({
+  apiKey:"AIzaSyCQHb0oEx22LCrbnfWVgC_m0rdnS0_COy8",
+  authDomain:"kids-station-2eec5.firebaseapp.com",
+  projectId:"kids-station-2eec5",
+  storageBucket:"kids-station-2eec5.firebasestorage.app",
+  messagingSenderId:"953604122451",
+  appId:"1:953604122451:web:5cd8797a8803d9f776a3a6"
+});
+const db = firebase.firestore();
+
+// ── State ─────────────────────────────────────────────────────────────────
+let S = {
+  step: 'loading',   // loading | contract | otp_send | otp_verify | success | error
+  signing: null,     // contractSigning doc data
+  contract: null,    // contracts doc data
+  consentChecked: { main: false, kvkk: false, riza: false, iletisim: false },
+  contractRead: false,
+  scrollPct: 0,
+  otpId: null,       // otpRecords doc id
+  otpCode: null,     // only in test mode
+  otpExpiry: null,   // Date
+  otpAttempts: 0,
+  otp6: ['','','','','',''],
+  otpError: null,
+  resendCooldown: 0,
+  ip: null,
+  evidence: null,    // final evidence object
+  errorMsg: '',
+  testMode: true,    // switch to false when real SMS provider added
+};
+
+// ── Utilities ─────────────────────────────────────────────────────────────
+async function sha256(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+async function getIP() {
+  try {
+    const r = await fetch('https://api.ipify.org?format=json');
+    return (await r.json()).ip;
+  } catch { return 'bilinmiyor'; }
+}
+
+function generateOTP() {
+  return String(Math.floor(100000 + Math.random() * 900000));
+}
+
+function ts() { return new Date().toISOString(); }
+
+function formatDT(isoStr) {
+  if (!isoStr) return '-';
+  const d = new Date(isoStr);
+  return d.toLocaleDateString('tr-TR') + ' ' + d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+}
+
+function genContractNumber() {
+  const y = new Date().getFullYear();
+  const r = String(Math.floor(10000 + Math.random()*89999));
+  return 'KS-' + y + '-' + r;
+}
+
+// ── Render helpers ─────────────────────────────────────────────────────────
+const main = document.getElementById('app-main');
+const stepsBar = document.getElementById('steps-bar');
+const stepLabel = document.getElementById('step-label');
+const testBanner = document.getElementById('test-banner');
+const hdrSubtitle = document.getElementById('hdr-subtitle');
+
+const STEPS = [
+  { segs:[1], label:'Sözleşme Görüntüleme' },
+  { segs:[1,2], label:'SMS Doğrulama' },
+  { segs:[1,2,3], label:'Kod Girişi' },
+  { segs:[1,2,3,4], label:'Tamamlandı' },
+];
+const stepMap = { contract:0, otp_send:1, otp_verify:2, success:3 };
+
+function updateStepsBar(step) {
+  const idx = stepMap[step];
+  if (idx === undefined) { stepsBar.style.display='none'; return; }
+  stepsBar.style.display = 'block';
+  for (let i=1;i<=4;i++) {
+    const el = document.getElementById('seg'+i);
+    el.className = 'step-seg' + (i <= (idx+1) ? (i < (idx+1) ? ' done' : ' active') : '');
+  }
+  stepLabel.textContent = STEPS[idx].label;
+}
+
+// ── RENDER ─────────────────────────────────────────────────────────────────
+function render() {
+  updateStepsBar(S.step);
+  switch(S.step) {
+    case 'loading': renderLoading(); break;
+    case 'contract': renderContract(); break;
+    case 'otp_send': renderOtpSend(); break;
+    case 'otp_verify': renderOtpVerify(); break;
+    case 'success': renderSuccess(); break;
+    case 'error': renderError(); break;
+  }
+}
+
+function renderLoading() {
+  main.innerHTML = '<div id="page-loading"><div class="spinner"></div><p>Sözleşme yükleniyor...</p></div>';
+}
+
+function renderError() {
+  main.innerHTML = `
+    <div class="card">
+      <div class="error-icon">❌</div>
+      <div class="error-msg">${S.errorMsg || 'Bir hata oluştu. Lütfen yöneticiyle iletişime geçin.'}</div>
+      <div style="text-align:center;margin-top:16px;font-size:12px;color:#7a8caa;font-weight:600;">
+        Kids Station Ataşehir &nbsp;|&nbsp; <a href="tel:+905551234567" style="color:#1e5cb3;">İletişim</a>
+      </div>
+    </div>`;
+}
+
+function renderContract() {
+  const sg = S.signing; const ct = S.contract;
+  const allRequired = S.consentChecked.main && S.consentChecked.kvkk && S.consentChecked.riza;
+  const canProceed = allRequired && S.contractRead;
+  main.innerHTML = `
+    <div class="card">
+      <div class="card-title">📄 Üyelik Sözleşmesi</div>
+      <div class="card-desc">Sözleşme No: <b>${sg.contractNumber}</b> &nbsp;|&nbsp; Versiyon: <b>${ct.version}</b></div>
+      <div style="margin-bottom:12px;">
+        <table style="width:100%;border-collapse:collapse;">
+          <tr><td class="info-label">Kurum</td><td class="info-value">Kids Station Ataşehir</td></tr>
+          <tr><td class="info-label">Veli</td><td class="info-value">${sg.parentName||'-'}</td></tr>
+          <tr><td class="info-label">Öğrenci</td><td class="info-value">${sg.studentName||'-'}</td></tr>
+          <tr><td class="info-label">Branş</td><td class="info-value">${sg.branchName||'-'}</td></tr>
+          <tr><td class="info-label">Oluşturma</td><td class="info-value">${formatDT(sg.createdAt)}</td></tr>
+        </table>
+        <style>.info-label{padding:5px 8px;font-size:12px;font-weight:800;color:#3d5080;background:#f8faff;border:1px solid #eef2ff;width:35%}.info-value{padding:5px 8px;font-size:12px;font-weight:700;color:#0f1d3d;border:1px solid #eef2ff;}</style>
+      </div>
+      <div class="read-progress ${S.contractRead?'done':''}" id="read-pct">
+        ${S.contractRead ? '✅ Sözleşme okundu' : '📖 Lütfen sözleşmeyi aşağı kaydırarak okuyun (%' + Math.round(S.scrollPct) + ')'}
+      </div>
+      <div class="contract-scroll" id="contract-scroll">${ct.htmlContent}</div>
+      <div style="margin-bottom:4px;">
+        <label class="consent-item" id="ci-main">
+          <input type="checkbox" id="cb-main" ${S.consentChecked.main?'checked':''}/>
+          <div class="consent-item-text">
+            <strong>Sözleşmeyi okudum ve kabul ediyorum <span class="req-badge">Zorunlu</span></strong>
+            <small>Yukarıdaki üyelik sözleşmesinin tüm maddelerini okudum, anladım ve kabul ediyorum.</small>
+          </div>
+        </label>
+        <label class="consent-item" id="ci-kvkk">
+          <input type="checkbox" id="cb-kvkk" ${S.consentChecked.kvkk?'checked':''}/>
+          <div class="consent-item-text">
+            <strong>KVKK Aydınlatma Metni <span class="req-badge">Zorunlu</span></strong>
+            <small>Kişisel Verilerin Korunması Kanunu kapsamında hazırlanan aydınlatma metnini okudum.</small>
+          </div>
+        </label>
+        <label class="consent-item" id="ci-riza">
+          <input type="checkbox" id="cb-riza" ${S.consentChecked.riza?'checked':''}/>
+          <div class="consent-item-text">
+            <strong>Açık Rıza Beyanı <span class="req-badge">Zorunlu</span></strong>
+            <small>Kişisel verilerimin belirtilen amaçlarla işlenmesine ve gerektiğinde üçüncü kişilerle paylaşılmasına açık rızamı veriyorum.</small>
+          </div>
+        </label>
+        <label class="consent-item" id="ci-iletisim">
+          <input type="checkbox" id="cb-iletisim" ${S.consentChecked.iletisim?'checked':''}/>
+          <div class="consent-item-text">
+            <strong>İletişim İzni <span class="opt-badge">Opsiyonel</span></strong>
+            <small>Kids Station Ataşehir'in etkinlik, duyuru ve kampanyalarından haberdar olmak için SMS/WhatsApp mesajı almayı kabul ediyorum.</small>
+          </div>
+        </label>
+      </div>
+      ${!S.contractRead ? '<div class="warn">⚠️ Devam etmek için sözleşmeyi tamamen okumanız gerekmektedir.</div>' : ''}
+      ${!allRequired && S.contractRead ? '<div class="warn">⚠️ Zorunlu onay kutularını işaretleyin.</div>' : ''}
+      <button class="btn-primary" id="btn-proceed" ${canProceed?'':'disabled'} onclick="goToOtpSend()">
+        SMS ile Kimlik Doğrulama →
+      </button>
+    </div>`;
+
+  // Scroll tracking
+  const scEl = document.getElementById('contract-scroll');
+  scEl.addEventListener('scroll', () => {
+    const pct = (scEl.scrollTop / (scEl.scrollHeight - scEl.clientHeight)) * 100;
+    S.scrollPct = Math.min(100, Math.round(pct));
+    if (S.scrollPct >= 90 && !S.contractRead) {
+      S.contractRead = true;
+      document.getElementById('read-pct').textContent = '✅ Sözleşme okundu';
+      document.getElementById('read-pct').className = 'read-progress done';
+      checkProceedBtn();
+    }
+  });
+
+  // Checkbox events
+  ['main','kvkk','riza','iletisim'].forEach(k => {
+    document.getElementById('cb-'+k).addEventListener('change', e => {
+      S.consentChecked[k] = e.target.checked;
+      checkProceedBtn();
+    });
+  });
+}
+
+function checkProceedBtn() {
+  const btn = document.getElementById('btn-proceed');
+  if (!btn) return;
+  const ok = S.consentChecked.main && S.consentChecked.kvkk && S.consentChecked.riza && S.contractRead;
+  btn.disabled = !ok;
+  // Update warnings
+  const warns = document.querySelectorAll('.warn');
+  warns.forEach(w => w.remove());
+  if (!S.contractRead) {
+    btn.insertAdjacentHTML('beforebegin','<div class="warn">⚠️ Sözleşmeyi tamamen okumanız gerekmektedir.</div>');
+  } else if (!(S.consentChecked.main && S.consentChecked.kvkk && S.consentChecked.riza)) {
+    btn.insertAdjacentHTML('beforebegin','<div class="warn">⚠️ Zorunlu onay kutularını işaretleyin.</div>');
+  }
+}
+
+function renderOtpSend() {
+  const sg = S.signing;
+  const phone = sg.phone || '';
+  const masked = phone.length >= 7 ? phone.slice(0,3) + ' ***' + phone.slice(-4) : phone;
+  main.innerHTML = `
+    <div class="card">
+      <div class="card-title">📱 SMS Doğrulama</div>
+      <div class="card-desc">Sözleşmeyi onaylamak için kayıtlı telefon numaranıza 6 haneli doğrulama kodu göndereceğiz.</div>
+      <div class="phone-box">
+        <small>Doğrulama Numarası</small>
+        <strong>${masked}</strong>
+        <small style="font-size:10px;margin-top:4px;display:block;">Kayıtlı numaranız değilse yöneticiyle iletişime geçin.</small>
+      </div>
+      <button class="btn-primary" id="btn-send" onclick="sendOTP()">📨 Kod Gönder</button>
+      <button class="btn-secondary" onclick="S.step='contract';render()">← Geri</button>
+    </div>`;
+}
+
+function renderOtpVerify() {
+  const remaining = S.otpExpiry ? Math.max(0, Math.floor((S.otpExpiry - Date.now()) / 1000)) : 0;
+  const expired = remaining <= 0;
+  main.innerHTML = `
+    <div class="card">
+      <div class="card-title">🔑 Kodu Girin</div>
+      <div class="card-desc">Telefonunuza gelen 6 haneli doğrulama kodunu girin.</div>
+      <div class="otp-input-wrap">
+        ${[0,1,2,3,4,5].map(i=>`<input type="number" inputmode="numeric" maxlength="1" class="otp-box ${S.otp6[i]?'filled':''}" id="otp-box-${i}" value="${S.otp6[i]||''}" />`).join('')}
+      </div>
+      ${S.otpError ? `<div style="text-align:center;color:#e8192c;font-size:13px;font-weight:800;margin-bottom:8px;">❌ ${S.otpError}</div>` : ''}
+      <div class="otp-timer ${expired?'expired':''}" id="otp-timer">
+        ${expired ? '⏰ Kod süresi doldu' : `⏱ Kodun geçerlilik süresi: ${Math.floor(remaining/60)}:${String(remaining%60).padStart(2,'0')}`}
+      </div>
+      <button class="btn-primary btn-green mt8" id="btn-verify" onclick="verifyOTP()" ${expired?'disabled':''}>✅ Onayla ve İmzala</button>
+      <button class="btn-secondary mt8" id="btn-resend" onclick="sendOTP()" ${S.resendCooldown>0?'disabled':''}>
+        ${S.resendCooldown>0 ? `Tekrar gönder (${S.resendCooldown}s)` : '📨 Kodu Tekrar Gönder'}
+      </button>
+    </div>`;
+
+  // Wire up OTP boxes
+  for (let i=0;i<6;i++) {
+    const box = document.getElementById('otp-box-'+i);
+    box.addEventListener('input', e => {
+      let v = e.target.value.replace(/\D/g,'').slice(-1);
+      e.target.value = v;
+      S.otp6[i] = v;
+      e.target.className = 'otp-box' + (v ? ' filled' : '');
+      if (v && i < 5) document.getElementById('otp-box-'+(i+1)).focus();
+    });
+    box.addEventListener('keydown', e => {
+      if (e.key === 'Backspace' && !S.otp6[i] && i > 0) {
+        document.getElementById('otp-box-'+(i-1)).focus();
+      }
+    });
+  }
+  document.getElementById('otp-box-0').focus();
+
+  // Start countdown
+  if (!expired) startCountdown();
+}
+
+function startCountdown() {
+  const tid = setInterval(() => {
+    const el = document.getElementById('otp-timer');
+    if (!el) { clearInterval(tid); return; }
+    const remaining = Math.max(0, Math.floor((S.otpExpiry - Date.now()) / 1000));
+    if (remaining <= 0) {
+      clearInterval(tid);
+      el.textContent = '⏰ Kod süresi doldu';
+      el.className = 'otp-timer expired';
+      const btn = document.getElementById('btn-verify');
+      if (btn) btn.disabled = true;
+      return;
+    }
+    el.textContent = `⏱ Kodun geçerlilik süresi: ${Math.floor(remaining/60)}:${String(remaining%60).padStart(2,'0')}`;
+    // Resend cooldown
+    if (S.resendCooldown > 0) {
+      S.resendCooldown--;
+      const resend = document.getElementById('btn-resend');
+      if (resend) resend.textContent = S.resendCooldown > 0 ? `Tekrar gönder (${S.resendCooldown}s)` : '📨 Kodu Tekrar Gönder';
+      if (resend) resend.disabled = S.resendCooldown > 0;
+    }
+  }, 1000);
+}
+
+function renderSuccess() {
+  const ev = S.evidence;
+  main.innerHTML = `
+    <div class="card">
+      <div class="success-icon">✅</div>
+      <div class="card-title" style="text-align:center;">Sözleşme Onaylandı!</div>
+      <div class="card-desc" style="text-align:center;margin-bottom:12px;">Dijital üyelik sözleşmeniz başarıyla imzalandı ve kayıt altına alındı.</div>
+      <div class="contract-num">
+        <strong>Sözleşme Numarası</strong>
+        <span>${ev.contractNumber}</span>
+      </div>
+      <div class="evidence-box">
+        <strong>🔐 Elektronik Delil Kaydı</strong>
+        <div class="evidence-row">Onay Tarihi &amp; Saati: <span>${formatDT(ev.approvedAt)}</span></div>
+        <div class="evidence-row">IP Adresi: <span>${ev.ipAddress}</span></div>
+        <div class="evidence-row">Tarayıcı: <span>${ev.userAgent.slice(0,40)}...</span></div>
+        <div class="evidence-row">OTP Referans: <span>${ev.otpTransactionRef}</span></div>
+        <div class="evidence-row">Sözleşme Versiyonu: <span>${ev.contractVersion}</span></div>
+        <div class="evidence-row">Belge Hash: <span style="font-family:monospace;font-size:9px;">${ev.documentHash.slice(0,20)}...</span></div>
+      </div>
+      <div class="warn" style="margin-top:12px;">
+        ℹ️ Bu sözleşme kaydı Kids Station Ataşehir sisteminde güvenli şekilde saklanmaktadır. Referans numaranızı not edin.
+      </div>
+      <button class="btn-primary btn-green mt16" onclick="window.print()">🖨️ Yazdır / PDF Olarak Kaydet</button>
+    </div>`;
+}
+
+// ── OTP Logic ──────────────────────────────────────────────────────────────
+async function sendOTP() {
+  const btn = document.getElementById('btn-send') || document.getElementById('btn-resend');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ Gönderiliyor...'; }
+
+  try {
+    const code = generateOTP();
+    const codeHash = await sha256(code + S.signing.id); // salted hash
+    const expiresAt = new Date(Date.now() + 10*60*1000); // 10 min
+
+    // Check attempt count on this signing
+    const prevOtps = await db.collection('otpRecords')
+      .where('signingId','==',S.signing.id)
+      .where('used','==',false)
+      .get();
+
+    // Mark old OTPs as expired
+    const batch = db.batch();
+    prevOtps.docs.forEach(d => batch.update(d.ref, {used: true, expiredByResend: true}));
+
+    // Create new OTP record
+    const otpRef = db.collection('otpRecords').doc();
+    batch.set(otpRef, {
+      signingId: S.signing.id,
+      phone: S.signing.phone,
+      codeHash: codeHash,
+      createdAt: ts(),
+      expiresAt: expiresAt.toISOString(),
+      attempts: 0,
+      maxAttempts: 3,
+      used: false,
+      testMode: S.testMode,
+    });
+    await batch.commit();
+
+    S.otpId = otpRef.id;
+    S.otpExpiry = expiresAt;
+    S.otpAttempts = 0;
+    S.otpError = null;
+    S.otp6 = ['','','','','',''];
+    S.resendCooldown = 60;
+
+    if (S.testMode) {
+      // Show code in test banner
+      S.otpCode = code;
+      testBanner.style.display = 'block';
+      document.getElementById('otp-display').textContent = code;
+    } else {
+      // TODO: Call real SMS API here
+      // await callSmsApi(S.signing.phone, code);
+      testBanner.style.display = 'none';
+    }
+
+    S.step = 'otp_verify';
+    render();
+  } catch (err) {
+    console.error(err);
+    if (btn) { btn.disabled = false; btn.textContent = '📨 Kod Gönder'; }
+    alert('Hata: ' + err.message);
+  }
+}
+
+async function verifyOTP() {
+  const entered = S.otp6.join('');
+  if (entered.length < 6) {
+    S.otpError = '6 haneli kodu eksiksiz girin.';
+    render();
+    return;
+  }
+
+  const btn = document.getElementById('btn-verify');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ Doğrulanıyor...'; }
+
+  try {
+    const enteredHash = await sha256(entered + S.signing.id);
+
+    // Load OTP record
+    const otpDoc = await db.collection('otpRecords').doc(S.otpId).get();
+    if (!otpDoc.exists) throw new Error('OTP kaydı bulunamadı.');
+    const otpData = otpDoc.data();
+
+    // Check expiry
+    if (new Date(otpData.expiresAt) < new Date()) {
+      S.otpError = 'Kod süresi dolmuş. Tekrar gönderin.';
+      render(); return;
+    }
+
+    // Check max attempts
+    if (otpData.attempts >= otpData.maxAttempts) {
+      S.otpError = 'Maksimum deneme sayısına ulaşıldı. Lütfen yöneticiyle iletişime geçin.';
+      render(); return;
+    }
+
+    // Increment attempts
+    await db.collection('otpRecords').doc(S.otpId).update({ attempts: otpData.attempts + 1 });
+
+    // Compare hash
+    if (enteredHash !== otpData.codeHash) {
+      S.otpAttempts = otpData.attempts + 1;
+      const left = otpData.maxAttempts - S.otpAttempts;
+      S.otpError = `Hatalı kod. ${left} deneme hakkınız kaldı.`;
+      render(); return;
+    }
+
+    // ✅ OTP verified — record evidence
+    await completeSigningWithEvidence();
+
+  } catch (err) {
+    console.error(err);
+    S.otpError = 'Hata: ' + err.message;
+    render();
+  }
+}
+
+async function completeSigningWithEvidence() {
+  try {
+    // Get IP
+    const ip = await getIP();
+    S.ip = ip;
+
+    // Build document hash (SHA-256 of contract content + signing metadata)
+    const rawContent = S.signing.contractNumber + S.contract.version + S.contract.htmlContent +
+                       S.signing.parentName + S.signing.studentName + S.signing.phone;
+    const docHash = await sha256(rawContent);
+
+    const now = ts();
+    const evidence = {
+      contractNumber: S.signing.contractNumber,
+      contractId: S.signing.contractId,
+      contractVersion: S.contract.version,
+      signingId: S.signing.id,
+      parentId: S.signing.parentId || null,
+      studentId: S.signing.studentId || null,
+      parentName: S.signing.parentName,
+      studentName: S.signing.studentName,
+      phone: S.signing.phone,
+      status: 'approved',
+      ipAddress: ip,
+      userAgent: navigator.userAgent,
+      approvedAt: now,
+      otpTransactionRef: S.otpId,
+      otpVerified: true,
+      documentHash: docHash,
+      documentHashAlg: 'SHA-256',
+      consentMain: S.consentChecked.main,
+      consentKvkk: S.consentChecked.kvkk,
+      consentRiza: S.consentChecked.riza,
+      consentIletisim: S.consentChecked.iletisim,
+      timestampReadyForTsa: true,
+      pdfUrl: null,
+    };
+
+    const batch = db.batch();
+
+    // Update contractSigning (immutable after this — Firestore rules will enforce)
+    batch.update(db.collection('contractSignings').doc(S.signing.id), evidence);
+
+    // Mark OTP as used
+    batch.update(db.collection('otpRecords').doc(S.otpId), { used: true, usedAt: now });
+
+    await batch.commit();
+
+    S.evidence = evidence;
+    S.step = 'success';
+    testBanner.style.display = 'none';
+    render();
+  } catch (err) {
+    console.error(err);
+    S.otpError = 'Kayıt hatası: ' + err.message;
+    render();
+  }
+}
+
+// ── OTP send screen → otp_verify ──────────────────────────────────────────
+function goToOtpSend() {
+  S.step = 'otp_send';
+  render();
+}
+
+// ── Bootstrap ──────────────────────────────────────────────────────────────
+async function bootstrap() {
+  render(); // show loading
+
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id');
+  if (!id) {
+    S.step = 'error';
+    S.errorMsg = 'Geçersiz sözleşme bağlantısı. Lütfen size gönderilen bağlantıyı kullanın.';
+    render(); return;
+  }
+
+  try {
+    const sigDoc = await db.collection('contractSignings').doc(id).get();
+    if (!sigDoc.exists) {
+      S.step = 'error';
+      S.errorMsg = 'Sözleşme bulunamadı. Bağlantı süresi dolmuş veya geçersiz.';
+      render(); return;
+    }
+    const sigData = { id: sigDoc.id, ...sigDoc.data() };
+
+    if (sigData.status === 'approved') {
+      S.step = 'error';
+      S.errorMsg = '✅ Bu sözleşme zaten onaylanmış. (' + (sigData.contractNumber||'') + ')';
+      render(); return;
+    }
+    if (sigData.status === 'cancelled') {
+      S.step = 'error';
+      S.errorMsg = 'Bu sözleşme iptal edilmiş. Lütfen yöneticiyle iletişime geçin.';
+      render(); return;
+    }
+
+    S.signing = sigData;
+
+    // Load contract template
+    const ctDoc = await db.collection('contracts').doc(sigData.contractId).get();
+    if (!ctDoc.exists) {
+      S.step = 'error';
+      S.errorMsg = 'Sözleşme şablonu bulunamadı.';
+      render(); return;
+    }
+    S.contract = { id: ctDoc.id, ...ctDoc.data() };
+
+    // Check testMode from settings
+    try {
+      const settingsDoc = await db.collection('settings').doc('sms').get();
+      if (settingsDoc.exists) {
+        S.testMode = settingsDoc.data().testMode !== false;
+      }
+    } catch (e) {}
+
+    hdrSubtitle.textContent = sigData.contractNumber;
+    S.step = 'contract';
+    render();
+  } catch (err) {
+    console.error(err);
+    S.step = 'error';
+    S.errorMsg = 'Yükleme hatası: ' + err.message;
+    render();
+  }
+}
+
+bootstrap();
+</script>
+
+<!-- Print style -->
+<style>
+  @media print {
+    .steps-bar, .test-banner, .btn-primary, .btn-secondary, .warn { display:none!important; }
+    .card { box-shadow:none; border:1px solid #ddd; }
+    .evidence-box { break-inside:avoid; }
+  }
+</style>
+</body>
+</html>
