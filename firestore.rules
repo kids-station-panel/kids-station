@@ -137,6 +137,13 @@ service cloud.firestore {
       allow read, update, delete: if isManager();
     }
 
+    // ── Bilgi güncelleme başvuruları (mevcut öğrenci formu) ─
+    // Anonim auth dahil create edilebilir; okuma/güncelleme/silme manager+
+    match /bilgiGuncelleme/{doc} {
+      allow create: if request.auth != null;
+      allow read, update, delete: if isManager();
+    }
+
     // ── Diğer her şey: varsayılan red ─────────────────────
     match /{document=**} {
       allow read, write: if false;

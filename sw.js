@@ -1,7 +1,7 @@
-const CACHE = "ks-v123";
+const CACHE = "ks-v124";
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c =>
-    Promise.all([c.add("/"), c.add("/panel.html")]).catch(() => {})
+    Promise.all([c.add("/"), c.add("/panel.html"), c.add("/bilgi-guncelleme.html")]).catch(() => {})
   ));
   self.skipWaiting();
 });
@@ -22,6 +22,9 @@ self.addEventListener("fetch", e => {
     if (url.pathname.startsWith('/panel') || url.pathname.startsWith('/basvuru')) {
       // Both panel and basvuru (public registration form) → panel.html React app
       e.respondWith(caches.match("/panel.html").then(r => r || fetch("/panel.html")));
+    } else if (url.pathname.startsWith('/bilgi-guncelleme')) {
+      // Bilgi güncelleme formu → bilgi-guncelleme.html
+      e.respondWith(caches.match("/bilgi-guncelleme.html").then(r => r || fetch("/bilgi-guncelleme.html")));
     } else {
       e.respondWith(caches.match("/").then(r => r || fetch(e.request)));
     }

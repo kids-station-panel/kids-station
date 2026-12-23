@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+  <meta name="robots" content="noindex,nofollow"/>
+  <title>Öğrenci Bilgi Güncelleme – Kids Station Ataşehir</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html,body{min-height:100%;background:#f0f4ff;font-family:'Nunito','Segoe UI',sans-serif;color:#0f1d3d;}
+    body{padding:0 0 env(safe-area-inset-bottom,0px);}
+
+    /* ── Header ── */
+    .bg-header{background:linear-gradient(135deg,#1a2e6e 0%,#1e5cb3 100%);padding:max(env(safe-area-inset-top,0px),0px) 0 0;}
+    .header-inner{padding:16px 20px 20px;display:flex;align-items:center;gap:14px;}
+    .header-logo{width:48px;height:48px;border-radius:12px;object-fit:contain;background:#fff;padding:5px;flex-shrink:0;}
+    .header-text h1{font-size:17px;font-weight:900;color:#fff;line-height:1.2;}
+    .header-text p{font-size:12px;color:rgba(255,255,255,.75);font-weight:600;margin-top:2px;}
+
+    /* ── Progress ── */
+    .progress-wrap{background:#1a2e6e;padding:0 20px 16px;}
+    .progress-steps{display:flex;gap:6px;align-items:center;}
+    .step-dot{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.25);transition:background .3s;}
+    .step-dot.done{background:#27a844;}
+    .step-dot.active{background:#fff;}
+    .progress-label{font-size:11px;color:rgba(255,255,255,.8);font-weight:700;margin-top:8px;text-align:center;}
+
+    /* ── Card ── */
+    .card{background:#fff;border-radius:16px;box-shadow:0 2px 16px rgba(26,46,110,.10);padding:24px 20px;margin:16px 16px 0;}
+    .card-title{font-size:18px;font-weight:900;color:#1a2e6e;margin-bottom:4px;}
+    .card-desc{font-size:13px;color:#3d5080;font-weight:600;margin-bottom:20px;line-height:1.5;}
+
+    /* ── Form fields ── */
+    .field{margin-bottom:16px;}
+    .field label{display:block;font-size:13px;font-weight:800;color:#0f1d3d;margin-bottom:6px;}
+    .field label .req{color:#e8192c;margin-left:3px;}
+    .field input,.field select,.field textarea{
+      width:100%;padding:13px 14px;border:2px solid #dde4f5;border-radius:10px;
+      font-size:15px;font-family:inherit;color:#0f1d3d;background:#fff;
+      transition:border-color .2s,box-shadow .2s;outline:none;
+    }
+    .field input:focus,.field select:focus,.field textarea:focus{
+      border-color:#1e5cb3;box-shadow:0 0 0 3px rgba(30,92,179,.12);
+    }
+    .field textarea{min-height:80px;resize:vertical;}
+    .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    .field-error{font-size:12px;color:#e8192c;font-weight:700;margin-top:5px;display:none;}
+    .field.has-error input,.field.has-error select,.field.has-error textarea{border-color:#e8192c;}
+    .field.has-error .field-error{display:block;}
+    .field-hint{font-size:11px;color:#7a8caa;font-weight:600;margin-top:4px;}
+
+    /* ── Radio/Checkbox groups ── */
+    .radio-group{display:flex;flex-direction:column;gap:8px;}
+    .radio-opt{display:flex;align-items:center;gap:10px;padding:11px 14px;border:2px solid #dde4f5;border-radius:10px;cursor:pointer;transition:all .2s;}
+    .radio-opt:has(input:checked){border-color:#1e5cb3;background:#f0f4ff;}
+    .radio-opt input{width:18px;height:18px;accent-color:#1e5cb3;cursor:pointer;flex-shrink:0;}
+    .radio-opt span{font-size:14px;font-weight:700;color:#0f1d3d;}
+
+    .check-opt{display:flex;align-items:center;gap:10px;padding:11px 14px;border:2px solid #dde4f5;border-radius:10px;cursor:pointer;transition:all .2s;margin-bottom:8px;}
+    .check-opt:has(input:checked){border-color:#1e5cb3;background:#f0f4ff;}
+    .check-opt input{width:18px;height:18px;accent-color:#1e5cb3;cursor:pointer;flex-shrink:0;}
+    .check-opt span{font-size:14px;font-weight:700;color:#0f1d3d;}
+
+    /* ── Health question ── */
+    .health-q{margin-bottom:18px;}
+    .health-q-label{font-size:14px;font-weight:800;color:#0f1d3d;margin-bottom:8px;}
+    .health-q-opts{display:flex;gap:8px;}
+    .health-btn{flex:1;padding:10px;border:2px solid #dde4f5;border-radius:8px;font-size:14px;font-weight:800;cursor:pointer;background:#fff;font-family:inherit;transition:all .15s;}
+    .health-btn.yes.active{border-color:#e8192c;background:#fee2e2;color:#991b1b;}
+    .health-btn.no.active{border-color:#27a844;background:#dcfce7;color:#15803d;}
+    .health-btn:not(.active):hover{border-color:#1e5cb3;}
+    .health-detail{margin-top:8px;display:none;}
+    .health-detail.show{display:block;}
+    .health-detail textarea{width:100%;padding:12px 14px;border:2px solid #fca5a5;border-radius:8px;font-size:14px;font-family:inherit;color:#0f1d3d;min-height:70px;resize:vertical;outline:none;}
+    .health-detail textarea:focus{border-color:#e8192c;box-shadow:0 0 0 3px rgba(232,25,44,.1);}
+
+    /* ── Survey ── */
+    .survey-q{margin-bottom:24px;}
+    .survey-q-title{font-size:14px;font-weight:800;color:#0f1d3d;margin-bottom:10px;}
+    .survey-opts{display:flex;flex-direction:column;gap:7px;}
+    .survey-opt{display:flex;align-items:center;gap:10px;padding:11px 14px;border:2px solid #dde4f5;border-radius:10px;cursor:pointer;transition:all .2s;}
+    .survey-opt.selected{border-color:#1e5cb3;background:#f0f4ff;}
+    .survey-opt:hover:not(.selected){border-color:#7a8caa;}
+    .survey-opt-radio{width:18px;height:18px;border-radius:50%;border:2px solid #dde4f5;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+    .survey-opt.selected .survey-opt-radio{border-color:#1e5cb3;background:#1e5cb3;}
+    .survey-opt.selected .survey-opt-radio::after{content:'';width:8px;height:8px;border-radius:50%;background:#fff;}
+    .survey-opt span{font-size:14px;font-weight:700;color:#0f1d3d;}
+
+    /* ── Review ── */
+    .review-section{margin-bottom:16px;}
+    .review-title{font-size:13px;font-weight:900;color:#1e5cb3;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;padding-bottom:6px;border-bottom:2px solid #dde4f5;}
+    .review-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f0f4ff;}
+    .review-row:last-child{border-bottom:none;}
+    .review-key{font-size:13px;font-weight:700;color:#7a8caa;flex:0 0 45%;}
+    .review-val{font-size:13px;font-weight:700;color:#0f1d3d;text-align:right;flex:1;}
+
+    /* ── Consent ── */
+    .consent-box{background:#f8faff;border:2px solid #dde4f5;border-radius:12px;padding:16px;margin-bottom:16px;}
+    .consent-text{font-size:12px;color:#3d5080;line-height:1.6;margin-bottom:12px;}
+    .consent-check{display:flex;align-items:flex-start;gap:10px;cursor:pointer;}
+    .consent-check input{width:18px;height:18px;accent-color:#1e5cb3;margin-top:1px;flex-shrink:0;}
+    .consent-check span{font-size:13px;font-weight:700;color:#0f1d3d;line-height:1.4;}
+
+    /* ── Buttons ── */
+    .btn-row{display:flex;gap:10px;margin-top:8px;padding:16px;position:sticky;bottom:0;background:#f0f4ff;z-index:10;}
+    .btn-back{flex:0 0 auto;padding:14px 20px;border:2px solid #dde4f5;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;background:#fff;font-family:inherit;color:#3d5080;transition:all .15s;}
+    .btn-next{flex:1;padding:14px;border:none;border-radius:12px;font-size:15px;font-weight:900;cursor:pointer;background:#1e5cb3;color:#fff;font-family:inherit;transition:all .15s;}
+    .btn-next:hover{background:#1a4fa0;}
+    .btn-next:active{transform:scale(.97);}
+    .btn-next:disabled{background:#7a8caa;cursor:not-allowed;}
+    .btn-submit{flex:1;padding:14px;border:none;border-radius:12px;font-size:15px;font-weight:900;cursor:pointer;background:#27a844;color:#fff;font-family:inherit;transition:all .15s;}
+    .btn-submit:hover{background:#229e3c;}
+    .btn-submit:disabled{background:#7a8caa;cursor:not-allowed;}
+
+    /* ── Second parent toggle ── */
+    .toggle-section{border:2px dashed #dde4f5;border-radius:12px;overflow:hidden;}
+    .toggle-header{padding:14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px;color:#3d5080;background:#f8faff;}
+    .toggle-header:hover{background:#f0f4ff;}
+    .toggle-body{padding:16px 14px;display:none;}
+    .toggle-body.open{display:block;}
+
+    /* ── Success screen ── */
+    .success-screen{display:none;text-align:center;padding:40px 24px;}
+    .success-icon{font-size:72px;margin-bottom:20px;}
+    .success-title{font-size:24px;font-weight:900;color:#27a844;margin-bottom:12px;}
+    .success-msg{font-size:15px;color:#3d5080;font-weight:600;line-height:1.6;max-width:400px;margin:0 auto;}
+
+    /* ── Loading ── */
+    .loading-screen{position:fixed;inset:0;background:linear-gradient(135deg,#1a2e6e,#1e5cb3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;z-index:9999;transition:opacity .4s;}
+    .loading-screen.hide{opacity:0;pointer-events:none;}
+    .spinner{width:44px;height:44px;border:4px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:spin .75s linear infinite;}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .loading-logo{width:72px;height:72px;border-radius:16px;background:#fff;padding:8px;object-fit:contain;}
+
+    /* ── Info banner ── */
+    .info-banner{background:linear-gradient(135deg,#eff6ff,#f0fdf4);border:2px solid #bfdbfe;border-radius:12px;padding:14px 16px;margin:16px 16px 0;display:flex;gap:12px;align-items:flex-start;}
+    .info-icon{font-size:22px;flex-shrink:0;margin-top:1px;}
+    .info-text{font-size:13px;color:#1e3a8a;font-weight:600;line-height:1.5;}
+
+    /* ── Notice ── */
+    .notice{background:#fffbeb;border:2px solid #fde68a;border-radius:10px;padding:12px 14px;font-size:12px;color:#92400e;font-weight:700;margin-top:12px;line-height:1.5;}
+
+    @media(max-width:420px){
+      .card{padding:20px 16px;margin:12px 12px 0;}
+      .field-row{grid-template-columns:1fr;}
+      .btn-row{padding:12px;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- Loading -->
+<div class="loading-screen" id="loadingScreen">
+  <img src="/logo.jpg" class="loading-logo" alt="Kids Station" onerror="this.style.display='none'"/>
+  <div class="spinner"></div>
+</div>
+
+<!-- Header -->
+<div class="bg-header">
+  <div class="header-inner">
+    <img src="/logo.jpg" class="header-logo" alt="Kids Station" onerror="this.style.display='none'"/>
+    <div class="header-text">
+      <h1>Kids Station Ataşehir</h1>
+      <p>Öğrenci Bilgi Güncelleme Formu</p>
+    </div>
+  </div>
+  <!-- Progress -->
+  <div class="progress-wrap">
+    <div class="progress-steps" id="progressSteps">
+      <div class="step-dot active" id="dot-0"></div>
+      <div class="step-dot" id="dot-1"></div>
+      <div class="step-dot" id="dot-2"></div>
+      <div class="step-dot" id="dot-3"></div>
+    </div>
+    <div class="progress-label" id="progressLabel">Adım 1 / 4 — Öğrenci Bilgileri</div>
+  </div>
+</div>
+
+<!-- Info banner -->
+<div class="info-banner" id="mainBanner">
+  <div class="info-icon">ℹ️</div>
+  <div class="info-text">Dijital kayıt altyapımızı yeniliyoruz. Lütfen bilgilerinizi güncel ve eksiksiz olarak doldurun. Bu form yalnızca <strong>mevcut öğrencilerimiz</strong> için geçerlidir.</div>
+</div>
+
+<!-- ── STEP 1: Öğrenci Bilgileri ── -->
+<div class="card" id="step1">
+  <div class="card-title">👦 Öğrenci Bilgileri</div>
+  <div class="card-desc">Öğrenciye ait temel kimlik bilgilerini giriniz.</div>
+
+  <div class="field-row">
+    <div class="field" id="f-firstName">
+      <label>Adı <span class="req">*</span></label>
+      <input type="text" id="firstName" placeholder="Örn: Ayşe" autocomplete="given-name" inputmode="text"/>
+      <div class="field-error">Bu alan zorunludur.</div>
+    </div>
+    <div class="field" id="f-lastName">
+      <label>Soyadı <span class="req">*</span></label>
+      <input type="text" id="lastName" placeholder="Örn: Kaya" autocomplete="family-name" inputmode="text"/>
+      <div class="field-error">Bu alan zorunludur.</div>
+    </div>
+  </div>
+
+  <div class="field" id="f-birthDate">
+    <label>Doğum Tarihi <span class="req">*</span></label>
+    <input type="date" id="birthDate" max="" autocomplete="bday"/>
+    <div class="field-hint" id="ageHint"></div>
+    <div class="field-error">Geçerli bir doğum tarihi giriniz.</div>
+  </div>
+
+  <div class="field">
+    <label>Cinsiyet</label>
+    <div class="radio-group">
+      <label class="radio-opt">
+        <input type="radio" name="gender" value="Kız"/> <span>Kız</span>
+      </label>
+      <label class="radio-opt">
+        <input type="radio" name="gender" value="Erkek"/> <span>Erkek</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>Okulu</label>
+    <input type="text" id="school" placeholder="Örn: Ataşehir İlkokulu" autocomplete="off"/>
+    <div class="field-hint">İlkokul / Ortaokul / Lise adını yazabilirsiniz.</div>
+  </div>
+</div>
+
+<!-- ── STEP 2: Veli Bilgileri ── -->
+<div class="card" id="step2" style="display:none">
+  <div class="card-title">👨‍👩‍👧 Veli ve İletişim Bilgileri</div>
+  <div class="card-desc">Birincil veliye ait bilgileri giriniz.</div>
+
+  <div class="field-row">
+    <div class="field" id="f-p1Name">
+      <label>Veli Adı <span class="req">*</span></label>
+      <input type="text" id="p1Name" placeholder="Ad" autocomplete="given-name"/>
+      <div class="field-error">Bu alan zorunludur.</div>
+    </div>
+    <div class="field" id="f-p1Surname">
+      <label>Veli Soyadı <span class="req">*</span></label>
+      <input type="text" id="p1Surname" placeholder="Soyad" autocomplete="family-name"/>
+      <div class="field-error">Bu alan zorunludur.</div>
+    </div>
+  </div>
+
+  <div class="field" id="f-p1Relation">
+    <label>Öğrenciye Yakınlığı <span class="req">*</span></label>
+    <select id="p1Relation">
+      <option value="">— Seçiniz —</option>
+      <option value="Anne">Anne</option>
+      <option value="Baba">Baba</option>
+      <option value="Yasal Vasi">Yasal Vasi</option>
+      <option value="Diğer">Diğer</option>
+    </select>
+    <div class="field-error">Lütfen bir seçenek seçiniz.</div>
+  </div>
+
+  <div class="field" id="f-p1Phone">
+    <label>Cep Telefonu <span class="req">*</span></label>
+    <input type="tel" id="p1Phone" placeholder="05XX XXX XX XX" autocomplete="tel" inputmode="tel" maxlength="13"/>
+    <div class="field-error" id="p1PhoneError">Geçerli bir Türkiye cep numarası giriniz. (05XX ile başlamalı)</div>
+  </div>
+
+  <div class="field" id="f-email">
+    <label>E-posta Adresi <span class="req">*</span></label>
+    <input type="email" id="email" placeholder="ornek@mail.com" autocomplete="email" inputmode="email"/>
+    <div class="field-error" id="emailError">Geçerli bir e-posta adresi giriniz.</div>
+  </div>
+
+  <div class="field-row">
+    <div class="field">
+      <label>İlçe</label>
+      <input type="text" id="district" placeholder="Örn: Ataşehir" autocomplete="off"/>
+    </div>
+    <div class="field">
+      <label>Mahalle</label>
+      <input type="text" id="neighborhood" placeholder="Örn: Kayışdağı" autocomplete="off"/>
+    </div>
+  </div>
+
+  <!-- 2nd parent -->
+  <div class="toggle-section" style="margin-top:8px;">
+    <div class="toggle-header" id="p2Toggle" onclick="toggleP2()">
+      <span>➕ İkinci Veli Bilgileri (İsteğe Bağlı)</span>
+      <span id="p2Arrow">▼</span>
+    </div>
+    <div class="toggle-body" id="p2Body">
+      <div class="field-row">
+        <div class="field">
+          <label>Veli 2 Adı</label>
+          <input type="text" id="p2Name" placeholder="Ad" autocomplete="off"/>
+        </div>
+        <div class="field">
+          <label>Veli 2 Soyadı</label>
+          <input type="text" id="p2Surname" placeholder="Soyad" autocomplete="off"/>
+        </div>
+      </div>
+      <div class="field">
+        <label>Öğrenciye Yakınlığı</label>
+        <select id="p2Relation">
+          <option value="">— Seçiniz —</option>
+          <option value="Anne">Anne</option>
+          <option value="Baba">Baba</option>
+          <option value="Yasal Vasi">Yasal Vasi</option>
+          <option value="Diğer">Diğer</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Cep Telefonu</label>
+        <input type="tel" id="p2Phone" placeholder="05XX XXX XX XX" autocomplete="off" inputmode="tel" maxlength="13"/>
+        <div class="field-hint">İsteğe bağlı. 05XX ile başlayan format.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── STEP 3: Sağlık Bilgileri ── -->
+<div class="card" id="step3" style="display:none">
+  <div class="card-title">❤️ Sağlık Bilgileri</div>
+  <div class="card-desc">Öğrencinin güvenli katılımı için aşağıdaki soruları yanıtlayınız. Bilgiler yalnızca eğitmenlerimiz tarafından kullanılacaktır.</div>
+
+  <div class="health-q">
+    <div class="health-q-label">Bilinen kronik bir rahatsızlığı var mı?</div>
+    <div class="health-q-opts">
+      <button class="health-btn yes" onclick="setHealth('chronic','yes',this)">Evet</button>
+      <button class="health-btn no" onclick="setHealth('chronic','no',this)">Hayır</button>
+    </div>
+    <div class="health-detail" id="detail-chronic">
+      <textarea id="txt-chronic" placeholder="Lütfen kısaca açıklayınız..." rows="3"></textarea>
+    </div>
+  </div>
+
+  <div class="health-q">
+    <div class="health-q-label">Bilinen bir alerjisi var mı?</div>
+    <div class="health-q-opts">
+      <button class="health-btn yes" onclick="setHealth('allergy','yes',this)">Evet</button>
+      <button class="health-btn no" onclick="setHealth('allergy','no',this)">Hayır</button>
+    </div>
+    <div class="health-detail" id="detail-allergy">
+      <textarea id="txt-allergy" placeholder="Lütfen kısaca açıklayınız..." rows="3"></textarea>
+    </div>
+  </div>
+
+  <div class="health-q">
+    <div class="health-q-label">Düzenli kullandığı bir ilaç var mı?</div>
+    <div class="health-q-opts">
+      <button class="health-btn yes" onclick="setHealth('medication','yes',this)">Evet</button>
+      <button class="health-btn no" onclick="setHealth('medication','no',this)">Hayır</button>
+    </div>
+    <div class="health-detail" id="detail-medication">
+      <textarea id="txt-medication" placeholder="İlaç adı ve kullanım şekli..." rows="3"></textarea>
+    </div>
+  </div>
+
+  <div class="health-q">
+    <div class="health-q-label">Fiziksel aktivite sırasında dikkat edilmesi gereken özel bir durum var mı?</div>
+    <div class="health-q-opts">
+      <button class="health-btn yes" onclick="setHealth('special','yes',this)">Evet</button>
+      <button class="health-btn no" onclick="setHealth('special','no',this)">Hayır</button>
+    </div>
+    <div class="health-detail" id="detail-special">
+      <textarea id="txt-special" placeholder="Lütfen kısaca açıklayınız..." rows="3"></textarea>
+    </div>
+  </div>
+
+  <div class="field" style="margin-top:8px;">
+    <label>Eğitmenimize iletmek istediğiniz başka bir bilgi</label>
+    <textarea id="trainerNote" placeholder="İsteğe bağlı..." rows="3"></textarea>
+  </div>
+</div>
+
+<!-- ── STEP 4: Anket + Onay ── -->
+<div class="card" id="step4" style="display:none">
+  <div class="card-title">📋 Program Tercihleri</div>
+  <div class="card-desc">Yaklaşan dönem planlaması için görüşlerinizi paylaşın. Cevaplarınız kesin bir taahhüt oluşturmaz.</div>
+
+  <div class="survey-q">
+    <div class="survey-q-title">1. Önümüzdeki dönem hangi ders paketi süresini tercih edersiniz?</div>
+    <div class="survey-opts" id="sq1">
+      <div class="survey-opt" onclick="selectSurvey('sq1',this,'1 aylık')"><div class="survey-opt-radio"></div><span>1 aylık</span></div>
+      <div class="survey-opt" onclick="selectSurvey('sq1',this,'2 aylık')"><div class="survey-opt-radio"></div><span>2 aylık</span></div>
+      <div class="survey-opt" onclick="selectSurvey('sq1',this,'3 aylık')"><div class="survey-opt-radio"></div><span>3 aylık</span></div>
+      <div class="survey-opt" onclick="selectSurvey('sq1',this,'4 aylık')"><div class="survey-opt-radio"></div><span>4 aylık</span></div>
+      <div class="survey-opt" onclick="selectSurvey('sq1',this,'6 aylık')"><div class="survey-opt-radio"></div><span>6 aylık</span></div>
+      <div class="survey-opt" onclick="selectSurvey('sq1',this,'Henüz karar vermedim')"><div class="survey-opt-radio"></div><span>Henüz karar vermedim</span></div>
+    </div>
+  </div>
+
+  <div class="survey-q">
+    <div class="survey-q-title">2. Ders paketi ödemelerinde hangi yöntemi tercih edersiniz?</div>
+    <div class="survey-opts" id="sq2">
+      <div class="survey-opt" onclick="selectSurvey('sq2',this,'Nakit veya banka havalesi')"><div class="survey-opt-radio"></div><span>Nakit veya banka havalesi</span></div>
+      <div class="survey-opt" onclick="selectSurvey('sq2',this,'Kredi kartı tek çekim')"><div class="survey-opt-radio"></div><span>Kredi kartı tek çekim</span></div>
+      <div class="survey-opt" onclick="selectSurvey('sq2',this,'Kredi kartı taksitli ödeme')"><div class="survey-opt-radio"></div><span>Kredi kartı taksitli ödeme</span></div>
+      <div class="survey-opt" onclick="selectSurvey('sq2',this,'Fark etmez')"><div class="survey-opt-radio"></div><span>Fark etmez</span></div>
+    </div>
+  </div>
+
+  <div class="survey-q">
+    <div class="survey-q-title">3. Önümüzdeki dönemde eğitime devam etme planınız nedir?</div>
+    <div class="survey-opts" id="sq3">
+      <div class="survey-opt" onclick="selectSurvey('sq3',this,'Düzenli devam etmeyi düşünüyoruz')"><div class="survey-opt-radio"></div><span>Düzenli devam etmeyi düşünüyoruz</span></div>
+      <div class="survey-opt" onclick="selectSurvey('sq3',this,'Okul/programa göre devam')"><div class="survey-opt-radio"></div><span>Okul ve programımıza göre devam edeceğiz</span></div>
+      <div class="survey-opt" onclick="selectSurvey('sq3',this,'Henüz karar vermedik')"><div class="survey-opt-radio"></div><span>Henüz karar vermedik</span></div>
+      <div class="survey-opt" onclick="selectSurvey('sq3',this,'Bir süre ara vermeyi düşünüyoruz')"><div class="survey-opt-radio"></div><span>Bir süre ara vermeyi düşünüyoruz</span></div>
+    </div>
+  </div>
+
+  <div class="notice">⚠️ Anket cevaplarınız paket satın alma, ödeme veya devam taahhüdü oluşturmaz. Yalnızca planlama amacıyla kullanılır.</div>
+</div>
+
+<!-- ── STEP 5: Review + Submit ── -->
+<div class="card" id="step5" style="display:none">
+  <div class="card-title">✅ Bilgileri Kontrol Et</div>
+  <div class="card-desc">Göndermeden önce lütfen bilgilerinizi kontrol ediniz. Önceki adımlara dönerek düzenleyebilirsiniz.</div>
+  <div id="reviewContent"></div>
+
+  <!-- KVKK -->
+  <div class="consent-box">
+    <div class="consent-text">
+      <strong>Kişisel Verilerin Korunması Hakkında Bilgilendirme:</strong> Kids Station Ataşehir, paylaştığınız kişisel verileri (ad-soyad, iletişim bilgileri, sağlık bilgileri) yalnızca eğitim hizmetlerinin yürütülmesi amacıyla Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında işleyecektir. Verileriniz üçüncü taraflarla paylaşılmayacak, belirtilen amaçlar dışında kullanılmayacaktır.
+    </div>
+    <label class="consent-check" id="f-consent1">
+      <input type="checkbox" id="consent1"/>
+      <span>KVKK kapsamında kişisel verilerimin işlenmesini onaylıyorum. <span class="req">*</span></span>
+    </label>
+  </div>
+  <div class="consent-box" style="margin-top:8px;">
+    <label class="consent-check">
+      <input type="checkbox" id="consent2"/>
+      <span>Kampanya ve bilgilendirme amaçlı iletişim (SMS/e-posta) almak istiyorum. (İsteğe bağlı)</span>
+    </label>
+  </div>
+</div>
+
+<!-- Success -->
+<div class="card success-screen" id="successScreen">
+  <div class="success-icon">🎉</div>
+  <div class="success-title">Teşekkürler!</div>
+  <div class="success-msg">
+    Bilgileriniz başarıyla iletilmiştir. Yönetim ekibimiz tarafından kontrol edildikten sonra öğrenci kayıt sistemimize aktarılacaktır. İlginiz ve desteğiniz için teşekkür ederiz.
+  </div>
+</div>
+
+<!-- Buttons -->
+<div class="btn-row" id="btnRow">
+  <button class="btn-back" id="btnBack" onclick="goBack()" style="display:none">← Geri</button>
+  <button class="btn-next" id="btnNext" onclick="goNext()">Devam Et →</button>
+  <button class="btn-submit" id="btnSubmit" onclick="submitForm()" style="display:none">📤 Formu Gönder</button>
+</div>
+
+<script>
+  // ── Firebase Init ──
+  firebase.initializeApp({
+    apiKey:"AIzaSyCQHb0oEx22LCrbnfWVgC_m0rdnS0_COy8",
+    authDomain:"kids-station-2eec5.firebaseapp.com",
+    projectId:"kids-station-2eec5",
+    storageBucket:"kids-station-2eec5.firebasestorage.app",
+    messagingSenderId:"953604122451",
+    appId:"1:953604122451:web:5cd8797a8803d9f776a3a6"
+  });
+  const db = firebase.firestore();
+  const auth = firebase.auth();
+
+  // ── State ──
+  let currentStep = 1;
+  const STEPS = 5;
+  const stepLabels = [
+    'Adım 1 / 4 — Öğrenci Bilgileri',
+    'Adım 2 / 4 — Veli Bilgileri',
+    'Adım 3 / 4 — Sağlık Bilgileri',
+    'Adım 4 / 4 — Tercihler ve Onay',
+    'Bilgileri İncele ve Gönder'
+  ];
+  const healthData = { chronic:null, allergy:null, medication:null, special:null };
+  const surveyData = { sq1:null, sq2:null, sq3:null };
+  let p2Open = false;
+
+  // ── Init ──
+  window.addEventListener('DOMContentLoaded', () => {
+    // Set max birthDate to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('birthDate').max = today;
+
+    // Birthdate → age hint
+    document.getElementById('birthDate').addEventListener('change', function() {
+      const val = this.value;
+      if (!val) { document.getElementById('ageHint').textContent = ''; return; }
+      const born = new Date(val);
+      const now = new Date();
+      let age = now.getFullYear() - born.getFullYear();
+      const m = now.getMonth() - born.getMonth();
+      if (m < 0 || (m === 0 && now.getDate() < born.getDate())) age--;
+      if (age >= 0 && age <= 25) {
+        document.getElementById('ageHint').textContent = `Hesaplanan yaş: ${age} yaş`;
+      }
+    });
+
+    // Phone formatting
+    ['p1Phone','p2Phone'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', function() {
+        let v = this.value.replace(/\D/g,'');
+        if (v.startsWith('90')) v = '0' + v.slice(2);
+        if (v.startsWith('+90')) v = '0' + v.slice(3);
+        if (v.length > 11) v = v.slice(0,11);
+        // Format: 05XX XXX XX XX
+        let formatted = '';
+        if (v.length <= 4) formatted = v;
+        else if (v.length <= 7) formatted = v.slice(0,4) + ' ' + v.slice(4);
+        else if (v.length <= 9) formatted = v.slice(0,4) + ' ' + v.slice(4,7) + ' ' + v.slice(7);
+        else formatted = v.slice(0,4) + ' ' + v.slice(4,7) + ' ' + v.slice(7,9) + ' ' + v.slice(9);
+        this.value = formatted;
+      });
+    });
+
+    // Sign in anonymously
+    auth.signInAnonymously().catch(() => {});
+
+    // Hide loading
+    setTimeout(() => {
+      document.getElementById('loadingScreen').classList.add('hide');
+    }, 500);
+  });
+
+  // ── Health toggles ──
+  function setHealth(key, val, btn) {
+    healthData[key] = val;
+    const opts = btn.parentElement.querySelectorAll('.health-btn');
+    opts.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const detail = document.getElementById('detail-' + key);
+    if (val === 'yes') detail.classList.add('show');
+    else detail.classList.remove('show');
+  }
+
+  // ── Survey selection ──
+  function selectSurvey(qId, el, val) {
+    surveyData[qId] = val;
+    document.querySelectorAll('#' + qId + ' .survey-opt').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  // ── 2nd parent toggle ──
+  function toggleP2() {
+    p2Open = !p2Open;
+    document.getElementById('p2Body').classList.toggle('open', p2Open);
+    document.getElementById('p2Arrow').textContent = p2Open ? '▲' : '▼';
+  }
+
+  // ── Validation ──
+  function validatePhone(phone) {
+    const digits = phone.replace(/\D/g,'');
+    return digits.length === 11 && (digits.startsWith('05') || digits.startsWith('5'));
+  }
+
+  function validateEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  }
+
+  function clearError(fieldId) {
+    document.getElementById('f-' + fieldId)?.classList.remove('has-error');
+  }
+
+  function showError(fieldId, msg) {
+    const wrap = document.getElementById('f-' + fieldId);
+    if (!wrap) return;
+    wrap.classList.add('has-error');
+    if (msg) {
+      const errEl = wrap.querySelector('.field-error');
+      if (errEl) errEl.textContent = msg;
+    }
+  }
+
+  function validateStep(step) {
+    let ok = true;
+    if (step === 1) {
+      const fn = document.getElementById('firstName').value.trim();
+      const ln = document.getElementById('lastName').value.trim();
+      const bd = document.getElementById('birthDate').value;
+      if (!fn) { showError('firstName', 'Bu alan zorunludur.'); ok = false; } else clearError('firstName');
+      if (!ln) { showError('lastName', 'Bu alan zorunludur.'); ok = false; } else clearError('lastName');
+      if (!bd) { showError('birthDate', 'Geçerli bir doğum tarihi giriniz.'); ok = false; }
+      else {
+        const born = new Date(bd);
+        const now = new Date();
+        const age = (now - born) / (365.25 * 24 * 3600 * 1000);
+        if (age < 0 || age > 20) { showError('birthDate', 'Lütfen geçerli bir doğum tarihi giriniz.'); ok = false; }
+        else clearError('birthDate');
+      }
+    }
+    if (step === 2) {
+      const pn = document.getElementById('p1Name').value.trim();
+      const ps = document.getElementById('p1Surname').value.trim();
+      const pr = document.getElementById('p1Relation').value;
+      const pp = document.getElementById('p1Phone').value;
+      const em = document.getElementById('email').value.trim();
+      if (!pn) { showError('p1Name', 'Bu alan zorunludur.'); ok = false; } else clearError('p1Name');
+      if (!ps) { showError('p1Surname', 'Bu alan zorunludur.'); ok = false; } else clearError('p1Surname');
+      if (!pr) { showError('p1Relation', 'Lütfen seçiniz.'); ok = false; } else clearError('p1Relation');
+      if (!validatePhone(pp)) {
+        document.getElementById('f-p1Phone').classList.add('has-error');
+        ok = false;
+      } else document.getElementById('f-p1Phone').classList.remove('has-error');
+      if (!validateEmail(em)) {
+        document.getElementById('f-email').classList.add('has-error');
+        ok = false;
+      } else document.getElementById('f-email').classList.remove('has-error');
+    }
+    if (step === 5) {
+      if (!document.getElementById('consent1').checked) {
+        document.getElementById('f-consent1').style.border = '2px solid #e8192c';
+        document.getElementById('f-consent1').style.borderRadius = '8px';
+        document.getElementById('f-consent1').style.padding = '8px';
+        ok = false;
+        alert('KVKK onayını işaretlemeniz gerekmektedir.');
+      } else {
+        document.getElementById('f-consent1').style.border = 'none';
+        document.getElementById('f-consent1').style.padding = '0';
+      }
+    }
+    return ok;
+  }
+
+  // ── Build review content ──
+  function buildReview() {
+    const fn = document.getElementById('firstName').value.trim();
+    const ln = document.getElementById('lastName').value.trim();
+    const bd = document.getElementById('birthDate').value;
+    const gender = document.querySelector('input[name="gender"]:checked')?.value || '—';
+    const school = document.getElementById('school').value.trim() || '—';
+    const p1n = document.getElementById('p1Name').value.trim();
+    const p1s = document.getElementById('p1Surname').value.trim();
+    const p1r = document.getElementById('p1Relation').value;
+    const p1p = document.getElementById('p1Phone').value.trim();
+    const em = document.getElementById('email').value.trim();
+    const dist = document.getElementById('district').value.trim() || '—';
+    const nbhd = document.getElementById('neighborhood').value.trim() || '—';
+    const p2n = (document.getElementById('p2Name').value.trim() + ' ' + document.getElementById('p2Surname').value.trim()).trim() || '—';
+    const p2r = document.getElementById('p2Relation').value || '—';
+    const p2p = document.getElementById('p2Phone').value.trim() || '—';
+
+    const hMap = {chronic:'Kronik rahatsızlık', allergy:'Alerji', medication:'Düzenli ilaç', special:'Özel durum'};
+    let healthRows = '';
+    for (const [k,label] of Object.entries(hMap)) {
+      const ans = healthData[k];
+      const detail = document.getElementById('txt-'+k)?.value?.trim();
+      if (ans) {
+        healthRows += `<div class="review-row"><div class="review-key">${label}</div><div class="review-val" style="color:${ans==='yes'?'#991b1b':'#15803d'}">${ans==='yes'?'Evet':'Hayır'}${ans==='yes'&&detail?' — '+detail:''}</div></div>`;
+      } else {
+        healthRows += `<div class="review-row"><div class="review-key">${label}</div><div class="review-val" style="color:#7a8caa">Belirtilmedi</div></div>`;
+      }
+    }
+    const tn = document.getElementById('trainerNote').value.trim();
+
+    document.getElementById('reviewContent').innerHTML = `
+      <div class="review-section">
+        <div class="review-title">Öğrenci Bilgileri</div>
+        <div class="review-row"><div class="review-key">Ad Soyad</div><div class="review-val">${fn} ${ln}</div></div>
+        <div class="review-row"><div class="review-key">Doğum Tarihi</div><div class="review-val">${bd ? new Date(bd).toLocaleDateString('tr-TR') : '—'}</div></div>
+        <div class="review-row"><div class="review-key">Cinsiyet</div><div class="review-val">${gender}</div></div>
+        <div class="review-row"><div class="review-key">Okul</div><div class="review-val">${school}</div></div>
+      </div>
+      <div class="review-section">
+        <div class="review-title">Birincil Veli</div>
+        <div class="review-row"><div class="review-key">Ad Soyad</div><div class="review-val">${p1n} ${p1s}</div></div>
+        <div class="review-row"><div class="review-key">Yakınlık</div><div class="review-val">${p1r}</div></div>
+        <div class="review-row"><div class="review-key">Telefon</div><div class="review-val">${p1p}</div></div>
+        <div class="review-row"><div class="review-key">E-posta</div><div class="review-val">${em}</div></div>
+        <div class="review-row"><div class="review-key">İlçe / Mahalle</div><div class="review-val">${dist} / ${nbhd}</div></div>
+      </div>
+      ${p2n !== '—' ? `<div class="review-section">
+        <div class="review-title">İkinci Veli</div>
+        <div class="review-row"><div class="review-key">Ad Soyad</div><div class="review-val">${p2n}</div></div>
+        <div class="review-row"><div class="review-key">Yakınlık</div><div class="review-val">${p2r}</div></div>
+        <div class="review-row"><div class="review-key">Telefon</div><div class="review-val">${p2p}</div></div>
+      </div>` : ''}
+      <div class="review-section">
+        <div class="review-title">Sağlık Bilgileri</div>
+        ${healthRows}
+        ${tn ? `<div class="review-row"><div class="review-key">Eğitmene not</div><div class="review-val">${tn}</div></div>` : ''}
+      </div>
+      <div class="review-section">
+        <div class="review-title">Tercihler</div>
+        <div class="review-row"><div class="review-key">Paket süresi</div><div class="review-val">${surveyData.sq1||'Belirtilmedi'}</div></div>
+        <div class="review-row"><div class="review-key">Ödeme yöntemi</div><div class="review-val">${surveyData.sq2||'Belirtilmedi'}</div></div>
+        <div class="review-row"><div class="review-key">Devam planı</div><div class="review-val">${surveyData.sq3||'Belirtilmedi'}</div></div>
+      </div>
+    `;
+  }
+
+  // ── Navigation ──
+  function showStep(n) {
+    for (let i = 1; i <= STEPS; i++) {
+      const el = document.getElementById('step' + i);
+      if (el) el.style.display = (i === n) ? 'block' : 'none';
+    }
+    // Update progress
+    for (let i = 0; i < 4; i++) {
+      const dot = document.getElementById('dot-' + i);
+      if (!dot) continue;
+      dot.classList.remove('done','active');
+      if (i < n - 1) dot.classList.add('done');
+      else if (i === n - 1 || (n === 5 && i === 3)) dot.classList.add('active');
+    }
+    // Map step 5 to progress dot 3
+    const displayStep = Math.min(n, 4);
+    document.getElementById('progressLabel').textContent = stepLabels[n - 1] || '';
+
+    // Buttons
+    const btnBack = document.getElementById('btnBack');
+    const btnNext = document.getElementById('btnNext');
+    const btnSubmit = document.getElementById('btnSubmit');
+    btnBack.style.display = n > 1 ? 'block' : 'none';
+    btnNext.style.display = n < 5 ? 'block' : 'none';
+    btnSubmit.style.display = n === 5 ? 'block' : 'none';
+
+    // Update banner visibility
+    document.getElementById('mainBanner').style.display = n === 1 ? 'flex' : 'none';
+
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function goNext() {
+    if (!validateStep(currentStep)) return;
+    if (currentStep === 4) buildReview();
+    currentStep++;
+    showStep(currentStep);
+  }
+
+  function goBack() {
+    if (currentStep <= 1) return;
+    currentStep--;
+    showStep(currentStep);
+  }
+
+  // ── Duplicate prevention (session) ──
+  let submitted = false;
+
+  // ── Submit ──
+  async function submitForm() {
+    if (!validateStep(5)) return;
+    if (submitted) { alert('Bu form zaten gönderildi.'); return; }
+
+    const btn = document.getElementById('btnSubmit');
+    btn.disabled = true;
+    btn.textContent = '⏳ Gönderiliyor...';
+
+    try {
+      // Ensure anonymous auth
+      if (!auth.currentUser) {
+        await auth.signInAnonymously();
+      }
+
+      const fn = document.getElementById('firstName').value.trim();
+      const ln = document.getElementById('lastName').value.trim();
+      const bd = document.getElementById('birthDate').value;
+      const gender = document.querySelector('input[name="gender"]:checked')?.value || null;
+      const school = document.getElementById('school').value.trim() || null;
+
+      const p1n = document.getElementById('p1Name').value.trim();
+      const p1s = document.getElementById('p1Surname').value.trim();
+      const p1r = document.getElementById('p1Relation').value;
+      const p1p = document.getElementById('p1Phone').value.replace(/\s/g,'');
+      const em = document.getElementById('email').value.trim().toLowerCase();
+      const dist = document.getElementById('district').value.trim() || null;
+      const nbhd = document.getElementById('neighborhood').value.trim() || null;
+
+      const p2n = document.getElementById('p2Name').value.trim() || null;
+      const p2s = document.getElementById('p2Surname').value.trim() || null;
+      const p2r = document.getElementById('p2Relation').value || null;
+      const p2p = document.getElementById('p2Phone').value.replace(/\s/g,'') || null;
+
+      const tn = document.getElementById('trainerNote').value.trim() || null;
+
+      const healthInfo = {
+        chronic: { ans: healthData.chronic, detail: document.getElementById('txt-chronic').value.trim() || null },
+        allergy: { ans: healthData.allergy, detail: document.getElementById('txt-allergy').value.trim() || null },
+        medication: { ans: healthData.medication, detail: document.getElementById('txt-medication').value.trim() || null },
+        special: { ans: healthData.special, detail: document.getElementById('txt-special').value.trim() || null }
+      };
+
+      const payload = {
+        status: 'bekliyor',
+        submittedAt: new Date().toISOString(),
+        submittedBy: auth.currentUser?.uid || null,
+
+        // Student
+        studentFirstName: fn,
+        studentLastName: ln,
+        studentName: fn + ' ' + ln,
+        birthDate: bd,
+        gender: gender,
+        school: school,
+
+        // Parent 1
+        parent1Name: p1n,
+        parent1Surname: p1s,
+        parent1FullName: p1n + ' ' + p1s,
+        parent1Relation: p1r,
+        parent1Phone: p1p,
+        email: em,
+        district: dist,
+        neighborhood: nbhd,
+
+        // Parent 2
+        parent2Name: p2n,
+        parent2Surname: p2s,
+        parent2Relation: p2r,
+        parent2Phone: p2p,
+
+        // Health
+        healthInfo: healthInfo,
+        trainerNote: tn,
+
+        // Survey
+        survey: {
+          packageDuration: surveyData.sq1,
+          paymentMethod: surveyData.sq2,
+          continuationPlan: surveyData.sq3
+        },
+
+        // Consent
+        consentKvkk: document.getElementById('consent1').checked,
+        consentMarketing: document.getElementById('consent2').checked,
+
+        // Match status
+        matchStatus: 'bekliyor',
+        adminNote: null,
+        reviewedAt: null,
+        reviewedBy: null,
+        linkedMemberId: null,
+        linkedChildId: null
+      };
+
+      await db.collection('bilgiGuncelleme').add(payload);
+      submitted = true;
+
+      // Show success
+      for (let i = 1; i <= STEPS; i++) {
+        const el = document.getElementById('step' + i);
+        if (el) el.style.display = 'none';
+      }
+      document.getElementById('mainBanner').style.display = 'none';
+      document.getElementById('btnRow').style.display = 'none';
+      document.getElementById('progressLabel').textContent = 'Form gönderildi ✅';
+      document.getElementById('progressSteps').querySelectorAll('.step-dot').forEach(d => { d.classList.remove('active'); d.classList.add('done'); });
+      document.getElementById('successScreen').style.display = 'block';
+      window.scrollTo({top:0, behavior:'smooth'});
+
+    } catch (err) {
+      console.error(err);
+      btn.disabled = false;
+      btn.textContent = '📤 Formu Gönder';
+      alert('Bir hata oluştu. Lütfen tekrar deneyiniz.\n\nHata: ' + (err.message || err));
+    }
+  }
+
+  // Show step 1 on load
+  showStep(1);
+</script>
+</body>
+</html>
