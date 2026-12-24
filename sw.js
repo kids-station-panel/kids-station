@@ -1,4 +1,4 @@
-const CACHE = "ks-v130";
+const CACHE = "ks-v131";
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c =>
     Promise.all([c.add("/"), c.add("/panel.html"), c.add("/bilgi-guncelleme.html")]).catch(() => {})
