@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+  <meta name="robots" content="noindex,nofollow"/>
+  <title>Ücretsiz Deneme Dersi – Kids Station Ataşehir</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html,body{min-height:100%;background:#fff7f0;font-family:'Nunito','Segoe UI',sans-serif;color:#1a1a2e;}
+    body{padding:0 0 env(safe-area-inset-bottom,20px);}
+
+    .header{background:linear-gradient(135deg,#f97316 0%,#ea580c 100%);padding:max(env(safe-area-inset-top,0px),0px) 0 0;}
+    .header-inner{padding:16px 20px 24px;display:flex;align-items:center;gap:14px;}
+    .logo-box{width:52px;height:52px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;}
+    .logo-box img{width:44px;height:44px;object-fit:contain;}
+    .header-text h1{font-size:17px;font-weight:900;color:#fff;line-height:1.2;}
+    .header-text p{font-size:12px;color:rgba(255,255,255,.85);font-weight:700;margin-top:2px;}
+
+    .hero{background:linear-gradient(135deg,#f97316 0%,#ea580c 100%);padding:0 20px 28px;text-align:center;}
+    .hero h2{font-size:26px;font-weight:900;color:#fff;line-height:1.2;margin-bottom:8px;}
+    .hero p{font-size:14px;color:rgba(255,255,255,.9);font-weight:600;line-height:1.5;}
+    .hero-badge{display:inline-block;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.4);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:800;color:#fff;margin-bottom:16px;}
+
+    .card{background:#fff;border-radius:20px;box-shadow:0 4px 24px rgba(0,0,0,.08);padding:22px 20px;margin:16px 16px 0;}
+    .card-title{font-size:16px;font-weight:900;color:#f97316;margin-bottom:4px;display:flex;align-items:center;gap:6px;}
+    .card-desc{font-size:12px;color:#6b7280;font-weight:600;margin-bottom:18px;line-height:1.5;}
+
+    .field{margin-bottom:14px;}
+    .field label{display:block;font-size:13px;font-weight:800;color:#374151;margin-bottom:5px;}
+    .field label .req{color:#f97316;margin-left:2px;}
+    .field input,.field select,.field textarea{width:100%;padding:13px 14px;border:2px solid #e5e7eb;border-radius:12px;font-size:15px;font-family:inherit;color:#1a1a2e;background:#fff;outline:none;transition:border-color .2s,box-shadow .2s;}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.12);}
+    .field textarea{min-height:80px;resize:vertical;}
+    .field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+
+    /* Branch cards */
+    .branch-grid{display:flex;flex-direction:column;gap:8px;}
+    .branch-card{display:flex;align-items:center;gap:12px;padding:14px;border:2px solid #e5e7eb;border-radius:12px;cursor:pointer;transition:all .2s;position:relative;}
+    .branch-card:has(input:checked){border-color:#f97316;background:#fff7f0;}
+    .branch-card input{position:absolute;opacity:0;width:0;height:0;}
+    .branch-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+    .branch-info strong{display:block;font-size:14px;font-weight:900;color:#1a1a2e;}
+    .branch-info small{font-size:11px;color:#9ca3af;font-weight:600;}
+    .branch-check{width:22px;height:22px;border:2px solid #d1d5db;border-radius:50%;margin-left:auto;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s;}
+    .branch-card:has(input:checked) .branch-check{background:#f97316;border-color:#f97316;}
+    .branch-card:has(input:checked) .branch-check::after{content:"✓";color:#fff;font-size:12px;font-weight:900;}
+
+    /* Day pills */
+    .day-pills{display:flex;flex-wrap:wrap;gap:8px;}
+    .day-pill{flex:1;min-width:calc(25% - 6px);padding:10px 6px;border:2px solid #e5e7eb;border-radius:10px;text-align:center;cursor:pointer;font-size:13px;font-weight:800;color:#6b7280;transition:all .2s;position:relative;}
+    .day-pill:has(input:checked){border-color:#f97316;background:#fff7f0;color:#f97316;}
+    .day-pill input{position:absolute;opacity:0;width:0;height:0;}
+
+    /* Submit */
+    .btn-submit{width:100%;padding:16px;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;border:none;border-radius:14px;font-size:17px;font-weight:900;font-family:inherit;cursor:pointer;transition:opacity .2s;margin-top:4px;}
+    .btn-submit:disabled{opacity:.4;cursor:not-allowed;}
+    .note-box{background:#fff7f0;border:1.5px solid #fed7aa;border-radius:10px;padding:10px 14px;font-size:12px;color:#9a3412;font-weight:700;margin-bottom:14px;line-height:1.5;}
+
+    /* Success */
+    .success-wrap{text-align:center;padding:16px 0;}
+    .success-icon{font-size:72px;margin-bottom:12px;}
+    .success-wrap h2{font-size:22px;font-weight:900;color:#1a1a2e;margin-bottom:8px;}
+    .success-wrap p{font-size:14px;color:#6b7280;font-weight:600;line-height:1.6;}
+    .success-ref{background:#fff7f0;border:2px solid #fed7aa;border-radius:12px;padding:12px 16px;margin:16px 0;text-align:center;}
+    .success-ref small{font-size:11px;font-weight:800;color:#9a3412;text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:4px;}
+    .success-ref strong{font-size:18px;font-weight:900;color:#f97316;}
+    .btn-whatsapp{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;background:#25d366;color:#fff;border:none;border-radius:14px;font-size:15px;font-weight:900;font-family:inherit;cursor:pointer;text-decoration:none;margin-top:8px;}
+
+    .footer-note{text-align:center;padding:20px 16px;font-size:11px;color:#9ca3af;font-weight:600;line-height:1.6;}
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo-box">
+      <img src="icon-192.png" alt="Kids Station" onerror="this.style.display='none';this.parentNode.innerHTML='🏃'"/>
+    </div>
+    <div class="header-text">
+      <h1>Kids Station Ataşehir</h1>
+      <p>Çocuğunuzu sporla buluşturun</p>
+    </div>
+  </div>
+  <div class="hero">
+    <div class="hero-badge">🎁 Ücretsiz Deneme Dersi</div>
+    <h2>Ücretsiz Deneme<br/>Dersi Talep Et</h2>
+    <p>Formu doldurun, sizi arayalım.<br/>Çocuğunuza en uygun programı birlikte seçelim.</p>
+  </div>
+</div>
+
+<div id="app">
+
+  <!-- Form -->
+  <div id="form-section">
+
+    <!-- Veli -->
+    <div class="card">
+      <div class="card-title">👤 Veli Bilgileri</div>
+      <div class="card-desc">Size ulaşabilmemiz için bilgilerinizi girin.</div>
+      <div class="field">
+        <label>Ad Soyad <span class="req">*</span></label>
+        <input type="text" id="parentName" placeholder="Adınız ve soyadınız" autocomplete="name"/>
+      </div>
+      <div class="field">
+        <label>Telefon <span class="req">*</span></label>
+        <input type="tel" id="parentPhone" placeholder="05XX XXX XX XX" autocomplete="tel"/>
+      </div>
+    </div>
+
+    <!-- Çocuk -->
+    <div class="card">
+      <div class="card-title">🧒 Çocuk Bilgileri</div>
+      <div class="card-desc">Programa uygun yaş grubu belirleyebilmemiz için yaşı giriniz.</div>
+      <div class="field">
+        <label>Çocuğun Adı <span class="req">*</span></label>
+        <input type="text" id="childName" placeholder="Çocuğun adı" autocomplete="off"/>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Yaş <span class="req">*</span></label>
+          <select id="childAge">
+            <option value="">Seçin</option>
+            <option value="18 ay">18 ay</option>
+            <option value="2 yaş">2 yaş</option>
+            <option value="3 yaş">3 yaş</option>
+            <option value="4 yaş">4 yaş</option>
+            <option value="5 yaş">5 yaş</option>
+            <option value="6 yaş">6 yaş</option>
+            <option value="7 yaş">7 yaş</option>
+            <option value="8 yaş">8 yaş</option>
+            <option value="9 yaş">9 yaş</option>
+            <option value="10 yaş">10 yaş</option>
+            <option value="11 yaş">11 yaş</option>
+            <option value="12 yaş">12 yaş</option>
+            <option value="13 yaş">13 yaş</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Cinsiyet</label>
+          <select id="childGender">
+            <option value="">Seçin</option>
+            <option value="Kız">Kız</option>
+            <option value="Erkek">Erkek</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Branş -->
+    <div class="card">
+      <div class="card-title">⚽ Branş Tercihi</div>
+      <div class="card-desc">İlgilendiğiniz program(ları) seçin.</div>
+      <div class="branch-grid" id="branch-grid">
+        <!-- Loaded from Firestore or fallback -->
+      </div>
+    </div>
+
+    <!-- Tercih -->
+    <div class="card">
+      <div class="card-title">📅 Tercih Edilen Günler</div>
+      <div class="card-desc">Hangi günler uygun? (Birden fazla seçebilirsiniz)</div>
+      <div class="day-pills">
+        <label class="day-pill"><input type="checkbox" name="day" value="Pazartesi"/>Pzt</label>
+        <label class="day-pill"><input type="checkbox" name="day" value="Salı"/>Sal</label>
+        <label class="day-pill"><input type="checkbox" name="day" value="Çarşamba"/>Çar</label>
+        <label class="day-pill"><input type="checkbox" name="day" value="Perşembe"/>Per</label>
+        <label class="day-pill"><input type="checkbox" name="day" value="Cuma"/>Cum</label>
+        <label class="day-pill"><input type="checkbox" name="day" value="Cumartesi"/>Cmt</label>
+        <label class="day-pill"><input type="checkbox" name="day" value="Pazar"/>Paz</label>
+      </div>
+      <div class="field" style="margin-top:14px;margin-bottom:0;">
+        <label>Not (opsiyonel)</label>
+        <textarea id="note" placeholder="Tercihlerinizi, sorularınızı veya eklemek istediğiniz bilgileri yazabilirsiniz..."></textarea>
+      </div>
+    </div>
+
+    <div style="padding:16px 16px 0;">
+      <div class="note-box">
+        📌 Ücretsiz deneme yalnızca <b>grup dersleri</b> için geçerlidir. Bireysel dersler için WhatsApp'tan bilgi alabilirsiniz.
+      </div>
+      <button class="btn-submit" id="btn-submit" onclick="submitForm()">Talep Gönder →</button>
+    </div>
+
+  </div>
+
+  <!-- Success -->
+  <div id="success-section" style="display:none;">
+    <div class="card">
+      <div class="success-wrap">
+        <div class="success-icon">🎉</div>
+        <h2>Talebiniz Alındı!</h2>
+        <p>En kısa sürede sizi arayarak deneme dersi tarihinizi belirleyeceğiz.</p>
+        <div class="success-ref">
+          <small>Başvuru Numarası</small>
+          <strong id="ref-number">—</strong>
+        </div>
+        <p style="font-size:13px;">Sorularınız için WhatsApp'tan bize ulaşabilirsiniz.</p>
+        <a href="https://wa.me/905321234567" target="_blank" class="btn-whatsapp" id="wa-link">
+          <span style="font-size:20px;">💬</span> WhatsApp'tan Yaz
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer-note">
+  Kids Station Ataşehir &nbsp;•&nbsp; Tüm hakları saklıdır<br/>
+  Bu form kişisel verilerinizi KVKK kapsamında işlemektedir.
+</div>
+
+<script>
+  firebase.initializeApp({
+    apiKey:"AIzaSyCQHb0oEx22LCrbnfWVgC_m0rdnS0_COy8",
+    authDomain:"kids-station-2eec5.firebaseapp.com",
+    projectId:"kids-station-2eec5",
+    storageBucket:"kids-station-2eec5.firebasestorage.app",
+    messagingSenderId:"953604122451",
+    appId:"1:953604122451:web:5cd8797a8803d9f776a3a6"
+  });
+  const db = firebase.firestore();
+
+  // Default branches (shown if Firestore load fails)
+  const DEFAULT_BRANCHES = [
+    {name:"Baby Gym", ageRange:"18 ay – 4 yaş", icon:"👶", color:"#fecaca"},
+    {name:"Cimnastik", ageRange:"3 – 11 yaş", icon:"🤸", color:"#bfdbfe"},
+    {name:"Atletik Performans", ageRange:"4 – 13 yaş", icon:"🏃", color:"#fed7aa"},
+    {name:"Ritim & Dans", ageRange:"3 – 10 yaş", icon:"💃", color:"#ddd6fe"},
+  ];
+
+  function renderBranches(list) {
+    const grid = document.getElementById('branch-grid');
+    grid.innerHTML = list.map(b => `
+      <label class="branch-card">
+        <input type="checkbox" name="branch" value="${b.name}"/>
+        <div class="branch-icon" style="background:${b.color||'#f0f4ff'}">${b.icon||'⚽'}</div>
+        <div class="branch-info">
+          <strong>${b.name}</strong>
+          <small>${b.ageRange||''}</small>
+        </div>
+        <div class="branch-check"></div>
+      </label>`).join('');
+  }
+
+  // Load branches from Firestore
+  db.collection('branches').where('isActive','==',true).get()
+    .then(snap => {
+      if (snap.empty) { renderBranches(DEFAULT_BRANCHES); return; }
+      renderBranches(snap.docs.map(d => ({
+        name: d.data().name || d.data().branchName || d.id,
+        ageRange: d.data().ageRange || d.data().ages || '',
+        icon: d.data().icon || '⚽',
+        color: d.data().color || '#fff7f0',
+      })));
+    })
+    .catch(() => renderBranches(DEFAULT_BRANCHES));
+
+  // Load WhatsApp from settings
+  db.collection('settings').doc('contact').get()
+    .then(d => { if(d.exists && d.data().whatsapp) document.getElementById('wa-link').href = 'https://wa.me/' + d.data().whatsapp.replace(/\D/g,''); })
+    .catch(()=>{});
+
+  function genRef() {
+    return 'KS-' + new Date().getFullYear() + '-' + String(Math.floor(10000 + Math.random()*89999));
+  }
+
+  async function submitForm() {
+    const parentName = document.getElementById('parentName').value.trim();
+    const parentPhone = document.getElementById('parentPhone').value.trim();
+    const childName = document.getElementById('childName').value.trim();
+    const childAge = document.getElementById('childAge').value;
+
+    if (!parentName) { alert('Lütfen adınızı ve soyadınızı girin.'); document.getElementById('parentName').focus(); return; }
+    if (!parentPhone || parentPhone.replace(/\D/g,'').length < 10) { alert('Lütfen geçerli bir telefon numarası girin.'); document.getElementById('parentPhone').focus(); return; }
+    if (!childName) { alert('Lütfen çocuğun adını girin.'); document.getElementById('childName').focus(); return; }
+    if (!childAge) { alert('Lütfen çocuğun yaşını seçin.'); document.getElementById('childAge').focus(); return; }
+
+    const branches = [...document.querySelectorAll('input[name="branch"]:checked')].map(i=>i.value);
+    const days = [...document.querySelectorAll('input[name="day"]:checked')].map(i=>i.value);
+    const note = document.getElementById('note').value.trim();
+    const childGender = document.getElementById('childGender').value;
+
+    const btn = document.getElementById('btn-submit');
+    btn.disabled = true;
+    btn.textContent = '⏳ Gönderiliyor...';
+
+    try {
+      const ref = genRef();
+      await db.collection('trialRequests').add({
+        ref,
+        parentName, parentPhone,
+        childName, childAge, childGender,
+        branches, preferredDays: days, note,
+        status: 'yeni',
+        createdAt: new Date().toISOString(),
+        source: 'basvuru_formu',
+      });
+
+      document.getElementById('ref-number').textContent = ref;
+      document.getElementById('form-section').style.display = 'none';
+      document.getElementById('success-section').style.display = 'block';
+      window.scrollTo({top:0,behavior:'smooth'});
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = 'Talep Gönder →';
+      alert('Hata oluştu: ' + err.message + '\nLütfen tekrar deneyin veya WhatsApp\'tan yazın.');
+    }
+  }
+</script>
+
+</body>
+</html>

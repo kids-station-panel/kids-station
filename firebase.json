@@ -14,8 +14,8 @@
       ".babelrc"
     ],
     "rewrites": [
-      { "source": "/basvuru", "destination": "/panel.html" },
-      { "source": "/basvuru/**", "destination": "/panel.html" },
+      { "source": "/basvuru", "destination": "/basvuru.html" },
+      { "source": "/basvuru/**", "destination": "/basvuru.html" },
       { "source": "/panel", "destination": "/panel.html" },
       { "source": "/panel/**", "destination": "/panel.html" },
       { "source": "/bilgi-guncelleme", "destination": "/bilgi-guncelleme.html" },
