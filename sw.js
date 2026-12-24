@@ -1,7 +1,7 @@
-const CACHE = "ks-v131";
+const CACHE = "ks-v132";
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c =>
-    Promise.all([c.add("/"), c.add("/panel.html"), c.add("/bilgi-guncelleme.html")]).catch(() => {})
+    Promise.all([c.add("/"), c.add("/panel.html")]).catch(() => {})
   ));
   self.skipWaiting();
 });
@@ -13,21 +13,18 @@ self.addEventListener("activate", e => {
 });
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
-  if (url.pathname.endsWith('.js')) {
-    e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+  if (e.request.mode === "navigate") {
+    if (url.pathname.startsWith('/panel')) {
+      // Panel → cache-first (SPA, rarely changes mid-session)
+      e.respondWith(caches.match("/panel.html").then(r => r || fetch("/panel.html")));
+    } else {
+      // Tüm diğer sayfalar (bilgi-guncelleme, basvuru, sozlesme vb.) → network-first
+      e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+    }
     return;
   }
-  if (e.request.mode === "navigate") {
-    // Panel routes → panel.html, everything else → landing (/)
-    if (url.pathname.startsWith('/panel') || url.pathname.startsWith('/basvuru')) {
-      // Both panel and basvuru (public registration form) → panel.html React app
-      e.respondWith(caches.match("/panel.html").then(r => r || fetch("/panel.html")));
-    } else if (url.pathname.startsWith('/bilgi-guncelleme')) {
-      // Bilgi güncelleme formu → bilgi-guncelleme.html
-      e.respondWith(caches.match("/bilgi-guncelleme.html").then(r => r || fetch("/bilgi-guncelleme.html")));
-    } else {
-      e.respondWith(caches.match("/").then(r => r || fetch(e.request)));
-    }
+  if (url.pathname.endsWith('.js')) {
+    e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
     return;
   }
   e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
