@@ -247,8 +247,10 @@ if(page==="bilgiGuncelleme")return/*#__PURE__*/React.createElement(function({pen
       return(g.branchName||"").toLowerCase().trim()===approveForm.branchName.toLowerCase().trim();
     });
     const lessonsLeft=Number(approveForm.totalLessons||0)-Number(approveForm.usedLessons||0);
-    return/*#__PURE__*/React.createElement("div",{ref:containerRef,style:{padding:isMobile?"12px":"24px",maxWidth:720}},
+    return/*#__PURE__*/React.createElement("div",{ref:containerRef,style:{padding:isMobile?"12px":"24px",maxWidth:1200}},
       React.createElement("button",{onClick:()=>{window._ksBga={view:"list",selected:null,form:{..._defForm},matchMode:null,matchSearch:"",selectedMatch:null};goView("list");},style:{marginBottom:16,padding:"8px 18px",borderRadius:10,border:"none",cursor:"pointer",background:C.card,color:C.text,fontWeight:700,fontSize:14}},"← Listeye Dön"),
+      React.createElement("div",{style:{display:"grid",gridTemplateColumns:isMobile?"1fr":"1fr 1fr",gap:20,alignItems:"start",marginTop:8}},
+      React.createElement("div",{style:{minWidth:0}},
       React.createElement(Card,null,
         React.createElement(CardTitle,{color:C.blue,icon:"👤"},"Öğrenci Bilgileri"),
         React.createElement("div",{style:{display:"grid",gridTemplateColumns:isMobile?"1fr":"1fr 1fr",gap:"8px 16px"}},
@@ -281,8 +283,10 @@ if(page==="bilgiGuncelleme")return/*#__PURE__*/React.createElement(function({pen
           reg.survey.paymentMethod&&React.createElement("div",{style:{background:"#f8f5ff",borderRadius:10,padding:"10px 14px"}},React.createElement("div",{style:{fontSize:11,color:"#7c3aed",fontWeight:700,marginBottom:4}},"ÖDEME YÖNTEMİ TERCİHİ"),React.createElement("div",{style:{fontWeight:700,fontSize:14}},reg.survey.paymentMethod)),
           reg.survey.continuationPlan&&React.createElement("div",{style:{background:"#f8f5ff",borderRadius:10,padding:"10px 14px"}},React.createElement("div",{style:{fontSize:11,color:"#7c3aed",fontWeight:700,marginBottom:4}},"EĞİTİME DEVAM PLANI"),React.createElement("div",{style:{fontWeight:700,fontSize:14}},reg.survey.continuationPlan))
         )
+      )
       ),
-      React.createElement(Card,{style:{marginTop:12}},
+      React.createElement("div",{style:{minWidth:0}},
+      React.createElement(Card,{style:{marginTop:0}},
         React.createElement(CardTitle,{color:C.orange,icon:"🔗"},"1. Kayıt Türü"),
         React.createElement("div",{style:{display:"flex",gap:10,marginBottom:12,flexWrap:"wrap"}},
           React.createElement("button",{onClick:()=>setMatchMode("new"),style:{flex:1,padding:"12px",borderRadius:12,border:"2px solid "+(matchMode==="new"?C.green:C.border),cursor:"pointer",background:matchMode==="new"?C.green+"11":C.card,fontWeight:800,color:C.text,fontSize:14}},"✨ Yeni Kayıt Oluştur"),
@@ -362,6 +366,8 @@ if(page==="bilgiGuncelleme")return/*#__PURE__*/React.createElement(function({pen
         React.createElement("button",{onClick:handleApprove,disabled:saving,style:{flex:1,minWidth:140,padding:"14px",borderRadius:12,border:"none",cursor:saving?"not-allowed":"pointer",background:saving?C.border:C.green,color:"#fff",fontWeight:900,fontSize:15,boxShadow:saving?"none":"0 4px 16px "+C.green+"44"}},saving?"⏳ Kaydediliyor...":"✅ Kaydı Onayla"),
         React.createElement("button",{onClick:handleHold,disabled:saving,style:{padding:"14px 20px",borderRadius:12,border:"none",cursor:"pointer",background:C.blue+"22",color:C.blue,fontWeight:800,fontSize:14}},"🔖 İncele"),
         React.createElement("button",{onClick:handleReject,disabled:saving,style:{padding:"14px 20px",borderRadius:12,border:"none",cursor:"pointer",background:C.red+"22",color:C.red,fontWeight:800,fontSize:14}},"✖ Reddet")
+      )
+      )
       )
     );
   }
@@ -1013,8 +1019,10 @@ setStaffRaw(prev=>{if(prev.find(s=>s.id===uid||s.userId===uid))return prev;retur
       return(g.branchName||"").toLowerCase().trim()===approveForm.branchName.toLowerCase().trim();
     });
     const lessonsLeft=Number(approveForm.totalLessons||0)-Number(approveForm.usedLessons||0);
-    return/*#__PURE__*/React.createElement("div",{ref:containerRef,style:{padding:isMobile?"12px":"24px",maxWidth:720}},
+    return/*#__PURE__*/React.createElement("div",{ref:containerRef,style:{padding:isMobile?"12px":"24px",maxWidth:1200}},
       React.createElement("button",{onClick:()=>{window._ksBga={view:"list",selected:null,form:{..._defForm},matchMode:null,matchSearch:"",selectedMatch:null};goView("list");},style:{marginBottom:16,padding:"8px 18px",borderRadius:10,border:"none",cursor:"pointer",background:C.card,color:C.text,fontWeight:700,fontSize:14}},"← Listeye Dön"),
+      React.createElement("div",{style:{display:"grid",gridTemplateColumns:isMobile?"1fr":"1fr 1fr",gap:20,alignItems:"start",marginTop:8}},
+      React.createElement("div",{style:{minWidth:0}},
       React.createElement(Card,null,
         React.createElement(CardTitle,{color:C.blue,icon:"👤"},"Öğrenci Bilgileri"),
         React.createElement("div",{style:{display:"grid",gridTemplateColumns:isMobile?"1fr":"1fr 1fr",gap:"8px 16px"}},
@@ -1047,8 +1055,10 @@ setStaffRaw(prev=>{if(prev.find(s=>s.id===uid||s.userId===uid))return prev;retur
           reg.survey.paymentMethod&&React.createElement("div",{style:{background:"#f8f5ff",borderRadius:10,padding:"10px 14px"}},React.createElement("div",{style:{fontSize:11,color:"#7c3aed",fontWeight:700,marginBottom:4}},"ÖDEME YÖNTEMİ TERCİHİ"),React.createElement("div",{style:{fontWeight:700,fontSize:14}},reg.survey.paymentMethod)),
           reg.survey.continuationPlan&&React.createElement("div",{style:{background:"#f8f5ff",borderRadius:10,padding:"10px 14px"}},React.createElement("div",{style:{fontSize:11,color:"#7c3aed",fontWeight:700,marginBottom:4}},"EĞİTİME DEVAM PLANI"),React.createElement("div",{style:{fontWeight:700,fontSize:14}},reg.survey.continuationPlan))
         )
+      )
       ),
-      React.createElement(Card,{style:{marginTop:12}},
+      React.createElement("div",{style:{minWidth:0}},
+      React.createElement(Card,{style:{marginTop:0}},
         React.createElement(CardTitle,{color:C.orange,icon:"🔗"},"1. Kayıt Türü"),
         React.createElement("div",{style:{display:"flex",gap:10,marginBottom:12,flexWrap:"wrap"}},
           React.createElement("button",{onClick:()=>setMatchMode("new"),style:{flex:1,padding:"12px",borderRadius:12,border:"2px solid "+(matchMode==="new"?C.green:C.border),cursor:"pointer",background:matchMode==="new"?C.green+"11":C.card,fontWeight:800,color:C.text,fontSize:14}},"✨ Yeni Kayıt Oluştur"),
@@ -1128,6 +1138,8 @@ setStaffRaw(prev=>{if(prev.find(s=>s.id===uid||s.userId===uid))return prev;retur
         React.createElement("button",{onClick:handleApprove,disabled:saving,style:{flex:1,minWidth:140,padding:"14px",borderRadius:12,border:"none",cursor:saving?"not-allowed":"pointer",background:saving?C.border:C.green,color:"#fff",fontWeight:900,fontSize:15,boxShadow:saving?"none":"0 4px 16px "+C.green+"44"}},saving?"⏳ Kaydediliyor...":"✅ Kaydı Onayla"),
         React.createElement("button",{onClick:handleHold,disabled:saving,style:{padding:"14px 20px",borderRadius:12,border:"none",cursor:"pointer",background:C.blue+"22",color:C.blue,fontWeight:800,fontSize:14}},"🔖 İncele"),
         React.createElement("button",{onClick:handleReject,disabled:saving,style:{padding:"14px 20px",borderRadius:12,border:"none",cursor:"pointer",background:C.red+"22",color:C.red,fontWeight:800,fontSize:14}},"✖ Reddet")
+      )
+      )
       )
     );
   }
