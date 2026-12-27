@@ -256,15 +256,30 @@ if(page==="bilgiGuncelleme")return/*#__PURE__*/React.createElement(function({pen
           React.createElement("div",null,React.createElement("div",{style:{fontSize:11,color:C.textDim,fontWeight:700}},"DOĞUM TARİHİ"),React.createElement("div",{style:{fontWeight:700}},reg.birthDate||"—")),
           React.createElement("div",null,React.createElement("div",{style:{fontSize:11,color:C.textDim,fontWeight:700}},"VELİ"),React.createElement("div",{style:{fontWeight:700}},(reg.parent1FullName||((reg.parent1Name||"")+" "+(reg.parent1Surname||"")).trim()||"—"))),
           React.createElement("div",null,React.createElement("div",{style:{fontSize:11,color:C.textDim,fontWeight:700}},"TELEFON"),React.createElement("div",{style:{fontWeight:700}},reg.parent1Phone||"—")),
-          reg.parent2Phone&&React.createElement("div",null,React.createElement("div",{style:{fontSize:11,color:C.textDim,fontWeight:700}},"2. VELİ"),React.createElement("div",{style:{fontWeight:700}},reg.parent2Phone)),
+          (reg.parent2Name||reg.parent2Surname)&&React.createElement("div",null,React.createElement("div",{style:{fontSize:11,color:C.textDim,fontWeight:700}},"2. VELİ"),React.createElement("div",{style:{fontWeight:700}},((reg.parent2Name||"")+" "+(reg.parent2Surname||"")).trim()+(reg.parent2Relation?" ("+reg.parent2Relation+")":""))),
+          reg.parent2Phone&&React.createElement("div",null,React.createElement("div",{style:{fontSize:11,color:C.textDim,fontWeight:700}},"2. VELİ TELEFON"),React.createElement("div",{style:{fontWeight:700}},reg.parent2Phone)),
           reg.email&&React.createElement("div",null,React.createElement("div",{style:{fontSize:11,color:C.textDim,fontWeight:700}},"E-POSTA"),React.createElement("div",{style:{fontWeight:700}},reg.email)),
-          (reg.district||reg.neighborhood)&&React.createElement("div",null,React.createElement("div",{style:{fontSize:11,color:C.textDim,fontWeight:700}},"İLÇE / MAHALLE"),React.createElement("div",{style:{fontWeight:700}},(reg.district||"")+(reg.neighborhood?" / "+reg.neighborhood:"")))
+          (reg.district||reg.neighborhood)&&React.createElement("div",null,React.createElement("div",{style:{fontSize:11,color:C.textDim,fontWeight:700}},"İLÇE / MAHALLE"),React.createElement("div",{style:{fontWeight:700}},(reg.district||"")+(reg.neighborhood?" / "+reg.neighborhood:""))),
+          reg.gender&&React.createElement("div",null,React.createElement("div",{style:{fontSize:11,color:C.textDim,fontWeight:700}},"CİNSİYET"),React.createElement("div",{style:{fontWeight:700}},reg.gender)),
+          reg.school&&React.createElement("div",null,React.createElement("div",{style:{fontSize:11,color:C.textDim,fontWeight:700}},"OKUL"),React.createElement("div",{style:{fontWeight:700}},reg.school))
         ),
-        reg.healthInfo&&Object.values(reg.healthInfo).some(v=>v&&v.ans==="yes")&&React.createElement("div",{style:{marginTop:12,background:C.orange+"11",borderRadius:10,padding:"10px 14px",border:"1px solid "+C.orange+"33"}},
+        reg.healthInfo&&Object.keys(reg.healthInfo).length>0&&React.createElement("div",{style:{marginTop:12,background:C.orange+"11",borderRadius:10,padding:"10px 14px",border:"1px solid "+C.orange+"33"}},
           React.createElement("div",{style:{fontWeight:800,color:C.orange,marginBottom:6}},"⚕️ Sağlık Bilgileri"),
-          Object.entries(reg.healthInfo).filter(([,v])=>v&&v.ans==="yes").map(([k,v])=>
-            React.createElement("div",{key:k,style:{fontSize:13,color:C.text,marginBottom:2}},React.createElement("b",null,(hMap[k]||k)+": "),(v&&v.detail)||"Evet")
+          Object.entries(reg.healthInfo).filter(([,v])=>v).map(([k,v])=>
+            React.createElement("div",{key:k,style:{fontSize:13,color:C.text,marginBottom:4}},React.createElement("b",null,(hMap[k]||k)+": "),React.createElement("span",{style:{color:v.ans==="yes"?C.orange:C.textDim}},v.ans==="yes"?"Evet"+(v.detail?": "+v.detail:""):"Hayır"))
           )
+        )
+      ),
+      reg.trainerNote&&React.createElement(Card,{style:{marginTop:12}},
+        React.createElement(CardTitle,{color:C.blue,icon:"📝"},"Antrenör Notu"),
+        React.createElement("div",{style:{fontSize:14,color:C.text,lineHeight:1.5}},reg.trainerNote)
+      ),
+      (reg.survey&&(reg.survey.packageDuration||reg.survey.paymentMethod||reg.survey.continuationPlan))&&React.createElement(Card,{style:{marginTop:12}},
+        React.createElement(CardTitle,{color:"#7c3aed",icon:"📋"},"Program Tercihleri (Anket)"),
+        React.createElement("div",{style:{display:"grid",gridTemplateColumns:"1fr",gap:"10px"}},
+          reg.survey.packageDuration&&React.createElement("div",{style:{background:"#f8f5ff",borderRadius:10,padding:"10px 14px"}},React.createElement("div",{style:{fontSize:11,color:"#7c3aed",fontWeight:700,marginBottom:4}},"DÖNEM PAKET SÜRESİ TERCİHİ"),React.createElement("div",{style:{fontWeight:700,fontSize:14}},reg.survey.packageDuration)),
+          reg.survey.paymentMethod&&React.createElement("div",{style:{background:"#f8f5ff",borderRadius:10,padding:"10px 14px"}},React.createElement("div",{style:{fontSize:11,color:"#7c3aed",fontWeight:700,marginBottom:4}},"ÖDEME YÖNTEMİ TERCİHİ"),React.createElement("div",{style:{fontWeight:700,fontSize:14}},reg.survey.paymentMethod)),
+          reg.survey.continuationPlan&&React.createElement("div",{style:{background:"#f8f5ff",borderRadius:10,padding:"10px 14px"}},React.createElement("div",{style:{fontSize:11,color:"#7c3aed",fontWeight:700,marginBottom:4}},"EĞİTİME DEVAM PLANI"),React.createElement("div",{style:{fontWeight:700,fontSize:14}},reg.survey.continuationPlan))
         )
       ),
       React.createElement(Card,{style:{marginTop:12}},
@@ -1007,15 +1022,30 @@ setStaffRaw(prev=>{if(prev.find(s=>s.id===uid||s.userId===uid))return prev;retur
           React.createElement("div",null,React.createElement("div",{style:{fontSize:11,color:C.textDim,fontWeight:700}},"DOĞUM TARİHİ"),React.createElement("div",{style:{fontWeight:700}},reg.birthDate||"—")),
           React.createElement("div",null,React.createElement("div",{style:{fontSize:11,color:C.textDim,fontWeight:700}},"VELİ"),React.createElement("div",{style:{fontWeight:700}},(reg.parent1FullName||((reg.parent1Name||"")+" "+(reg.parent1Surname||"")).trim()||"—"))),
           React.createElement("div",null,React.createElement("div",{style:{fontSize:11,color:C.textDim,fontWeight:700}},"TELEFON"),React.createElement("div",{style:{fontWeight:700}},reg.parent1Phone||"—")),
-          reg.parent2Phone&&React.createElement("div",null,React.createElement("div",{style:{fontSize:11,color:C.textDim,fontWeight:700}},"2. VELİ"),React.createElement("div",{style:{fontWeight:700}},reg.parent2Phone)),
+          (reg.parent2Name||reg.parent2Surname)&&React.createElement("div",null,React.createElement("div",{style:{fontSize:11,color:C.textDim,fontWeight:700}},"2. VELİ"),React.createElement("div",{style:{fontWeight:700}},((reg.parent2Name||"")+" "+(reg.parent2Surname||"")).trim()+(reg.parent2Relation?" ("+reg.parent2Relation+")":""))),
+          reg.parent2Phone&&React.createElement("div",null,React.createElement("div",{style:{fontSize:11,color:C.textDim,fontWeight:700}},"2. VELİ TELEFON"),React.createElement("div",{style:{fontWeight:700}},reg.parent2Phone)),
           reg.email&&React.createElement("div",null,React.createElement("div",{style:{fontSize:11,color:C.textDim,fontWeight:700}},"E-POSTA"),React.createElement("div",{style:{fontWeight:700}},reg.email)),
-          (reg.district||reg.neighborhood)&&React.createElement("div",null,React.createElement("div",{style:{fontSize:11,color:C.textDim,fontWeight:700}},"İLÇE / MAHALLE"),React.createElement("div",{style:{fontWeight:700}},(reg.district||"")+(reg.neighborhood?" / "+reg.neighborhood:"")))
+          (reg.district||reg.neighborhood)&&React.createElement("div",null,React.createElement("div",{style:{fontSize:11,color:C.textDim,fontWeight:700}},"İLÇE / MAHALLE"),React.createElement("div",{style:{fontWeight:700}},(reg.district||"")+(reg.neighborhood?" / "+reg.neighborhood:""))),
+          reg.gender&&React.createElement("div",null,React.createElement("div",{style:{fontSize:11,color:C.textDim,fontWeight:700}},"CİNSİYET"),React.createElement("div",{style:{fontWeight:700}},reg.gender)),
+          reg.school&&React.createElement("div",null,React.createElement("div",{style:{fontSize:11,color:C.textDim,fontWeight:700}},"OKUL"),React.createElement("div",{style:{fontWeight:700}},reg.school))
         ),
-        reg.healthInfo&&Object.values(reg.healthInfo).some(v=>v&&v.ans==="yes")&&React.createElement("div",{style:{marginTop:12,background:C.orange+"11",borderRadius:10,padding:"10px 14px",border:"1px solid "+C.orange+"33"}},
+        reg.healthInfo&&Object.keys(reg.healthInfo).length>0&&React.createElement("div",{style:{marginTop:12,background:C.orange+"11",borderRadius:10,padding:"10px 14px",border:"1px solid "+C.orange+"33"}},
           React.createElement("div",{style:{fontWeight:800,color:C.orange,marginBottom:6}},"⚕️ Sağlık Bilgileri"),
-          Object.entries(reg.healthInfo).filter(([,v])=>v&&v.ans==="yes").map(([k,v])=>
-            React.createElement("div",{key:k,style:{fontSize:13,color:C.text,marginBottom:2}},React.createElement("b",null,(hMap[k]||k)+": "),(v&&v.detail)||"Evet")
+          Object.entries(reg.healthInfo).filter(([,v])=>v).map(([k,v])=>
+            React.createElement("div",{key:k,style:{fontSize:13,color:C.text,marginBottom:4}},React.createElement("b",null,(hMap[k]||k)+": "),React.createElement("span",{style:{color:v.ans==="yes"?C.orange:C.textDim}},v.ans==="yes"?"Evet"+(v.detail?": "+v.detail:""):"Hayır"))
           )
+        )
+      ),
+      reg.trainerNote&&React.createElement(Card,{style:{marginTop:12}},
+        React.createElement(CardTitle,{color:C.blue,icon:"📝"},"Antrenör Notu"),
+        React.createElement("div",{style:{fontSize:14,color:C.text,lineHeight:1.5}},reg.trainerNote)
+      ),
+      (reg.survey&&(reg.survey.packageDuration||reg.survey.paymentMethod||reg.survey.continuationPlan))&&React.createElement(Card,{style:{marginTop:12}},
+        React.createElement(CardTitle,{color:"#7c3aed",icon:"📋"},"Program Tercihleri (Anket)"),
+        React.createElement("div",{style:{display:"grid",gridTemplateColumns:"1fr",gap:"10px"}},
+          reg.survey.packageDuration&&React.createElement("div",{style:{background:"#f8f5ff",borderRadius:10,padding:"10px 14px"}},React.createElement("div",{style:{fontSize:11,color:"#7c3aed",fontWeight:700,marginBottom:4}},"DÖNEM PAKET SÜRESİ TERCİHİ"),React.createElement("div",{style:{fontWeight:700,fontSize:14}},reg.survey.packageDuration)),
+          reg.survey.paymentMethod&&React.createElement("div",{style:{background:"#f8f5ff",borderRadius:10,padding:"10px 14px"}},React.createElement("div",{style:{fontSize:11,color:"#7c3aed",fontWeight:700,marginBottom:4}},"ÖDEME YÖNTEMİ TERCİHİ"),React.createElement("div",{style:{fontWeight:700,fontSize:14}},reg.survey.paymentMethod)),
+          reg.survey.continuationPlan&&React.createElement("div",{style:{background:"#f8f5ff",borderRadius:10,padding:"10px 14px"}},React.createElement("div",{style:{fontSize:11,color:"#7c3aed",fontWeight:700,marginBottom:4}},"EĞİTİME DEVAM PLANI"),React.createElement("div",{style:{fontWeight:700,fontSize:14}},reg.survey.continuationPlan))
         )
       ),
       React.createElement(Card,{style:{marginTop:12}},
