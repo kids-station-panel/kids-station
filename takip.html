@@ -621,7 +621,7 @@ function renderTable() {
 
     return `<tr class="${rowClass}">
       <td style="color:#888;text-align:center;">${i+1}</td>
-      <td><div class="td-name">${r.name||'–'}</div><div class="td-sub">${r.parentPhone||''}</div></td>
+      <td><div class="td-name">${r.name||'–'}</div></td>
       <td>${r.branch||'–'}</td>
       <td>${t.paket||'–'}</td>
       <td>${fmtDate(toDate(t.paketBaslangic))}</td>
