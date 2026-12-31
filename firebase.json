@@ -16,6 +16,8 @@
     "rewrites": [
       { "source": "/basvuru", "destination": "/panel.html" },
       { "source": "/basvuru/**", "destination": "/panel.html" },
+      { "source": "/takip", "destination": "/takip.html" },
+      { "source": "/takip/**", "destination": "/takip.html" },
       { "source": "/panel", "destination": "/panel.html" },
       { "source": "/panel/**", "destination": "/panel.html" },
       { "source": "/bilgi-guncelleme", "destination": "/bilgi-guncelleme.html" },
