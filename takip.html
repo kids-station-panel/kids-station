@@ -9,248 +9,282 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
   <style>
     *{margin:0;padding:0;box-sizing:border-box;}
-    html,body{min-height:100%;background:#f5f7ff;font-family:-apple-system,'Segoe UI',sans-serif;color:#1e1e2e;}
-    body{padding-top:env(safe-area-inset-top,0px);}
+    html,body{height:100%;font-family:-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif;font-size:13px;color:#1a1a1a;background:#f0f2f5;}
 
-    #login-screen{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;}
-    .login-box{background:#fff;border-radius:20px;box-shadow:0 8px 40px rgba(79,70,229,.12);padding:40px 32px;width:100%;max-width:360px;}
-    .login-logo{text-align:center;margin-bottom:28px;}
-    .login-logo span{display:block;font-size:28px;font-weight:900;color:#4f46e5;letter-spacing:-1px;}
-    .login-logo small{font-size:12px;color:#6b7280;font-weight:600;}
-    .login-box label{display:block;font-size:12px;font-weight:700;color:#374151;margin-bottom:4px;margin-top:14px;}
-    .login-box input{width:100%;padding:11px 14px;border:2px solid #e5e7eb;border-radius:10px;font-size:15px;outline:none;transition:border-color .2s;}
-    .login-box input:focus{border-color:#4f46e5;}
-    .btn-login{margin-top:20px;width:100%;padding:13px;background:#4f46e5;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;}
-    .btn-login:hover{background:#4338ca;}
-    .login-err{margin-top:10px;font-size:12px;color:#dc2626;text-align:center;font-weight:600;}
+    /* ── LOGIN ─────────────────────────────────────────── */
+    #login-screen{display:flex;align-items:center;justify-content:center;height:100vh;background:#1b4f72;}
+    .login-card{background:#fff;width:360px;border:1px solid #ccc;}
+    .login-header{background:#1b4f72;color:#fff;padding:16px 20px;font-size:14px;font-weight:600;letter-spacing:.3px;}
+    .login-body{padding:24px 20px;}
+    .login-body label{display:block;font-size:12px;font-weight:600;color:#333;margin-bottom:4px;margin-top:12px;}
+    .login-body input{width:100%;padding:8px 10px;border:1px solid #aaa;font-size:13px;outline:none;}
+    .login-body input:focus{border-color:#1b4f72;box-shadow:0 0 0 2px rgba(27,79,114,.15);}
+    .btn-login{margin-top:16px;width:100%;padding:9px;background:#1b4f72;color:#fff;border:none;font-size:13px;font-weight:600;cursor:pointer;letter-spacing:.3px;}
+    .btn-login:hover{background:#154060;}
+    .login-err{margin-top:8px;font-size:12px;color:#c0392b;font-weight:600;}
 
-    #app{display:none;}
-    .topbar{background:#fff;border-bottom:1.5px solid #e5e7eb;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100;}
-    .topbar-logo{width:36px;height:36px;border-radius:10px;background:#4f46e5;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;flex-shrink:0;}
-    .topbar-title{font-size:16px;font-weight:900;color:#1e1e2e;flex:1;}
-    .topbar-title small{display:block;font-size:11px;color:#6b7280;font-weight:600;}
-    .btn-logout{font-size:12px;color:#9ca3af;background:none;border:none;cursor:pointer;font-weight:700;padding:6px 10px;border-radius:8px;}
-    .btn-logout:hover{color:#dc2626;background:#fef2f2;}
+    /* ── TOPBAR ─────────────────────────────────────────── */
+    #app{display:none;min-height:100vh;}
+    .topbar{background:#1b4f72;color:#fff;display:flex;align-items:stretch;border-bottom:3px solid #148f77;}
+    .topbar-brand{padding:0 20px;display:flex;align-items:center;gap:10px;border-right:1px solid rgba(255,255,255,.15);}
+    .topbar-brand .logo-text{font-size:14px;font-weight:700;letter-spacing:.3px;line-height:1.2;}
+    .topbar-brand .logo-sub{font-size:10px;opacity:.7;letter-spacing:.5px;text-transform:uppercase;}
+    .topbar-nav{display:flex;align-items:stretch;flex:1;}
+    .topbar-nav a{display:flex;align-items:center;padding:0 18px;color:rgba(255,255,255,.8);font-size:12px;font-weight:600;text-decoration:none;letter-spacing:.3px;border-right:1px solid rgba(255,255,255,.08);transition:background .15s;}
+    .topbar-nav a:hover{background:rgba(255,255,255,.1);color:#fff;}
+    .topbar-nav a.active{background:#148f77;color:#fff;}
+    .topbar-right{display:flex;align-items:center;padding:0 16px;gap:14px;margin-left:auto;}
+    .user-info{font-size:11px;opacity:.7;text-align:right;}
+    .btn-logout{padding:5px 12px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:11px;cursor:pointer;letter-spacing:.3px;}
+    .btn-logout:hover{background:rgba(255,255,255,.1);}
 
-    .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:16px 20px 0;}
-    @media(max-width:600px){.stats-row{grid-template-columns:repeat(2,1fr);}}
-    .stat-card{background:#fff;border-radius:14px;padding:14px 16px;border:1.5px solid #e5e7eb;}
-    .stat-num{font-size:26px;font-weight:900;color:#4f46e5;line-height:1;}
-    .stat-label{font-size:11px;color:#6b7280;font-weight:700;margin-top:4px;}
-    .stat-card.warn .stat-num{color:#f59e0b;}
-    .stat-card.danger .stat-num{color:#ef4444;}
+    /* ── TOOLBAR ─────────────────────────────────────────── */
+    .toolbar{background:#fff;border-bottom:1px solid #d0d5dd;padding:8px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+    .toolbar-label{font-size:11px;font-weight:700;color:#555;margin-right:4px;text-transform:uppercase;letter-spacing:.5px;}
+    .btn-filter{padding:5px 12px;border:1px solid #aab;background:#f8f9fa;font-size:12px;font-weight:600;cursor:pointer;color:#334;transition:all .12s;}
+    .btn-filter:hover{background:#e8ecf0;}
+    .btn-filter.active{background:#1b4f72;border-color:#1b4f72;color:#fff;}
+    .sep{width:1px;height:20px;background:#d0d5dd;margin:0 4px;}
+    .search-box{padding:5px 10px;border:1px solid #aab;font-size:12px;min-width:200px;outline:none;}
+    .search-box:focus{border-color:#1b4f72;}
+    .ml-auto{margin-left:auto;}
+    .btn-action{padding:5px 12px;border:1px solid;font-size:12px;font-weight:600;cursor:pointer;letter-spacing:.2px;}
+    .btn-primary{background:#1b4f72;border-color:#1b4f72;color:#fff;}
+    .btn-primary:hover{background:#154060;}
 
-    .filters{display:flex;gap:8px;padding:14px 20px 0;flex-wrap:wrap;}
-    .filter-btn{padding:7px 14px;border-radius:20px;border:1.5px solid #e5e7eb;background:#fff;font-size:12px;font-weight:700;cursor:pointer;color:#6b7280;transition:all .15s;}
-    .filter-btn.active{background:#4f46e5;border-color:#4f46e5;color:#fff;}
+    /* ── STATS ─────────────────────────────────────────── */
+    .stats-bar{background:#fff;border-bottom:1px solid #d0d5dd;padding:0;display:flex;}
+    .stat-item{flex:1;padding:12px 20px;border-right:1px solid #e5e9f0;text-align:center;}
+    .stat-item:last-child{border-right:none;}
+    .stat-num{font-size:22px;font-weight:700;color:#1b4f72;line-height:1;}
+    .stat-num.warn{color:#d35400;}
+    .stat-num.danger{color:#c0392b;}
+    .stat-lbl{font-size:10px;color:#777;text-transform:uppercase;letter-spacing:.5px;margin-top:3px;}
 
-    .search-wrap{padding:10px 20px 0;}
-    .search-wrap input{width:100%;padding:10px 14px;border:1.5px solid #e5e7eb;border-radius:12px;font-size:14px;outline:none;background:#fff;}
-    .search-wrap input:focus{border-color:#4f46e5;}
+    /* ── TABLE ─────────────────────────────────────────── */
+    .table-container{padding:16px;}
+    .table-title{font-size:12px;font-weight:700;color:#333;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px;border-left:3px solid #1b4f72;padding-left:8px;}
+    table{width:100%;border-collapse:collapse;border:1px solid #c5cdd8;background:#fff;}
+    thead tr{background:#2c6f9b;}
+    th{padding:9px 12px;text-align:left;font-size:11px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;border-right:1px solid rgba(255,255,255,.15);}
+    th:last-child{border-right:none;}
+    tbody tr{border-bottom:1px solid #dde2ea;}
+    tbody tr:nth-child(even){background:#f5f7fa;}
+    tbody tr:hover{background:#e8f0f8;}
+    tbody tr.row-warn{background:#fef9ec;}
+    tbody tr.row-warn:hover{background:#fdf0d5;}
+    tbody tr.row-danger{background:#fdf2f2;}
+    tbody tr.row-danger:hover{background:#fbe5e5;}
+    td{padding:8px 12px;font-size:12px;border-right:1px solid #dde2ea;vertical-align:middle;}
+    td:last-child{border-right:none;}
+    .td-name{font-weight:700;font-size:13px;color:#1b4f72;}
+    .td-sub{font-size:10px;color:#888;margin-top:1px;}
 
-    .table-wrap{padding:14px 20px 40px;overflow-x:auto;}
-    table{width:100%;border-collapse:collapse;min-width:760px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06);}
-    thead{background:#f8f9ff;}
-    th{padding:11px 14px;text-align:left;font-size:11px;font-weight:800;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;}
-    td{padding:11px 14px;font-size:13px;border-top:1px solid #f1f5f9;vertical-align:middle;}
-    tr:hover td{background:#f8f9ff;}
-    .student-name{font-weight:800;color:#1e1e2e;font-size:14px;}
-    .branch-tag{display:inline-block;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:700;background:#ede9fe;color:#4f46e5;}
+    /* ── BADGES ─────────────────────────────────────────── */
+    .badge{display:inline-block;padding:2px 8px;font-size:11px;font-weight:700;border:1px solid;letter-spacing:.2px;}
+    .badge-ok{background:#eafaf1;border-color:#27ae60;color:#1e8449;}
+    .badge-warn{background:#fef9ec;border-color:#f39c12;color:#b7770d;}
+    .badge-err{background:#fdf2f2;border-color:#e74c3c;color:#c0392b;}
+    .badge-info{background:#eaf4fb;border-color:#2980b9;color:#1a5276;}
+    .badge-gray{background:#f4f6f7;border-color:#aab;color:#555;}
 
-    .badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800;}
-    .badge-green{background:#dcfce7;color:#15803d;}
-    .badge-yellow{background:#fef9c3;color:#a16207;}
-    .badge-red{background:#fee2e2;color:#dc2626;}
-    .badge-gray{background:#f1f5f9;color:#64748b;}
-    .badge-blue{background:#dbeafe;color:#1d4ed8;}
+    /* ── ACTION BUTTON ───────────────────────────────────── */
+    .btn-edit{padding:3px 10px;border:1px solid #2c6f9b;background:#fff;color:#2c6f9b;font-size:11px;font-weight:700;cursor:pointer;letter-spacing:.2px;}
+    .btn-edit:hover{background:#2c6f9b;color:#fff;}
 
-    tr.row-warn td{background:#fffbeb;}
-    tr.row-danger td{background:#fff5f5;}
-
-    .btn-edit{padding:5px 12px;border-radius:8px;border:1.5px solid #4f46e5;color:#4f46e5;background:none;font-size:12px;font-weight:700;cursor:pointer;transition:all .15s;}
-    .btn-edit:hover{background:#4f46e5;color:#fff;}
-
-    .modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;align-items:center;justify-content:center;padding:16px;}
+    /* ── MODAL ─────────────────────────────────────────── */
+    .modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center;}
     .modal-backdrop.open{display:flex;}
-    .modal{background:#fff;border-radius:20px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;}
-    .modal-header{padding:20px 24px 16px;border-bottom:1px solid #f1f5f9;display:flex;align-items:center;justify-content:space-between;}
-    .modal-header h3{font-size:16px;font-weight:900;color:#1e1e2e;}
-    .modal-close{background:none;border:none;font-size:20px;cursor:pointer;color:#9ca3af;line-height:1;}
-    .modal-body{padding:20px 24px;}
-    .modal-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-    .field{margin-bottom:14px;}
-    .field label{display:block;font-size:12px;font-weight:700;color:#374151;margin-bottom:4px;}
-    .field input,.field select,.field textarea{width:100%;padding:10px 12px;border:1.5px solid #e5e7eb;border-radius:10px;font-size:14px;font-family:inherit;outline:none;transition:border-color .2s;background:#fff;}
-    .field input:focus,.field select:focus,.field textarea:focus{border-color:#4f46e5;}
-    .field textarea{min-height:70px;resize:vertical;}
-    .modal-footer{padding:16px 24px 20px;border-top:1px solid #f1f5f9;display:flex;gap:10px;justify-content:flex-end;}
-    .btn-save{padding:11px 24px;background:#4f46e5;color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;}
-    .btn-save:hover{background:#4338ca;}
-    .btn-cancel{padding:11px 20px;background:#f1f5f9;color:#374151;border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;}
+    .modal{background:#fff;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;border:1px solid #aab;box-shadow:0 8px 32px rgba(0,0,0,.18);}
+    .modal-header{background:#1b4f72;color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;}
+    .modal-header h3{font-size:13px;font-weight:700;letter-spacing:.3px;}
+    .modal-close{background:none;border:none;color:rgba(255,255,255,.8);font-size:18px;cursor:pointer;line-height:1;padding:0 4px;}
+    .modal-close:hover{color:#fff;}
+    .modal-body{padding:16px;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    .form-group{margin-bottom:12px;}
+    .form-group label{display:block;font-size:11px;font-weight:700;color:#333;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px;}
+    .form-group input,.form-group select,.form-group textarea{width:100%;padding:7px 9px;border:1px solid #aab;font-size:13px;font-family:inherit;outline:none;}
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:#1b4f72;box-shadow:0 0 0 2px rgba(27,79,114,.12);}
+    .form-group input[readonly]{background:#f4f6f7;color:#666;}
+    .form-group textarea{min-height:60px;resize:vertical;}
+    .modal-footer{background:#f4f6f7;border-top:1px solid #d0d5dd;padding:10px 16px;display:flex;gap:8px;justify-content:flex-end;}
+    .btn-save{padding:7px 20px;background:#1b4f72;color:#fff;border:1px solid #1b4f72;font-size:12px;font-weight:700;cursor:pointer;}
+    .btn-save:hover{background:#154060;}
+    .btn-cancel{padding:7px 16px;background:#fff;color:#333;border:1px solid #aab;font-size:12px;font-weight:600;cursor:pointer;}
+    .btn-cancel:hover{background:#e8ecf0;}
+    .sync-note{font-size:11px;color:#1e8449;font-weight:600;margin-top:8px;padding:6px 10px;background:#eafaf1;border:1px solid #a9dfbf;}
 
-    .loading{text-align:center;padding:60px 20px;color:#9ca3af;font-weight:600;}
-    .spinner{width:32px;height:32px;border:3px solid #e5e7eb;border-top-color:#4f46e5;border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 12px;}
+    /* ── MISC ─────────────────────────────────────────── */
+    .loading{text-align:center;padding:60px;color:#888;}
+    .spinner{width:28px;height:28px;border:3px solid #dde;border-top-color:#1b4f72;border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 10px;}
     @keyframes spin{to{transform:rotate(360deg)}}
-    .empty{text-align:center;padding:60px 20px;}
-    .empty-icon{font-size:48px;margin-bottom:12px;}
-    .empty p{color:#9ca3af;font-size:14px;font-weight:600;}
-    .sync-note{font-size:11px;color:#10b981;font-weight:700;margin-top:4px;}
+    .empty{text-align:center;padding:50px;color:#888;font-size:13px;}
+    .pager{padding:8px 16px;background:#fff;border-top:1px solid #d0d5dd;font-size:11px;color:#777;}
   </style>
 </head>
 <body>
 
+<!-- LOGIN -->
 <div id="login-screen">
-  <div class="login-box">
-    <div class="login-logo">
-      <span>Kids Station</span>
-      <small>Takip Paneli</small>
+  <div class="login-card">
+    <div class="login-header">Kids Station Ataşehir &nbsp;|&nbsp; Takip Paneli Girişi</div>
+    <div class="login-body">
+      <label>Kullanıcı Adı / E-posta</label>
+      <input type="email" id="login-email" placeholder="ornek@mail.com"/>
+      <label>Şifre</label>
+      <input type="password" id="login-pass" placeholder="••••••••"/>
+      <button class="btn-login" onclick="doLogin()">Giriş Yap</button>
+      <p class="login-err" id="login-err"></p>
     </div>
-    <label>E-posta</label>
-    <input type="email" id="login-email" placeholder="ornek@mail.com"/>
-    <label>Şifre</label>
-    <input type="password" id="login-pass" placeholder="••••••••"/>
-    <button class="btn-login" onclick="doLogin()">Giriş Yap</button>
-    <p class="login-err" id="login-err"></p>
   </div>
 </div>
 
+<!-- APP -->
 <div id="app">
   <div class="topbar">
-    <div class="topbar-logo">📋</div>
-    <div class="topbar-title">
-      Takip Paneli
-      <small>Kids Station Ataşehir</small>
+    <div class="topbar-brand">
+      <div>
+        <div class="logo-text">Kids Station Ataşehir</div>
+        <div class="logo-sub">Yönetim Sistemi</div>
+      </div>
     </div>
-    <button class="btn-logout" onclick="doLogout()">Çıkış</button>
+    <div class="topbar-nav">
+      <a href="/panel" class="">Admin Panel</a>
+      <a href="/takip" class="active">Takip Paneli</a>
+    </div>
+    <div class="topbar-right">
+      <div class="user-info" id="user-label"></div>
+      <button class="btn-logout" onclick="doLogout()">Çıkış</button>
+    </div>
   </div>
 
-  <div class="stats-row">
-    <div class="stat-card"><div class="stat-num" id="stat-toplam">–</div><div class="stat-label">Toplam Öğrenci</div></div>
-    <div class="stat-card warn"><div class="stat-num" id="stat-fatura">–</div><div class="stat-label">Fatura Bekliyor</div></div>
-    <div class="stat-card warn"><div class="stat-num" id="stat-takvim">–</div><div class="stat-label">Takvim Bekliyor</div></div>
-    <div class="stat-card danger"><div class="stat-num" id="stat-biten">–</div><div class="stat-label">Paketi Biten/Yakın</div></div>
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-num" id="stat-toplam">–</div><div class="stat-lbl">Toplam Öğrenci</div></div>
+    <div class="stat-item"><div class="stat-num warn" id="stat-fatura">–</div><div class="stat-lbl">Fatura Bekliyor</div></div>
+    <div class="stat-item"><div class="stat-num warn" id="stat-takvim">–</div><div class="stat-lbl">Takvim Bekliyor</div></div>
+    <div class="stat-item"><div class="stat-num danger" id="stat-biten">–</div><div class="stat-lbl">Paketi Biten / Yakın</div></div>
   </div>
 
-  <div class="filters">
-    <button class="filter-btn active" onclick="setFilter('tumü',this)">Tümü</button>
-    <button class="filter-btn" onclick="setFilter('fatura',this)">Fatura Bekliyor</button>
-    <button class="filter-btn" onclick="setFilter('takvim',this)">Takvim Bekliyor</button>
-    <button class="filter-btn" onclick="setFilter('biten',this)">Paketi Bitenler</button>
-    <button class="filter-btn" onclick="setFilter('eksik',this)">Bilgi Eksik</button>
+  <div class="toolbar">
+    <span class="toolbar-label">Filtre:</span>
+    <button class="btn-filter active" onclick="setFilter('tumü',this)">Tümü</button>
+    <button class="btn-filter" onclick="setFilter('fatura',this)">Fatura Bekliyor</button>
+    <button class="btn-filter" onclick="setFilter('takvim',this)">Takvim Bekliyor</button>
+    <button class="btn-filter" onclick="setFilter('biten',this)">Paketi Bitenler</button>
+    <button class="btn-filter" onclick="setFilter('eksik',this)">Bilgi Eksik</button>
+    <div class="sep"></div>
+    <input type="text" class="search-box" id="search-input" placeholder="Öğrenci veya veli ara..." oninput="renderTable()"/>
   </div>
 
-  <div class="search-wrap">
-    <input type="text" id="search-input" placeholder="Öğrenci adı veya veli ara..." oninput="renderTable()"/>
-  </div>
-
-  <div class="table-wrap">
-    <div id="loading" class="loading"><div class="spinner"></div>Yükleniyor...</div>
+  <div class="table-container">
+    <div class="table-title">Öğrenci Paket ve Fatura Takip Listesi</div>
+    <div id="loading" class="loading"><div class="spinner"></div>Veriler yükleniyor...</div>
     <table id="main-table" style="display:none">
       <thead>
         <tr>
-          <th>Öğrenci</th>
+          <th style="width:30px">#</th>
+          <th>Öğrenci Adı Soyadı</th>
           <th>Branş</th>
-          <th>Paket</th>
+          <th>Tanımlı Paket</th>
+          <th>Paket Başlangıç</th>
           <th>Paket Bitiş</th>
-          <th>Fatura</th>
+          <th>Fatura / Makbuz</th>
           <th>Takvim</th>
           <th>Tahsil</th>
-          <th>Ödeme</th>
-          <th></th>
+          <th>Ödeme Yöntemi</th>
+          <th>İşlem</th>
         </tr>
       </thead>
       <tbody id="table-body"></tbody>
     </table>
-    <div id="empty-state" class="empty" style="display:none">
-      <div class="empty-icon">🔍</div>
-      <p>Kayıt bulunamadı</p>
-    </div>
+    <div id="empty-state" class="empty" style="display:none">Kayıt bulunamadı.</div>
+    <div class="pager" id="pager" style="display:none"></div>
   </div>
 </div>
 
-<!-- EDIT MODAL -->
+<!-- MODAL -->
 <div class="modal-backdrop" id="modal">
   <div class="modal">
     <div class="modal-header">
-      <h3 id="modal-title">Takip Bilgisi</h3>
+      <h3 id="modal-title">Takip Bilgisi Düzenle</h3>
       <button class="modal-close" onclick="closeModal()">×</button>
     </div>
     <div class="modal-body">
       <input type="hidden" id="edit-parent-id"/>
       <input type="hidden" id="edit-child-id"/>
-
-      <div class="field">
+      <div class="form-group">
         <label>Öğrenci</label>
-        <input type="text" id="edit-name" readonly style="background:#f8f9ff;color:#6b7280;"/>
+        <input type="text" id="edit-name" readonly/>
       </div>
-      <div class="modal-row">
-        <div class="field">
+      <div class="form-row">
+        <div class="form-group">
           <label>Tanımlı Paket</label>
           <select id="edit-paket">
-            <option value="">Seç...</option>
+            <option value="">Seçiniz...</option>
             <option>1 AYLIK 4 DERS</option>
             <option>1 AYLIK 8 DERS</option>
           </select>
         </div>
-        <div class="field">
+        <div class="form-group">
           <label>Paket Ücreti (TL)</label>
           <input type="number" id="edit-ucret" placeholder="4000"/>
         </div>
       </div>
-      <div class="modal-row">
-        <div class="field">
+      <div class="form-row">
+        <div class="form-group">
           <label>Paket Başlangıç</label>
           <input type="date" id="edit-baslangic"/>
         </div>
-        <div class="field">
+        <div class="form-group">
           <label>Paket Bitiş</label>
           <input type="date" id="edit-bitis"/>
         </div>
       </div>
-      <div class="modal-row">
-        <div class="field">
+      <div class="form-row">
+        <div class="form-group">
           <label>Tahsil Türü</label>
           <select id="edit-tahsil">
-            <option value="">Seç...</option>
+            <option value="">Seçiniz...</option>
             <option>FATURA</option>
             <option>MAKBUZ</option>
           </select>
         </div>
-        <div class="field">
+        <div class="form-group">
           <label>Ödeme Yöntemi</label>
           <select id="edit-odeme">
-            <option value="">Seç...</option>
+            <option value="">Seçiniz...</option>
             <option value="nakit">Nakit</option>
             <option value="iban">IBAN / Havale</option>
             <option value="taksit">3 Taksit</option>
           </select>
         </div>
       </div>
-      <div class="modal-row">
-        <div class="field">
+      <div class="form-row">
+        <div class="form-group">
           <label>Fatura / Makbuz Durumu</label>
           <select id="edit-talep">
-            <option value="">Seç...</option>
+            <option value="">Seçiniz...</option>
             <option value="FK">FK – Fatura Kesildi</option>
             <option value="MK">MK – Makbuz Kesildi</option>
             <option value="F Kesilmedi">F Kesilmedi</option>
             <option value="M Kesilmedi">M Kesilmedi</option>
           </select>
         </div>
-        <div class="field">
+        <div class="form-group">
           <label>Takvim Durumu</label>
           <select id="edit-takvim">
-            <option value="">Seç...</option>
+            <option value="">Seçiniz...</option>
             <option value="Yapıldı">Yapıldı</option>
             <option value="Yapılmadı">Yapılmadı</option>
           </select>
         </div>
       </div>
-      <div class="field">
-        <label>Not</label>
-        <textarea id="edit-not" placeholder="Varsa not ekleyin..."></textarea>
+      <div class="form-group">
+        <label>Not / Açıklama</label>
+        <textarea id="edit-not" placeholder="Varsa not ekleyiniz..."></textarea>
       </div>
-      <p class="sync-note">✓ Kaydedince öğrencinin özlük dosyasına da işlenir</p>
+      <div class="sync-note">Kaydetme işlemi hem takip kaydına hem öğrencinin özlük dosyasına uygulanır.</div>
     </div>
     <div class="modal-footer">
       <button class="btn-cancel" onclick="closeModal()">İptal</button>
@@ -276,11 +310,11 @@ auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
 let allRows = [];
 let activeFilter = 'tumü';
 
-// ─── AUTH ───────────────────────────────────────────────────
 auth.onAuthStateChanged(user => {
   if (user) {
     document.getElementById('login-screen').style.display = 'none';
     document.getElementById('app').style.display = 'block';
+    document.getElementById('user-label').textContent = user.email;
     loadData();
   } else {
     document.getElementById('login-screen').style.display = 'flex';
@@ -293,15 +327,11 @@ function doLogin() {
   const pass = document.getElementById('login-pass').value;
   document.getElementById('login-err').textContent = '';
   auth.signInWithEmailAndPassword(email, pass)
-    .catch(() => { document.getElementById('login-err').textContent = 'Hatalı e-posta veya şifre.'; });
+    .catch(() => { document.getElementById('login-err').textContent = 'Hatalı kullanıcı adı veya şifre.'; });
 }
 document.getElementById('login-pass').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
 function doLogout() { if(confirm('Çıkış yapmak istiyor musunuz?')) auth.signOut(); }
 
-// ─── LOAD DATA ──────────────────────────────────────────────
-// members koleksiyonu: her belge = bir veli
-// her velinin children[] dizisi = öğrenciler
-// studentTracking/{parentId_childId} = takip verisi
 function loadData() {
   Promise.all([
     db.collection('members').get(),
@@ -311,30 +341,21 @@ function loadData() {
     trackingSnap.forEach(d => { trackingMap[d.id] = d.data(); });
 
     allRows = [];
+    let sira = 1;
     membersSnap.forEach(parentDoc => {
       const parent = parentDoc.data();
       const parentId = parentDoc.id;
       const children = parent.children || [];
-
-      if (!children.length) return;
-
       children.forEach(child => {
         const childId = String(child.id || '');
         const trackKey = parentId + '_' + childId;
         const tracking = trackingMap[trackKey] || {};
-
-        // Branş: child.sport veya enrollments[0].branchName
         const branch = child.sport || child.branch
-          || (child.enrollments && child.enrollments[0] && child.enrollments[0].branchName)
-          || '';
-
+          || (child.enrollments && child.enrollments[0] && child.enrollments[0].branchName) || '';
         allRows.push({
-          parentId,
-          childId,
-          trackKey,
+          sira: sira++, parentId, childId, trackKey,
           name: child.name || child.childName || '',
           branch,
-          status: child.status || parent.status || '',
           parentName: parent.parent1Name || parent.parentName || '',
           parentPhone: parent.parent1Phone || parent.phone || '',
           tracking
@@ -343,33 +364,11 @@ function loadData() {
     });
 
     document.getElementById('loading').style.display = 'none';
-    document.getElementById('main-table').style.display = '';
     updateStats();
     renderTable();
   }).catch(err => {
-    document.getElementById('loading').innerHTML = '<p style="color:#dc2626">Veri yüklenemedi: ' + err.message + '</p>';
+    document.getElementById('loading').innerHTML = '<p style="color:#c0392b">Veri yüklenemedi: ' + err.message + '</p>';
   });
-}
-
-// ─── STATS ──────────────────────────────────────────────────
-function updateStats() {
-  const today = new Date(); today.setHours(0,0,0,0);
-  const soon = new Date(today); soon.setDate(soon.getDate() + 7);
-  let fatura = 0, takvim = 0, biten = 0;
-  allRows.forEach(r => {
-    const t = r.tracking;
-    const talep = t.talep || '';
-    if (!talep || talep.includes('Kesilmedi')) fatura++;
-    if (!t.takvim || t.takvim === 'Yapılmadı') takvim++;
-    if (t.paketBitis) {
-      const d = toDate(t.paketBitis);
-      if (d && d <= soon) biten++;
-    }
-  });
-  document.getElementById('stat-toplam').textContent = allRows.length;
-  document.getElementById('stat-fatura').textContent = fatura;
-  document.getElementById('stat-takvim').textContent = takvim;
-  document.getElementById('stat-biten').textContent = biten;
 }
 
 function toDate(val) {
@@ -383,7 +382,23 @@ function fmtDate(d) {
   return d.toLocaleDateString('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric'});
 }
 
-// ─── RENDER ─────────────────────────────────────────────────
+function updateStats() {
+  const today = new Date(); today.setHours(0,0,0,0);
+  const soon = new Date(today); soon.setDate(soon.getDate()+7);
+  let fatura = 0, takvim = 0, biten = 0;
+  allRows.forEach(r => {
+    const t = r.tracking;
+    const talep = t.talep || '';
+    if (!talep || talep.includes('Kesilmedi')) fatura++;
+    if (!t.takvim || t.takvim === 'Yapılmadı') takvim++;
+    if (t.paketBitis) { const d = toDate(t.paketBitis); if (d && d <= soon) biten++; }
+  });
+  document.getElementById('stat-toplam').textContent = allRows.length;
+  document.getElementById('stat-fatura').textContent = fatura;
+  document.getElementById('stat-takvim').textContent = takvim;
+  document.getElementById('stat-biten').textContent = biten;
+}
+
 function renderTable() {
   const q = (document.getElementById('search-input').value||'').toLowerCase();
   const today = new Date(); today.setHours(0,0,0,0);
@@ -392,93 +407,91 @@ function renderTable() {
   const filtered = allRows.filter(r => {
     if (q && !r.name.toLowerCase().includes(q) && !r.parentName.toLowerCase().includes(q)) return false;
     const t = r.tracking;
-    const talep = t.talep || '';
+    const talep = t.talep||'';
     const faturaBekliyor = !talep || talep.includes('Kesilmedi');
-    const takvimBekliyor = !t.takvim || t.takvim === 'Yapılmadı';
-    const paketBitis = t.paketBitis ? toDate(t.paketBitis) : null;
+    const takvimBekliyor = !t.takvim || t.takvim==='Yapılmadı';
+    const paketBitis = toDate(t.paketBitis);
     const paketBitiyor = paketBitis && paketBitis <= soon;
     const bilgiEksik = !t.paket || !t.paketBaslangic || !t.paketBitis;
-    if (activeFilter === 'fatura') return faturaBekliyor;
-    if (activeFilter === 'takvim') return takvimBekliyor;
-    if (activeFilter === 'biten') return paketBitiyor;
-    if (activeFilter === 'eksik') return bilgiEksik;
+    if (activeFilter==='fatura') return faturaBekliyor;
+    if (activeFilter==='takvim') return takvimBekliyor;
+    if (activeFilter==='biten') return paketBitiyor;
+    if (activeFilter==='eksik') return bilgiEksik;
     return true;
   });
 
   const tbody = document.getElementById('table-body');
+  const pager = document.getElementById('pager');
+
   if (!filtered.length) {
     document.getElementById('main-table').style.display = 'none';
     document.getElementById('empty-state').style.display = '';
+    pager.style.display = 'none';
     return;
   }
   document.getElementById('main-table').style.display = '';
   document.getElementById('empty-state').style.display = 'none';
+  pager.style.display = '';
+  pager.textContent = filtered.length + ' kayıt listeleniyor.';
 
-  tbody.innerHTML = filtered.map(r => {
+  tbody.innerHTML = filtered.map((r, i) => {
     const t = r.tracking;
-    const talep = t.talep || '';
-    const faturaBekliyor = !talep || talep.includes('Kesilmedi');
-    const paketBitis = t.paketBitis ? toDate(t.paketBitis) : null;
+    const talep = t.talep||'';
+    const paketBitis = toDate(t.paketBitis);
     const paketBitiyor = paketBitis && paketBitis <= soon;
-    const rowClass = paketBitiyor ? 'row-danger' : faturaBekliyor && t.talep ? 'row-warn' : '';
+    const faturaBekliyor = !talep || talep.includes('Kesilmedi');
+    const rowClass = paketBitiyor ? 'row-danger' : (faturaBekliyor && talep ? 'row-warn' : '');
 
-    const fatBadge = talep === 'FK' ? '<span class="badge badge-green">FK ✓</span>'
-      : talep === 'MK' ? '<span class="badge badge-blue">MK ✓</span>'
-      : talep.includes('Kesilmedi') ? '<span class="badge badge-red">'+talep+'</span>'
-      : '<span class="badge badge-gray">Girilmedi</span>';
+    const fatBadge = talep==='FK' ? '<span class="badge badge-ok">FK</span>'
+      : talep==='MK' ? '<span class="badge badge-info">MK</span>'
+      : talep.includes('Kesilmedi') ? '<span class="badge badge-err">'+talep+'</span>'
+      : '<span class="badge badge-gray">–</span>';
 
-    const takBadge = t.takvim === 'Yapıldı'
-      ? '<span class="badge badge-green">Yapıldı</span>'
-      : t.takvim === 'Yapılmadı' ? '<span class="badge badge-yellow">Yapılmadı</span>'
+    const takBadge = t.takvim==='Yapıldı' ? '<span class="badge badge-ok">Yapıldı</span>'
+      : t.takvim==='Yapılmadı' ? '<span class="badge badge-warn">Yapılmadı</span>'
       : '<span class="badge badge-gray">–</span>';
 
     const bitisStr = paketBitis
-      ? (paketBitis < today
-          ? '<span style="color:#dc2626;font-weight:800;">'+fmtDate(paketBitis)+' ⚠</span>'
-          : paketBitis <= soon
-            ? '<span style="color:#f59e0b;font-weight:800;">'+fmtDate(paketBitis)+' !</span>'
-            : fmtDate(paketBitis))
-      : '<span style="color:#9ca3af;">–</span>';
+      ? (paketBitis < today ? '<span style="color:#c0392b;font-weight:700;">'+fmtDate(paketBitis)+' !</span>'
+        : paketBitis <= soon ? '<span style="color:#d35400;font-weight:700;">'+fmtDate(paketBitis)+' !</span>'
+        : fmtDate(paketBitis))
+      : '–';
 
-    const odeme = t.odemeYontemi === 'nakit' ? 'Nakit'
-      : t.odemeYontemi === 'iban' ? 'IBAN'
-      : t.odemeYontemi === 'taksit' ? '3 Taksit' : '–';
-
+    const odeme = t.odemeYontemi==='nakit'?'Nakit':t.odemeYontemi==='iban'?'IBAN':t.odemeYontemi==='taksit'?'3 Taksit':'–';
     const encKey = encodeURIComponent(r.trackKey);
+
     return `<tr class="${rowClass}">
-      <td><div class="student-name">${r.name||'<span style="color:#9ca3af">–</span>'}</div><div style="font-size:11px;color:#9ca3af;">${r.parentPhone}</div></td>
-      <td>${r.branch ? '<span class="branch-tag">'+r.branch+'</span>' : '–'}</td>
-      <td style="font-size:12px;">${t.paket||'<span style="color:#9ca3af;">–</span>'}</td>
+      <td style="color:#888;text-align:center;">${i+1}</td>
+      <td><div class="td-name">${r.name||'–'}</div><div class="td-sub">${r.parentPhone}</div></td>
+      <td>${r.branch||'–'}</td>
+      <td>${t.paket||'–'}</td>
+      <td>${fmtDate(toDate(t.paketBaslangic))}</td>
       <td>${bitisStr}</td>
       <td>${fatBadge}</td>
       <td>${takBadge}</td>
-      <td style="font-size:12px;">${t.tahsil||'–'}</td>
-      <td style="font-size:12px;">${odeme}</td>
+      <td>${t.tahsil||'–'}</td>
+      <td>${odeme}</td>
       <td><button class="btn-edit" onclick="openEdit('${encKey}')">Düzenle</button></td>
     </tr>`;
   }).join('');
 }
 
-const soon = new Date(); soon.setDate(soon.getDate()+7);
-
 function setFilter(f, btn) {
   activeFilter = f;
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.btn-filter').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   renderTable();
 }
 
-// ─── MODAL ──────────────────────────────────────────────────
 function openEdit(encKey) {
   const trackKey = decodeURIComponent(encKey);
   const r = allRows.find(x => x.trackKey === trackKey);
   if (!r) return;
   const t = r.tracking;
-
-  document.getElementById('modal-title').textContent = 'Takip – ' + (r.name||'');
+  document.getElementById('modal-title').textContent = 'Takip Bilgisi Düzenle – ' + (r.name||'');
   document.getElementById('edit-parent-id').value = r.parentId;
   document.getElementById('edit-child-id').value = r.childId;
-  document.getElementById('edit-name').value = r.name + (r.parentName ? '  (' + r.parentName + ')' : '');
+  document.getElementById('edit-name').value = r.name + (r.parentName?' | Veli: '+r.parentName:'');
   document.getElementById('edit-paket').value = t.paket||'';
   document.getElementById('edit-ucret').value = t.paketUcreti||'';
   document.getElementById('edit-baslangic').value = dateToInput(t.paketBaslangic);
@@ -494,7 +507,6 @@ function openEdit(encKey) {
 function closeModal() { document.getElementById('modal').classList.remove('open'); }
 
 function dateToInput(val) {
-  if (!val) return '';
   const d = toDate(val);
   if (!d) return '';
   return d.toISOString().split('T')[0];
@@ -504,7 +516,6 @@ function saveRecord() {
   const parentId = document.getElementById('edit-parent-id').value;
   const childId = document.getElementById('edit-child-id').value;
   const trackKey = parentId + '_' + childId;
-
   const paket = document.getElementById('edit-paket').value;
   const ucret = parseFloat(document.getElementById('edit-ucret').value)||null;
   const baslangic = document.getElementById('edit-baslangic').value;
@@ -516,7 +527,6 @@ function saveRecord() {
   const not = document.getElementById('edit-not').value;
 
   const ts = firebase.firestore.Timestamp;
-  const now = firebase.firestore.FieldValue.serverTimestamp();
   const basTs = baslangic ? ts.fromDate(new Date(baslangic)) : null;
   const bitTs = bitis ? ts.fromDate(new Date(bitis)) : null;
 
@@ -524,35 +534,25 @@ function saveRecord() {
     parentId, childId, paket, paketUcreti: ucret,
     paketBaslangic: basTs, paketBitis: bitTs,
     tahsil, odemeYontemi: odeme, talep, takvim, not,
-    guncellenmeTarihi: now,
+    guncellenmeTarihi: firebase.firestore.FieldValue.serverTimestamp(),
     guncelleyen: auth.currentUser ? auth.currentUser.email : ''
   };
 
-  // 1) studentTracking koleksiyonuna kaydet
   const p1 = db.collection('studentTracking').doc(trackKey).set(trackingData, {merge:true});
-
-  // 2) members/{parentId} içindeki ilgili çocuğun kaydına da işle
   const p2 = db.collection('members').doc(parentId).get().then(snap => {
     if (!snap.exists) return;
     const data = snap.data();
-    const children = (data.children || []).map(c => {
+    const children = (data.children||[]).map(c => {
       if (String(c.id) !== String(childId)) return c;
-      return {
-        ...c,
-        tracking: { paket, paketUcreti: ucret, paketBaslangic: baslangic, paketBitis: bitis, tahsil, odemeYontemi: odeme, talep, takvim, not }
-      };
+      return { ...c, tracking: { paket, paketUcreti: ucret, paketBaslangic: baslangic, paketBitis: bitis, tahsil, odemeYontemi: odeme, talep, takvim, not } };
     });
     return db.collection('members').doc(parentId).update({ children });
   });
 
   Promise.all([p1, p2]).then(() => {
     closeModal();
-    // Local state güncelle
     const row = allRows.find(x => x.trackKey === trackKey);
-    if (row) {
-      row.tracking = { ...trackingData,
-        paketBaslangic: basTs, paketBitis: bitTs };
-    }
+    if (row) row.tracking = { ...trackingData, paketBaslangic: basTs, paketBitis: bitTs };
     updateStats();
     renderTable();
   }).catch(e => alert('Kayıt hatası: ' + e.message));
