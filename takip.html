@@ -173,20 +173,8 @@
 </head>
 <body>
 
-<!-- LOGIN -->
-<div id="login-screen">
-  <div class="login-card">
-    <div class="login-header">Kids Station Ataşehir &nbsp;|&nbsp; Takip Paneli Girişi</div>
-    <div class="login-body">
-      <label>Kullanıcı Adı / E-posta</label>
-      <input type="email" id="login-email" placeholder="ornek@mail.com"/>
-      <label>Şifre</label>
-      <input type="password" id="login-pass" placeholder="••••••••"/>
-      <button class="btn-login" onclick="doLogin()">Giriş Yap</button>
-      <p class="login-err" id="login-err"></p>
-    </div>
-  </div>
-</div>
+<!-- Oturum yoksa /panel'e yönlendir — login formu bu sayfada yok -->
+<div id="login-screen" style="display:none"></div>
 
 <!-- APP -->
 <div id="app">
@@ -432,22 +420,13 @@ auth.onAuthStateChanged(user => {
     document.getElementById('user-label').textContent = user.email;
     startListeners();
   } else {
-    document.getElementById('login-screen').style.display = 'flex';
-    document.getElementById('app').style.display = 'none';
+    // Oturum yok → giriş sayfasına yönlendir
     if (membersUnsub) { membersUnsub(); membersUnsub = null; }
     if (trackingUnsub) { trackingUnsub(); trackingUnsub = null; }
+    window.location.replace('/panel?redirect=takip');
   }
 });
-
-function doLogin() {
-  const email = document.getElementById('login-email').value.trim();
-  const pass = document.getElementById('login-pass').value;
-  document.getElementById('login-err').textContent = '';
-  auth.signInWithEmailAndPassword(email, pass)
-    .catch(() => { document.getElementById('login-err').textContent = 'Hatalı kullanıcı adı veya şifre.'; });
-}
-document.getElementById('login-pass').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
-function doLogout() { if(confirm('Çıkış yapmak istiyor musunuz?')) auth.signOut(); }
+function doLogout() { if(confirm('Çıkış yapmak istiyor musunuz?')) auth.signOut().then(() => window.location.replace('/panel')); }
 
 // ── VERİ ────────────────────────────────────────────────────
 let trackingUnsub = null;
