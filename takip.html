@@ -12,7 +12,6 @@
     html,body{min-height:100%;background:#f5f7ff;font-family:-apple-system,'Segoe UI',sans-serif;color:#1e1e2e;}
     body{padding-top:env(safe-area-inset-top,0px);}
 
-    /* ── LOGIN ── */
     #login-screen{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;}
     .login-box{background:#fff;border-radius:20px;box-shadow:0 8px 40px rgba(79,70,229,.12);padding:40px 32px;width:100%;max-width:360px;}
     .login-logo{text-align:center;margin-bottom:28px;}
@@ -21,11 +20,10 @@
     .login-box label{display:block;font-size:12px;font-weight:700;color:#374151;margin-bottom:4px;margin-top:14px;}
     .login-box input{width:100%;padding:11px 14px;border:2px solid #e5e7eb;border-radius:10px;font-size:15px;outline:none;transition:border-color .2s;}
     .login-box input:focus{border-color:#4f46e5;}
-    .btn-login{margin-top:20px;width:100%;padding:13px;background:#4f46e5;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s;}
+    .btn-login{margin-top:20px;width:100%;padding:13px;background:#4f46e5;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;}
     .btn-login:hover{background:#4338ca;}
     .login-err{margin-top:10px;font-size:12px;color:#dc2626;text-align:center;font-weight:600;}
 
-    /* ── HEADER ── */
     #app{display:none;}
     .topbar{background:#fff;border-bottom:1.5px solid #e5e7eb;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100;}
     .topbar-logo{width:36px;height:36px;border-radius:10px;background:#4f46e5;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;flex-shrink:0;}
@@ -34,7 +32,6 @@
     .btn-logout{font-size:12px;color:#9ca3af;background:none;border:none;cursor:pointer;font-weight:700;padding:6px 10px;border-radius:8px;}
     .btn-logout:hover{color:#dc2626;background:#fef2f2;}
 
-    /* ── STATS ── */
     .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:16px 20px 0;}
     @media(max-width:600px){.stats-row{grid-template-columns:repeat(2,1fr);}}
     .stat-card{background:#fff;border-radius:14px;padding:14px 16px;border:1.5px solid #e5e7eb;}
@@ -42,21 +39,17 @@
     .stat-label{font-size:11px;color:#6b7280;font-weight:700;margin-top:4px;}
     .stat-card.warn .stat-num{color:#f59e0b;}
     .stat-card.danger .stat-num{color:#ef4444;}
-    .stat-card.ok .stat-num{color:#10b981;}
 
-    /* ── FILTERS ── */
     .filters{display:flex;gap:8px;padding:14px 20px 0;flex-wrap:wrap;}
     .filter-btn{padding:7px 14px;border-radius:20px;border:1.5px solid #e5e7eb;background:#fff;font-size:12px;font-weight:700;cursor:pointer;color:#6b7280;transition:all .15s;}
     .filter-btn.active{background:#4f46e5;border-color:#4f46e5;color:#fff;}
 
-    /* ── SEARCH ── */
     .search-wrap{padding:10px 20px 0;}
     .search-wrap input{width:100%;padding:10px 14px;border:1.5px solid #e5e7eb;border-radius:12px;font-size:14px;outline:none;background:#fff;}
     .search-wrap input:focus{border-color:#4f46e5;}
 
-    /* ── TABLE ── */
     .table-wrap{padding:14px 20px 40px;overflow-x:auto;}
-    table{width:100%;border-collapse:collapse;min-width:720px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06);}
+    table{width:100%;border-collapse:collapse;min-width:760px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06);}
     thead{background:#f8f9ff;}
     th{padding:11px 14px;text-align:left;font-size:11px;font-weight:800;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;}
     td{padding:11px 14px;font-size:13px;border-top:1px solid #f1f5f9;vertical-align:middle;}
@@ -64,7 +57,6 @@
     .student-name{font-weight:800;color:#1e1e2e;font-size:14px;}
     .branch-tag{display:inline-block;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:700;background:#ede9fe;color:#4f46e5;}
 
-    /* ── BADGES ── */
     .badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800;}
     .badge-green{background:#dcfce7;color:#15803d;}
     .badge-yellow{background:#fef9c3;color:#a16207;}
@@ -72,15 +64,12 @@
     .badge-gray{background:#f1f5f9;color:#64748b;}
     .badge-blue{background:#dbeafe;color:#1d4ed8;}
 
-    /* ── ROW HIGHLIGHT ── */
     tr.row-warn td{background:#fffbeb;}
     tr.row-danger td{background:#fff5f5;}
 
-    /* ── ACTION BTN ── */
     .btn-edit{padding:5px 12px;border-radius:8px;border:1.5px solid #4f46e5;color:#4f46e5;background:none;font-size:12px;font-weight:700;cursor:pointer;transition:all .15s;}
     .btn-edit:hover{background:#4f46e5;color:#fff;}
 
-    /* ── MODAL ── */
     .modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;align-items:center;justify-content:center;padding:16px;}
     .modal-backdrop.open{display:flex;}
     .modal{background:#fff;border-radius:20px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;}
@@ -99,24 +88,17 @@
     .btn-save:hover{background:#4338ca;}
     .btn-cancel{padding:11px 20px;background:#f1f5f9;color:#374151;border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;}
 
-    /* ── LOADING ── */
     .loading{text-align:center;padding:60px 20px;color:#9ca3af;font-weight:600;}
     .spinner{width:32px;height:32px;border:3px solid #e5e7eb;border-top-color:#4f46e5;border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 12px;}
     @keyframes spin{to{transform:rotate(360deg)}}
-
-    /* ── EMPTY ── */
     .empty{text-align:center;padding:60px 20px;}
     .empty-icon{font-size:48px;margin-bottom:12px;}
     .empty p{color:#9ca3af;font-size:14px;font-weight:600;}
-
-    /* ── ADD BTN ── */
-    .btn-add{padding:10px 18px;background:#4f46e5;color:#fff;border:none;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;}
-    .btn-add:hover{background:#4338ca;}
+    .sync-note{font-size:11px;color:#10b981;font-weight:700;margin-top:4px;}
   </style>
 </head>
 <body>
 
-<!-- LOGIN -->
 <div id="login-screen">
   <div class="login-box">
     <div class="login-logo">
@@ -132,7 +114,6 @@
   </div>
 </div>
 
-<!-- APP -->
 <div id="app">
   <div class="topbar">
     <div class="topbar-logo">📋</div>
@@ -151,13 +132,11 @@
   </div>
 
   <div class="filters">
-    <button class="filter-btn active" data-filter="tumü" onclick="setFilter('tumü',this)">Tümü</button>
-    <button class="filter-btn" data-filter="fatura" onclick="setFilter('fatura',this)">Fatura Bekliyor</button>
-    <button class="filter-btn" data-filter="takvim" onclick="setFilter('takvim',this)">Takvim Bekliyor</button>
-    <button class="filter-btn" data-filter="biten" onclick="setFilter('biten',this)">Paketi Bitenler</button>
-    <button class="filter-btn" data-filter="eksik" onclick="setFilter('eksik',this)">Bilgi Eksik</button>
-    <div style="flex:1"></div>
-    <button class="btn-add" onclick="openAdd()">+ Yeni Kayıt</button>
+    <button class="filter-btn active" onclick="setFilter('tumü',this)">Tümü</button>
+    <button class="filter-btn" onclick="setFilter('fatura',this)">Fatura Bekliyor</button>
+    <button class="filter-btn" onclick="setFilter('takvim',this)">Takvim Bekliyor</button>
+    <button class="filter-btn" onclick="setFilter('biten',this)">Paketi Bitenler</button>
+    <button class="filter-btn" onclick="setFilter('eksik',this)">Bilgi Eksik</button>
   </div>
 
   <div class="search-wrap">
@@ -197,11 +176,11 @@
       <button class="modal-close" onclick="closeModal()">×</button>
     </div>
     <div class="modal-body">
-      <input type="hidden" id="edit-id"/>
-      <input type="hidden" id="edit-member-id"/>
+      <input type="hidden" id="edit-parent-id"/>
+      <input type="hidden" id="edit-child-id"/>
 
       <div class="field">
-        <label>Öğrenci Adı</label>
+        <label>Öğrenci</label>
         <input type="text" id="edit-name" readonly style="background:#f8f9ff;color:#6b7280;"/>
       </div>
       <div class="modal-row">
@@ -271,6 +250,7 @@
         <label>Not</label>
         <textarea id="edit-not" placeholder="Varsa not ekleyin..."></textarea>
       </div>
+      <p class="sync-note">✓ Kaydedince öğrencinin özlük dosyasına da işlenir</p>
     </div>
     <div class="modal-footer">
       <button class="btn-cancel" onclick="closeModal()">İptal</button>
@@ -291,13 +271,12 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
-
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
 
-let allData = [];   // merged member + tracking
+let allRows = [];
 let activeFilter = 'tumü';
 
-// ─── AUTH ───────────────────────────────────────
+// ─── AUTH ───────────────────────────────────────────────────
 auth.onAuthStateChanged(user => {
   if (user) {
     document.getElementById('login-screen').style.display = 'none';
@@ -312,31 +291,55 @@ auth.onAuthStateChanged(user => {
 function doLogin() {
   const email = document.getElementById('login-email').value.trim();
   const pass = document.getElementById('login-pass').value;
-  const err = document.getElementById('login-err');
-  err.textContent = '';
+  document.getElementById('login-err').textContent = '';
   auth.signInWithEmailAndPassword(email, pass)
-    .catch(e => { err.textContent = 'Hatalı e-posta veya şifre.'; });
+    .catch(() => { document.getElementById('login-err').textContent = 'Hatalı e-posta veya şifre.'; });
 }
 document.getElementById('login-pass').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+function doLogout() { if(confirm('Çıkış yapmak istiyor musunuz?')) auth.signOut(); }
 
-function doLogout() {
-  if (confirm('Çıkış yapmak istiyor musunuz?')) auth.signOut();
-}
-
-// ─── LOAD DATA ──────────────────────────────────
+// ─── LOAD DATA ──────────────────────────────────────────────
+// members koleksiyonu: her belge = bir veli
+// her velinin children[] dizisi = öğrenciler
+// studentTracking/{parentId_childId} = takip verisi
 function loadData() {
   Promise.all([
-    db.collection('members').orderBy('firstName').get(),
+    db.collection('members').get(),
     db.collection('studentTracking').get()
   ]).then(([membersSnap, trackingSnap]) => {
     const trackingMap = {};
-    trackingSnap.forEach(d => { trackingMap[d.id] = { id: d.id, ...d.data() }; });
+    trackingSnap.forEach(d => { trackingMap[d.id] = d.data(); });
 
-    allData = [];
-    membersSnap.forEach(d => {
-      const m = { memberId: d.id, ...d.data() };
-      const t = trackingMap[d.id] || {};
-      allData.push({ ...m, tracking: t });
+    allRows = [];
+    membersSnap.forEach(parentDoc => {
+      const parent = parentDoc.data();
+      const parentId = parentDoc.id;
+      const children = parent.children || [];
+
+      if (!children.length) return;
+
+      children.forEach(child => {
+        const childId = String(child.id || '');
+        const trackKey = parentId + '_' + childId;
+        const tracking = trackingMap[trackKey] || {};
+
+        // Branş: child.sport veya enrollments[0].branchName
+        const branch = child.sport || child.branch
+          || (child.enrollments && child.enrollments[0] && child.enrollments[0].branchName)
+          || '';
+
+        allRows.push({
+          parentId,
+          childId,
+          trackKey,
+          name: child.name || child.childName || '',
+          branch,
+          status: child.status || parent.status || '',
+          parentName: parent.parent1Name || parent.parentName || '',
+          parentPhone: parent.parent1Phone || parent.phone || '',
+          tracking
+        });
+      });
     });
 
     document.getElementById('loading').style.display = 'none';
@@ -348,26 +351,24 @@ function loadData() {
   });
 }
 
-// ─── STATS ──────────────────────────────────────
+// ─── STATS ──────────────────────────────────────────────────
 function updateStats() {
   const today = new Date(); today.setHours(0,0,0,0);
   const soon = new Date(today); soon.setDate(soon.getDate() + 7);
-
-  let faturaBekleyen = 0, takvimBekleyen = 0, biten = 0;
-  allData.forEach(r => {
+  let fatura = 0, takvim = 0, biten = 0;
+  allRows.forEach(r => {
     const t = r.tracking;
     const talep = t.talep || '';
-    if (!talep || talep.includes('Kesilmedi')) faturaBekleyen++;
-    if (!t.takvim || t.takvim === 'Yapılmadı') takvimBekleyen++;
+    if (!talep || talep.includes('Kesilmedi')) fatura++;
+    if (!t.takvim || t.takvim === 'Yapılmadı') takvim++;
     if (t.paketBitis) {
-      const bd = toDate(t.paketBitis);
-      if (bd && bd <= soon) biten++;
+      const d = toDate(t.paketBitis);
+      if (d && d <= soon) biten++;
     }
   });
-
-  document.getElementById('stat-toplam').textContent = allData.length;
-  document.getElementById('stat-fatura').textContent = faturaBekleyen;
-  document.getElementById('stat-takvim').textContent = takvimBekleyen;
+  document.getElementById('stat-toplam').textContent = allRows.length;
+  document.getElementById('stat-fatura').textContent = fatura;
+  document.getElementById('stat-takvim').textContent = takvim;
   document.getElementById('stat-biten').textContent = biten;
 }
 
@@ -375,31 +376,32 @@ function toDate(val) {
   if (!val) return null;
   if (val.toDate) return val.toDate();
   if (val instanceof Date) return val;
-  return new Date(val);
+  const d = new Date(val); return isNaN(d) ? null : d;
+}
+function fmtDate(d) {
+  if (!d) return '–';
+  return d.toLocaleDateString('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric'});
 }
 
-// ─── RENDER TABLE ───────────────────────────────
+// ─── RENDER ─────────────────────────────────────────────────
 function renderTable() {
-  const q = (document.getElementById('search-input').value || '').toLowerCase();
+  const q = (document.getElementById('search-input').value||'').toLowerCase();
   const today = new Date(); today.setHours(0,0,0,0);
-  const soon = new Date(today); soon.setDate(soon.getDate() + 7);
+  const soon = new Date(today); soon.setDate(soon.getDate()+7);
 
-  let filtered = allData.filter(r => {
-    const name = ((r.firstName || '') + ' ' + (r.lastName || '')).toLowerCase();
-    const parent = (r.parentFirstName || r.parentName || '').toLowerCase();
-    if (q && !name.includes(q) && !parent.includes(q)) return false;
-
+  const filtered = allRows.filter(r => {
+    if (q && !r.name.toLowerCase().includes(q) && !r.parentName.toLowerCase().includes(q)) return false;
     const t = r.tracking;
     const talep = t.talep || '';
     const faturaBekliyor = !talep || talep.includes('Kesilmedi');
     const takvimBekliyor = !t.takvim || t.takvim === 'Yapılmadı';
     const paketBitis = t.paketBitis ? toDate(t.paketBitis) : null;
     const paketBitiyor = paketBitis && paketBitis <= soon;
-
+    const bilgiEksik = !t.paket || !t.paketBaslangic || !t.paketBitis;
     if (activeFilter === 'fatura') return faturaBekliyor;
     if (activeFilter === 'takvim') return takvimBekliyor;
     if (activeFilter === 'biten') return paketBitiyor;
-    if (activeFilter === 'eksik') return !t.paket || !t.paketBaslangic || !t.paketBitis;
+    if (activeFilter === 'eksik') return bilgiEksik;
     return true;
   });
 
@@ -414,18 +416,15 @@ function renderTable() {
 
   tbody.innerHTML = filtered.map(r => {
     const t = r.tracking;
-    const name = (r.firstName || '') + ' ' + (r.lastName || '');
-    const branch = r.sport || r.branch || r.sportBranch || '–';
     const talep = t.talep || '';
     const faturaBekliyor = !talep || talep.includes('Kesilmedi');
-    const takvimBekliyor = !t.takvim || t.takvim === 'Yapılmadı';
     const paketBitis = t.paketBitis ? toDate(t.paketBitis) : null;
     const paketBitiyor = paketBitis && paketBitis <= soon;
-    const rowClass = paketBitiyor || faturaBekliyor ? (paketBitiyor ? 'row-danger' : 'row-warn') : '';
+    const rowClass = paketBitiyor ? 'row-danger' : faturaBekliyor && t.talep ? 'row-warn' : '';
 
     const fatBadge = talep === 'FK' ? '<span class="badge badge-green">FK ✓</span>'
       : talep === 'MK' ? '<span class="badge badge-blue">MK ✓</span>'
-      : talep ? '<span class="badge badge-red">'+talep+'</span>'
+      : talep.includes('Kesilmedi') ? '<span class="badge badge-red">'+talep+'</span>'
       : '<span class="badge badge-gray">Girilmedi</span>';
 
     const takBadge = t.takvim === 'Yapıldı'
@@ -433,37 +432,34 @@ function renderTable() {
       : t.takvim === 'Yapılmadı' ? '<span class="badge badge-yellow">Yapılmadı</span>'
       : '<span class="badge badge-gray">–</span>';
 
-    const tahsilBadge = t.tahsil
-      ? '<span class="badge badge-gray">'+t.tahsil+'</span>' : '–';
+    const bitisStr = paketBitis
+      ? (paketBitis < today
+          ? '<span style="color:#dc2626;font-weight:800;">'+fmtDate(paketBitis)+' ⚠</span>'
+          : paketBitis <= soon
+            ? '<span style="color:#f59e0b;font-weight:800;">'+fmtDate(paketBitis)+' !</span>'
+            : fmtDate(paketBitis))
+      : '<span style="color:#9ca3af;">–</span>';
 
-    const odemeBadge = t.odemeYontemi === 'nakit' ? 'Nakit'
+    const odeme = t.odemeYontemi === 'nakit' ? 'Nakit'
       : t.odemeYontemi === 'iban' ? 'IBAN'
       : t.odemeYontemi === 'taksit' ? '3 Taksit' : '–';
 
-    const bitisStr = paketBitis
-      ? (paketBitis < today ? '<span style="color:#dc2626;font-weight:800;">'+fmtDate(paketBitis)+' ⚠</span>'
-        : paketBitis <= soon ? '<span style="color:#f59e0b;font-weight:800;">'+fmtDate(paketBitis)+' !</span>'
-        : fmtDate(paketBitis))
-      : '<span style="color:#9ca3af;">–</span>';
-
+    const encKey = encodeURIComponent(r.trackKey);
     return `<tr class="${rowClass}">
-      <td><div class="student-name">${name}</div><div style="font-size:11px;color:#9ca3af;">${r.parentPhone||r.phone||''}</div></td>
-      <td><span class="branch-tag">${branch}</span></td>
-      <td style="font-size:12px;color:#374151;">${t.paket||'<span style="color:#9ca3af;">–</span>'}</td>
+      <td><div class="student-name">${r.name||'<span style="color:#9ca3af">–</span>'}</div><div style="font-size:11px;color:#9ca3af;">${r.parentPhone}</div></td>
+      <td>${r.branch ? '<span class="branch-tag">'+r.branch+'</span>' : '–'}</td>
+      <td style="font-size:12px;">${t.paket||'<span style="color:#9ca3af;">–</span>'}</td>
       <td>${bitisStr}</td>
       <td>${fatBadge}</td>
       <td>${takBadge}</td>
-      <td>${tahsilBadge}</td>
-      <td style="font-size:12px;">${odemeBadge}</td>
-      <td><button class="btn-edit" onclick='openEdit(${JSON.stringify(r.memberId)})'>Düzenle</button></td>
+      <td style="font-size:12px;">${t.tahsil||'–'}</td>
+      <td style="font-size:12px;">${odeme}</td>
+      <td><button class="btn-edit" onclick="openEdit('${encKey}')">Düzenle</button></td>
     </tr>`;
   }).join('');
 }
 
-function fmtDate(d) {
-  if (!d) return '–';
-  return d.toLocaleDateString('tr-TR', {day:'2-digit',month:'2-digit',year:'numeric'});
-}
+const soon = new Date(); soon.setDate(soon.getDate()+7);
 
 function setFilter(f, btn) {
   activeFilter = f;
@@ -472,53 +468,45 @@ function setFilter(f, btn) {
   renderTable();
 }
 
-// ─── MODAL ──────────────────────────────────────
-function openEdit(memberId) {
-  const r = allData.find(x => x.memberId === memberId);
+// ─── MODAL ──────────────────────────────────────────────────
+function openEdit(encKey) {
+  const trackKey = decodeURIComponent(encKey);
+  const r = allRows.find(x => x.trackKey === trackKey);
   if (!r) return;
   const t = r.tracking;
 
-  document.getElementById('modal-title').textContent = 'Takip Bilgisi – ' + (r.firstName||'') + ' ' + (r.lastName||'');
-  document.getElementById('edit-id').value = t.id || '';
-  document.getElementById('edit-member-id').value = memberId;
-  document.getElementById('edit-name').value = (r.firstName||'') + ' ' + (r.lastName||'');
-  document.getElementById('edit-paket').value = t.paket || '';
-  document.getElementById('edit-ucret').value = t.paketUcreti || '';
+  document.getElementById('modal-title').textContent = 'Takip – ' + (r.name||'');
+  document.getElementById('edit-parent-id').value = r.parentId;
+  document.getElementById('edit-child-id').value = r.childId;
+  document.getElementById('edit-name').value = r.name + (r.parentName ? '  (' + r.parentName + ')' : '');
+  document.getElementById('edit-paket').value = t.paket||'';
+  document.getElementById('edit-ucret').value = t.paketUcreti||'';
   document.getElementById('edit-baslangic').value = dateToInput(t.paketBaslangic);
   document.getElementById('edit-bitis').value = dateToInput(t.paketBitis);
-  document.getElementById('edit-tahsil').value = t.tahsil || '';
-  document.getElementById('edit-odeme').value = t.odemeYontemi || '';
-  document.getElementById('edit-talep').value = t.talep || '';
-  document.getElementById('edit-takvim').value = t.takvim || '';
-  document.getElementById('edit-not').value = t.not || '';
-
+  document.getElementById('edit-tahsil').value = t.tahsil||'';
+  document.getElementById('edit-odeme').value = t.odemeYontemi||'';
+  document.getElementById('edit-talep').value = t.talep||'';
+  document.getElementById('edit-takvim').value = t.takvim||'';
+  document.getElementById('edit-not').value = t.not||'';
   document.getElementById('modal').classList.add('open');
 }
 
-function openAdd() {
-  document.getElementById('modal-title').textContent = 'Yeni Takip Kaydı';
-  document.getElementById('edit-id').value = '';
-  document.getElementById('edit-member-id').value = '';
-  ['edit-name','edit-paket','edit-ucret','edit-baslangic','edit-bitis','edit-tahsil','edit-odeme','edit-talep','edit-takvim','edit-not']
-    .forEach(id => { const el = document.getElementById(id); if(el) el.value = ''; });
-  document.getElementById('modal').classList.add('open');
-}
-
-function closeModal() {
-  document.getElementById('modal').classList.remove('open');
-}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
 
 function dateToInput(val) {
   if (!val) return '';
   const d = toDate(val);
-  if (!d || isNaN(d)) return '';
+  if (!d) return '';
   return d.toISOString().split('T')[0];
 }
 
 function saveRecord() {
-  const memberId = document.getElementById('edit-member-id').value;
+  const parentId = document.getElementById('edit-parent-id').value;
+  const childId = document.getElementById('edit-child-id').value;
+  const trackKey = parentId + '_' + childId;
+
   const paket = document.getElementById('edit-paket').value;
-  const ucret = parseFloat(document.getElementById('edit-ucret').value) || null;
+  const ucret = parseFloat(document.getElementById('edit-ucret').value)||null;
   const baslangic = document.getElementById('edit-baslangic').value;
   const bitis = document.getElementById('edit-bitis').value;
   const tahsil = document.getElementById('edit-tahsil').value;
@@ -527,28 +515,49 @@ function saveRecord() {
   const takvim = document.getElementById('edit-takvim').value;
   const not = document.getElementById('edit-not').value;
 
-  const data = {
-    memberId: memberId || null,
-    paket, paketUcreti: ucret,
-    paketBaslangic: baslangic ? firebase.firestore.Timestamp.fromDate(new Date(baslangic)) : null,
-    paketBitis: bitis ? firebase.firestore.Timestamp.fromDate(new Date(bitis)) : null,
+  const ts = firebase.firestore.Timestamp;
+  const now = firebase.firestore.FieldValue.serverTimestamp();
+  const basTs = baslangic ? ts.fromDate(new Date(baslangic)) : null;
+  const bitTs = bitis ? ts.fromDate(new Date(bitis)) : null;
+
+  const trackingData = {
+    parentId, childId, paket, paketUcreti: ucret,
+    paketBaslangic: basTs, paketBitis: bitTs,
     tahsil, odemeYontemi: odeme, talep, takvim, not,
-    guncellenmeTarihi: firebase.firestore.FieldValue.serverTimestamp(),
+    guncellenmeTarihi: now,
     guncelleyen: auth.currentUser ? auth.currentUser.email : ''
   };
 
-  const docId = memberId || document.getElementById('edit-id').value;
-  const ref = docId
-    ? db.collection('studentTracking').doc(docId)
-    : db.collection('studentTracking').doc();
+  // 1) studentTracking koleksiyonuna kaydet
+  const p1 = db.collection('studentTracking').doc(trackKey).set(trackingData, {merge:true});
 
-  ref.set(data, { merge: true }).then(() => {
+  // 2) members/{parentId} içindeki ilgili çocuğun kaydına da işle
+  const p2 = db.collection('members').doc(parentId).get().then(snap => {
+    if (!snap.exists) return;
+    const data = snap.data();
+    const children = (data.children || []).map(c => {
+      if (String(c.id) !== String(childId)) return c;
+      return {
+        ...c,
+        tracking: { paket, paketUcreti: ucret, paketBaslangic: baslangic, paketBitis: bitis, tahsil, odemeYontemi: odeme, talep, takvim, not }
+      };
+    });
+    return db.collection('members').doc(parentId).update({ children });
+  });
+
+  Promise.all([p1, p2]).then(() => {
     closeModal();
-    loadData();
+    // Local state güncelle
+    const row = allRows.find(x => x.trackKey === trackKey);
+    if (row) {
+      row.tracking = { ...trackingData,
+        paketBaslangic: basTs, paketBitis: bitTs };
+    }
+    updateStats();
+    renderTable();
   }).catch(e => alert('Kayıt hatası: ' + e.message));
 }
 
-// close modal on backdrop click
 document.getElementById('modal').addEventListener('click', e => {
   if (e.target === document.getElementById('modal')) closeModal();
 });
