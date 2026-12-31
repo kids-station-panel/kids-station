@@ -64,6 +64,11 @@
     thead tr{background:#2c6f9b;}
     th{padding:9px 12px;text-align:left;font-size:11px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;border-right:1px solid rgba(255,255,255,.15);}
     th:last-child{border-right:none;}
+    .th-sort{cursor:pointer;user-select:none;}
+    .th-sort:hover{background:#1e5c82;}
+    .th-sort.sort-active{background:#154060;}
+    .sort-arrow{font-style:normal;margin-left:4px;opacity:.6;}
+    .th-sort.sort-active .sort-arrow{opacity:1;}
     tbody tr{border-bottom:1px solid #dde2ea;}
     tbody tr:nth-child(even){background:#f5f7fa;}
     tbody tr:hover{background:#e8f0f8;}
@@ -227,15 +232,15 @@
       <thead>
         <tr>
           <th style="width:28px">#</th>
-          <th>Öğrenci Adı Soyadı</th>
-          <th>Branş</th>
-          <th>Tanımlı Paket</th>
-          <th>Paket Başlangıç</th>
-          <th>Paket Bitiş</th>
-          <th>Fatura / Makbuz</th>
-          <th>Takvim</th>
-          <th>Tahsil</th>
-          <th>Ödeme Yöntemi</th>
+          <th class="th-sort" onclick="sortBy('name')" id="th-name">Öğrenci Adı Soyadı <span class="sort-arrow"></span></th>
+          <th class="th-sort" onclick="sortBy('branch')" id="th-branch">Branş <span class="sort-arrow"></span></th>
+          <th class="th-sort" onclick="sortBy('paket')" id="th-paket">Tanımlı Paket <span class="sort-arrow"></span></th>
+          <th class="th-sort" onclick="sortBy('baslangic')" id="th-baslangic">Paket Başlangıç <span class="sort-arrow"></span></th>
+          <th class="th-sort" onclick="sortBy('bitis')" id="th-bitis">Paket Bitiş <span class="sort-arrow"></span></th>
+          <th class="th-sort" onclick="sortBy('fatura')" id="th-fatura">Fatura / Makbuz <span class="sort-arrow"></span></th>
+          <th class="th-sort" onclick="sortBy('takvim')" id="th-takvim">Takvim <span class="sort-arrow"></span></th>
+          <th class="th-sort" onclick="sortBy('tahsil')" id="th-tahsil">Tahsil <span class="sort-arrow"></span></th>
+          <th class="th-sort" onclick="sortBy('odeme')" id="th-odeme">Ödeme Yöntemi <span class="sort-arrow"></span></th>
           <th>Dosya</th>
           <th>İşlem</th>
         </tr>
@@ -416,6 +421,8 @@ let activeFilter = 'tumü';
 let membersUnsub = null;
 let trackingMap = {};
 let drawerTrackKey = null;
+let sortCol = null;   // aktif sıralama sütunu
+let sortDir = 1;      // 1=asc, -1=desc
 
 // ── AUTH ────────────────────────────────────────────────────
 auth.onAuthStateChanged(user => {
@@ -573,6 +580,14 @@ function renderTable() {
     return true;
   });
 
+  if (sortCol) {
+    filtered.sort((a, b) => {
+      const va = getSortVal(a, sortCol);
+      const vb = getSortVal(b, sortCol);
+      return va < vb ? -sortDir : va > vb ? sortDir : 0;
+    });
+  }
+
   const tbody = document.getElementById('table-body');
   const pager = document.getElementById('pager');
 
@@ -634,6 +649,42 @@ function renderTable() {
       <td><button class="btn-edit" onclick="openEdit('${encKey}')">Düzenle</button></td>
     </tr>`;
   }).join('');
+}
+
+function sortBy(col) {
+  if (sortCol === col) {
+    sortDir *= -1;
+  } else {
+    sortCol = col;
+    sortDir = 1;
+  }
+  // başlık görsel güncelle
+  document.querySelectorAll('.th-sort').forEach(el => {
+    el.classList.remove('sort-active');
+    el.querySelector('.sort-arrow').textContent = '';
+  });
+  const th = document.getElementById('th-' + col);
+  if (th) {
+    th.classList.add('sort-active');
+    th.querySelector('.sort-arrow').textContent = sortDir === 1 ? '▲' : '▼';
+  }
+  renderTable();
+}
+
+function getSortVal(r, col) {
+  const t = r.tracking || {};
+  switch(col) {
+    case 'name':      return (r.name || '').toLocaleLowerCase('tr');
+    case 'branch':    return (r.branch || '').toLocaleLowerCase('tr');
+    case 'paket':     return (t.paket || '').toLocaleLowerCase('tr');
+    case 'baslangic': return t.paketBaslangic || '';
+    case 'bitis':     return t.paketBitis || '';
+    case 'fatura':    return (t.talep || '').toLocaleLowerCase('tr');
+    case 'takvim':    return (t.takvim || '').toLocaleLowerCase('tr');
+    case 'tahsil':    return (t.tahsil || '').toLocaleLowerCase('tr');
+    case 'odeme':     return (t.odemeYontemi || '').toLocaleLowerCase('tr');
+    default:          return '';
+  }
 }
 
 function setFilter(f, btn) {
