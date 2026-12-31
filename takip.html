@@ -346,21 +346,42 @@ function loadData() {
       const parent = parentDoc.data();
       const parentId = parentDoc.id;
       const children = parent.children || [];
-      children.forEach(child => {
-        const childId = String(child.id || '');
-        const trackKey = parentId + '_' + childId;
-        const tracking = trackingMap[trackKey] || {};
-        const branch = child.sport || child.branch
-          || (child.enrollments && child.enrollments[0] && child.enrollments[0].branchName) || '';
+
+      if (children.length > 0) {
+        // Yeni format: veli belgesi içinde children[] dizisi
+        children.forEach(child => {
+          const childId = String(child.id || '');
+          const trackKey = parentId + '_' + childId;
+          const tracking = trackingMap[trackKey] || {};
+          const branch = child.sport || child.branch
+            || (child.enrollments && child.enrollments[0] && child.enrollments[0].branchName) || '';
+          allRows.push({
+            sira: sira++, parentId, childId, trackKey,
+            name: child.name || child.childName || '',
+            branch,
+            parentName: parent.parent1Name || parent.parentName || '',
+            parentPhone: parent.parent1Phone || parent.phone || '',
+            tracking
+          });
+        });
+      } else {
+        // Eski / düz format: belge doğrudan öğrenci kaydı
+        const trackKey = parentId + '_' + parentId;
+        const tracking = trackingMap[trackKey] || trackingMap[parentId] || {};
+        const branch = parent.sport || parent.branch || parent.sportBranch
+          || (parent.enrollments && parent.enrollments[0] && parent.enrollments[0].branchName) || '';
+        const childName = parent.name || parent.childName
+          || (parent.firstName ? parent.firstName + ' ' + (parent.lastName||'') : '');
+        if (!childName && !parent.parent1Name) return; // tamamen boş belge
         allRows.push({
-          sira: sira++, parentId, childId, trackKey,
-          name: child.name || child.childName || '',
+          sira: sira++, parentId, childId: parentId, trackKey,
+          name: childName || parent.parent1Name || '',
           branch,
           parentName: parent.parent1Name || parent.parentName || '',
           parentPhone: parent.parent1Phone || parent.phone || '',
           tracking
         });
-      });
+      }
     });
 
     document.getElementById('loading').style.display = 'none';
