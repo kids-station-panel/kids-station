@@ -413,11 +413,12 @@ auth.onAuthStateChanged(user => {
     document.getElementById('login-screen').style.display = 'none';
     document.getElementById('app').style.display = 'block';
     document.getElementById('user-label').textContent = user.email;
-    loadTracking().then(() => startMembersListener());
+    startListeners();
   } else {
     document.getElementById('login-screen').style.display = 'flex';
     document.getElementById('app').style.display = 'none';
     if (membersUnsub) { membersUnsub(); membersUnsub = null; }
+    if (trackingUnsub) { trackingUnsub(); trackingUnsub = null; }
   }
 });
 
@@ -432,13 +433,19 @@ document.getElementById('login-pass').addEventListener('keydown', e => { if(e.ke
 function doLogout() { if(confirm('Çıkış yapmak istiyor musunuz?')) auth.signOut(); }
 
 // ── VERİ ────────────────────────────────────────────────────
-function loadTracking() {
-  return db.collection('studentTracking').get()
-    .then(snap => { snap.forEach(d => { trackingMap[d.id] = d.data(); }); })
-    .catch(() => {});
-}
+let trackingUnsub = null;
 
-function startMembersListener() {
+function startListeners() {
+  // studentTracking — anlık
+  if (trackingUnsub) trackingUnsub();
+  trackingUnsub = db.collection('studentTracking').onSnapshot(snap => {
+    snap.forEach(d => { trackingMap[d.id] = d.data(); });
+    allRows.forEach(r => { r.tracking = trackingMap[r.trackKey] || {}; });
+    if (allRows.length) { updateStats(); renderTable(); }
+    if (drawerTrackKey) renderLinks();
+  }, () => {});
+
+  // members — anlık
   if (membersUnsub) membersUnsub();
   membersUnsub = db.collection('members').onSnapshot(snap => {
     allRows = [];
