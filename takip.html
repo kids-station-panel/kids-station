@@ -333,10 +333,10 @@ document.getElementById('login-pass').addEventListener('keydown', e => { if(e.ke
 function doLogout() { if(confirm('Çıkış yapmak istiyor musunuz?')) auth.signOut(); }
 
 function loadData() {
-  Promise.all([
-    db.collection('members').get(),
-    db.collection('studentTracking').get()
-  ]).then(([membersSnap, trackingSnap]) => {
+  const membersPromise = db.collection('members').get();
+  const trackingPromise = db.collection('studentTracking').get().catch(() => ({ forEach: () => {} }));
+
+  Promise.all([membersPromise, trackingPromise]).then(([membersSnap, trackingSnap]) => {
     const trackingMap = {};
     trackingSnap.forEach(d => { trackingMap[d.id] = d.data(); });
 
