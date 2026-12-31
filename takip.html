@@ -7,11 +7,12 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
   <style>
     *{margin:0;padding:0;box-sizing:border-box;}
     html,body{height:100%;font-family:-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif;font-size:13px;color:#1a1a1a;background:#f0f2f5;}
 
-    /* ── LOGIN ─────────────────────────────────────────── */
+    /* LOGIN */
     #login-screen{display:flex;align-items:center;justify-content:center;height:100vh;background:#1b4f72;}
     .login-card{background:#fff;width:360px;border:1px solid #ccc;}
     .login-header{background:#1b4f72;color:#fff;padding:16px 20px;font-size:14px;font-weight:600;letter-spacing:.3px;}
@@ -23,7 +24,7 @@
     .btn-login:hover{background:#154060;}
     .login-err{margin-top:8px;font-size:12px;color:#c0392b;font-weight:600;}
 
-    /* ── TOPBAR ─────────────────────────────────────────── */
+    /* TOPBAR */
     #app{display:none;min-height:100vh;}
     .topbar{background:#1b4f72;color:#fff;display:flex;align-items:stretch;border-bottom:3px solid #148f77;}
     .topbar-brand{padding:0 20px;display:flex;align-items:center;gap:10px;border-right:1px solid rgba(255,255,255,.15);}
@@ -38,7 +39,7 @@
     .btn-logout{padding:5px 12px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:11px;cursor:pointer;letter-spacing:.3px;}
     .btn-logout:hover{background:rgba(255,255,255,.1);}
 
-    /* ── TOOLBAR ─────────────────────────────────────────── */
+    /* TOOLBAR */
     .toolbar{background:#fff;border-bottom:1px solid #d0d5dd;padding:8px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
     .toolbar-label{font-size:11px;font-weight:700;color:#555;margin-right:4px;text-transform:uppercase;letter-spacing:.5px;}
     .btn-filter{padding:5px 12px;border:1px solid #aab;background:#f8f9fa;font-size:12px;font-weight:600;cursor:pointer;color:#334;transition:all .12s;}
@@ -52,7 +53,7 @@
     .btn-primary{background:#1b4f72;border-color:#1b4f72;color:#fff;}
     .btn-primary:hover{background:#154060;}
 
-    /* ── STATS ─────────────────────────────────────────── */
+    /* STATS */
     .stats-bar{background:#fff;border-bottom:1px solid #d0d5dd;padding:0;display:flex;}
     .stat-item{flex:1;padding:12px 20px;border-right:1px solid #e5e9f0;text-align:center;}
     .stat-item:last-child{border-right:none;}
@@ -61,7 +62,7 @@
     .stat-num.danger{color:#c0392b;}
     .stat-lbl{font-size:10px;color:#777;text-transform:uppercase;letter-spacing:.5px;margin-top:3px;}
 
-    /* ── TABLE ─────────────────────────────────────────── */
+    /* TABLE */
     .table-container{padding:16px;}
     .table-title{font-size:12px;font-weight:700;color:#333;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px;border-left:3px solid #1b4f72;padding-left:8px;}
     table{width:100%;border-collapse:collapse;border:1px solid #c5cdd8;background:#fff;}
@@ -80,7 +81,7 @@
     .td-name{font-weight:700;font-size:13px;color:#1b4f72;}
     .td-sub{font-size:10px;color:#888;margin-top:1px;}
 
-    /* ── BADGES ─────────────────────────────────────────── */
+    /* BADGES */
     .badge{display:inline-block;padding:2px 8px;font-size:11px;font-weight:700;border:1px solid;letter-spacing:.2px;}
     .badge-ok{background:#eafaf1;border-color:#27ae60;color:#1e8449;}
     .badge-warn{background:#fef9ec;border-color:#f39c12;color:#b7770d;}
@@ -88,11 +89,14 @@
     .badge-info{background:#eaf4fb;border-color:#2980b9;color:#1a5276;}
     .badge-gray{background:#f4f6f7;border-color:#aab;color:#555;}
 
-    /* ── ACTION BUTTON ───────────────────────────────────── */
+    /* ACTION BUTTONS */
     .btn-edit{padding:3px 10px;border:1px solid #2c6f9b;background:#fff;color:#2c6f9b;font-size:11px;font-weight:700;cursor:pointer;letter-spacing:.2px;}
     .btn-edit:hover{background:#2c6f9b;color:#fff;}
+    .btn-dosya{padding:3px 10px;border:1px solid #148f77;background:#fff;color:#148f77;font-size:11px;font-weight:700;cursor:pointer;letter-spacing:.2px;white-space:nowrap;}
+    .btn-dosya:hover{background:#148f77;color:#fff;}
+    .dosya-count{display:inline-block;background:#148f77;color:#fff;border-radius:50%;width:16px;height:16px;font-size:10px;line-height:16px;text-align:center;margin-left:4px;font-weight:700;}
 
-    /* ── MODAL ─────────────────────────────────────────── */
+    /* EDIT MODAL */
     .modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center;}
     .modal-backdrop.open{display:flex;}
     .modal{background:#fff;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;border:1px solid #aab;box-shadow:0 8px 32px rgba(0,0,0,.18);}
@@ -115,7 +119,50 @@
     .btn-cancel:hover{background:#e8ecf0;}
     .sync-note{font-size:11px;color:#1e8449;font-weight:600;margin-top:8px;padding:6px 10px;background:#eafaf1;border:1px solid #a9dfbf;}
 
-    /* ── MISC ─────────────────────────────────────────── */
+    /* DOSYA DRAWER */
+    .drawer-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:400;}
+    .drawer-backdrop.open{display:block;}
+    .drawer{position:fixed;top:0;right:0;width:480px;max-width:100vw;height:100vh;background:#fff;z-index:401;box-shadow:-4px 0 24px rgba(0,0,0,.18);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s cubic-bezier(.4,0,.2,1);}
+    .drawer.open{transform:translateX(0);}
+    .drawer-header{background:#1b4f72;color:#fff;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+    .drawer-header-info{flex:1;min-width:0;}
+    .drawer-header-title{font-size:14px;font-weight:700;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .drawer-header-sub{font-size:11px;opacity:.7;margin-top:2px;}
+    .drawer-close{background:none;border:none;color:rgba(255,255,255,.85);font-size:22px;cursor:pointer;line-height:1;padding:0 4px;flex-shrink:0;}
+    .drawer-close:hover{color:#fff;}
+    .drawer-tabs{display:flex;border-bottom:2px solid #1b4f72;background:#f4f6f7;flex-shrink:0;}
+    .drawer-tab{flex:1;padding:10px 8px;text-align:center;font-size:12px;font-weight:700;color:#555;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;letter-spacing:.3px;text-transform:uppercase;transition:all .15s;}
+    .drawer-tab:hover{background:#e8ecf0;}
+    .drawer-tab.active{color:#1b4f72;border-bottom-color:#1b4f72;background:#fff;}
+    .drawer-body{flex:1;overflow-y:auto;padding:0;}
+    .drawer-section{padding:16px;}
+    .upload-zone{border:2px dashed #aab;padding:20px;text-align:center;cursor:pointer;background:#fafbfc;transition:all .15s;margin-bottom:16px;position:relative;}
+    .upload-zone:hover,.upload-zone.dragover{border-color:#1b4f72;background:#eaf4fb;}
+    .upload-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+    .upload-zone-icon{font-size:28px;margin-bottom:6px;}
+    .upload-zone-text{font-size:12px;color:#555;font-weight:600;}
+    .upload-zone-hint{font-size:11px;color:#999;margin-top:3px;}
+    .upload-progress{display:none;margin-top:8px;}
+    .upload-bar-wrap{height:6px;background:#e0e4ea;border-radius:3px;overflow:hidden;}
+    .upload-bar{height:100%;background:#1b4f72;width:0%;transition:width .2s;}
+    .upload-status{font-size:11px;color:#1b4f72;margin-top:4px;font-weight:600;}
+    .file-list{display:flex;flex-direction:column;gap:1px;}
+    .file-item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#f8f9fa;border:1px solid #e0e4ea;border-radius:2px;}
+    .file-item:hover{background:#eaf4fb;}
+    .file-icon{font-size:20px;flex-shrink:0;}
+    .file-info{flex:1;min-width:0;}
+    .file-name{font-size:12px;font-weight:600;color:#1b4f72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .file-meta{font-size:10px;color:#888;margin-top:1px;}
+    .file-actions{display:flex;gap:6px;flex-shrink:0;}
+    .btn-view{padding:4px 10px;border:1px solid #2c6f9b;background:#fff;color:#2c6f9b;font-size:11px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;}
+    .btn-view:hover{background:#2c6f9b;color:#fff;}
+    .btn-del{padding:4px 8px;border:1px solid #e74c3c;background:#fff;color:#e74c3c;font-size:11px;font-weight:700;cursor:pointer;}
+    .btn-del:hover{background:#e74c3c;color:#fff;}
+    .file-empty{text-align:center;padding:32px 16px;color:#aaa;font-size:12px;}
+    .file-loading{text-align:center;padding:24px;color:#888;font-size:12px;}
+    .section-label{font-size:11px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;border-left:3px solid #1b4f72;padding-left:8px;}
+
+    /* MISC */
     .loading{text-align:center;padding:60px;color:#888;}
     .spinner{width:28px;height:28px;border:3px solid #dde;border-top-color:#1b4f72;border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 10px;}
     @keyframes spin{to{transform:rotate(360deg)}}
@@ -193,6 +240,7 @@
           <th>Takvim</th>
           <th>Tahsil</th>
           <th>Ödeme Yöntemi</th>
+          <th>Dosya</th>
           <th>İşlem</th>
         </tr>
       </thead>
@@ -203,7 +251,7 @@
   </div>
 </div>
 
-<!-- MODAL -->
+<!-- EDIT MODAL -->
 <div class="modal-backdrop" id="modal">
   <div class="modal">
     <div class="modal-header">
@@ -293,6 +341,56 @@
   </div>
 </div>
 
+<!-- DOSYA DRAWER -->
+<div class="drawer-backdrop" id="dosya-backdrop" onclick="closeDrawer()"></div>
+<div class="drawer" id="dosya-drawer">
+  <div class="drawer-header">
+    <div class="drawer-header-info">
+      <div class="drawer-header-title" id="drawer-title">Öğrenci Dosyaları</div>
+      <div class="drawer-header-sub" id="drawer-sub"></div>
+    </div>
+    <button class="drawer-close" onclick="closeDrawer()">×</button>
+  </div>
+  <div class="drawer-tabs">
+    <div class="drawer-tab active" id="tab-fatura" onclick="switchTab('fatura')">📄 Faturalar</div>
+    <div class="drawer-tab" id="tab-takvim" onclick="switchTab('takvim')">📅 Takvimler</div>
+  </div>
+  <div class="drawer-body">
+    <!-- FATURA SEKMESİ -->
+    <div id="panel-fatura" class="drawer-section">
+      <div class="section-label">Fatura Yükle</div>
+      <div class="upload-zone" id="uz-fatura">
+        <input type="file" accept=".pdf,.jpg,.jpeg,.png" onchange="uploadFile('fatura', this)"/>
+        <div class="upload-zone-icon">📤</div>
+        <div class="upload-zone-text">Dosya seç veya buraya sürükle</div>
+        <div class="upload-zone-hint">PDF, JPG, PNG — Maks. 20 MB</div>
+      </div>
+      <div class="upload-progress" id="up-fatura">
+        <div class="upload-bar-wrap"><div class="upload-bar" id="bar-fatura"></div></div>
+        <div class="upload-status" id="status-fatura">Yükleniyor...</div>
+      </div>
+      <div class="section-label" style="margin-top:16px;">Yüklü Faturalar</div>
+      <div id="list-fatura" class="file-loading">Yükleniyor...</div>
+    </div>
+    <!-- TAKVİM SEKMESİ -->
+    <div id="panel-takvim" class="drawer-section" style="display:none;">
+      <div class="section-label">Takvim Yükle</div>
+      <div class="upload-zone" id="uz-takvim">
+        <input type="file" accept=".pdf,.jpg,.jpeg,.png" onchange="uploadFile('takvim', this)"/>
+        <div class="upload-zone-icon">📤</div>
+        <div class="upload-zone-text">Dosya seç veya buraya sürükle</div>
+        <div class="upload-zone-hint">PDF, JPG, PNG — Maks. 20 MB</div>
+      </div>
+      <div class="upload-progress" id="up-takvim">
+        <div class="upload-bar-wrap"><div class="upload-bar" id="bar-takvim"></div></div>
+        <div class="upload-status" id="status-takvim">Yükleniyor...</div>
+      </div>
+      <div class="section-label" style="margin-top:16px;">Yüklü Takvimler</div>
+      <div id="list-takvim" class="file-loading">Yükleniyor...</div>
+    </div>
+  </div>
+</div>
+
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyCQHb0oEx22LCrbnfWVgC_m0rdnS0_COy8",
@@ -305,20 +403,27 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
+const storage = firebase.storage();
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
 
 let allRows = [];
 let activeFilter = 'tumü';
+let membersUnsub = null;
+let trackingMap = {};
+let drawerTrackKey = null;
+let activeTab = 'fatura';
 
+// ── AUTH ────────────────────────────────────────────────────
 auth.onAuthStateChanged(user => {
   if (user) {
     document.getElementById('login-screen').style.display = 'none';
     document.getElementById('app').style.display = 'block';
     document.getElementById('user-label').textContent = user.email;
-    loadData();
+    loadTracking().then(() => startMembersListener());
   } else {
     document.getElementById('login-screen').style.display = 'flex';
     document.getElementById('app').style.display = 'none';
+    if (membersUnsub) { membersUnsub(); membersUnsub = null; }
   }
 });
 
@@ -332,23 +437,24 @@ function doLogin() {
 document.getElementById('login-pass').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
 function doLogout() { if(confirm('Çıkış yapmak istiyor musunuz?')) auth.signOut(); }
 
-function loadData() {
-  const membersPromise = db.collection('members').get();
-  const trackingPromise = db.collection('studentTracking').get().catch(() => ({ forEach: () => {} }));
+// ── VERİ YÜKLEME ────────────────────────────────────────────
+function loadTracking() {
+  return db.collection('studentTracking').get()
+    .then(snap => { snap.forEach(d => { trackingMap[d.id] = d.data(); }); })
+    .catch(() => {});
+}
 
-  Promise.all([membersPromise, trackingPromise]).then(([membersSnap, trackingSnap]) => {
-    const trackingMap = {};
-    trackingSnap.forEach(d => { trackingMap[d.id] = d.data(); });
-
+function startMembersListener() {
+  if (membersUnsub) membersUnsub();
+  membersUnsub = db.collection('members').onSnapshot(snap => {
     allRows = [];
     let sira = 1;
-    membersSnap.forEach(parentDoc => {
+    snap.forEach(parentDoc => {
       const parent = parentDoc.data();
       const parentId = parentDoc.id;
       const children = parent.children || [];
 
       if (children.length > 0) {
-        // Yeni format: veli belgesi içinde children[] dizisi
         children.forEach(child => {
           const childId = String(child.id || '');
           const trackKey = parentId + '_' + childId;
@@ -365,14 +471,13 @@ function loadData() {
           });
         });
       } else {
-        // Eski / düz format: belge doğrudan öğrenci kaydı
         const trackKey = parentId + '_' + parentId;
         const tracking = trackingMap[trackKey] || trackingMap[parentId] || {};
         const branch = parent.sport || parent.branch || parent.sportBranch
           || (parent.enrollments && parent.enrollments[0] && parent.enrollments[0].branchName) || '';
         const childName = parent.name || parent.childName
           || (parent.firstName ? parent.firstName + ' ' + (parent.lastName||'') : '');
-        if (!childName && !parent.parent1Name) return; // tamamen boş belge
+        if (!childName && !parent.parent1Name) return;
         allRows.push({
           sira: sira++, parentId, childId: parentId, trackKey,
           name: childName || parent.parent1Name || '',
@@ -387,11 +492,12 @@ function loadData() {
     document.getElementById('loading').style.display = 'none';
     updateStats();
     renderTable();
-  }).catch(err => {
+  }, err => {
     document.getElementById('loading').innerHTML = '<p style="color:#c0392b">Veri yüklenemedi: ' + err.message + '</p>';
   });
 }
 
+// ── HELPERS ─────────────────────────────────────────────────
 function toDate(val) {
   if (!val) return null;
   if (val.toDate) return val.toDate();
@@ -402,7 +508,19 @@ function fmtDate(d) {
   if (!d) return '–';
   return d.toLocaleDateString('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric'});
 }
+function fmtSize(bytes) {
+  if (!bytes) return '';
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1048576) return (bytes/1024).toFixed(1) + ' KB';
+  return (bytes/1048576).toFixed(1) + ' MB';
+}
+function fmtTs(ts) {
+  if (!ts) return '';
+  const d = typeof ts === 'number' ? new Date(ts) : new Date(ts);
+  return d.toLocaleDateString('tr-TR',{day:'2-digit',month:'2-digit',year:'numeric'});
+}
 
+// ── STATS ────────────────────────────────────────────────────
 function updateStats() {
   const today = new Date(); today.setHours(0,0,0,0);
   const soon = new Date(today); soon.setDate(soon.getDate()+7);
@@ -420,13 +538,14 @@ function updateStats() {
   document.getElementById('stat-biten').textContent = biten;
 }
 
+// ── TABLO ────────────────────────────────────────────────────
 function renderTable() {
   const q = (document.getElementById('search-input').value||'').toLowerCase();
   const today = new Date(); today.setHours(0,0,0,0);
   const soon = new Date(today); soon.setDate(soon.getDate()+7);
 
   const filtered = allRows.filter(r => {
-    if (q && !r.name.toLowerCase().includes(q) && !r.parentName.toLowerCase().includes(q)) return false;
+    if (q && !r.name.toLowerCase().includes(q) && !(r.parentName||'').toLowerCase().includes(q)) return false;
     const t = r.tracking;
     const talep = t.talep||'';
     const faturaBekliyor = !talep || talep.includes('Kesilmedi');
@@ -480,10 +599,12 @@ function renderTable() {
 
     const odeme = t.odemeYontemi==='nakit'?'Nakit':t.odemeYontemi==='iban'?'IBAN':t.odemeYontemi==='taksit'?'3 Taksit':'–';
     const encKey = encodeURIComponent(r.trackKey);
+    const dosyaSayisi = t.dosyaSayisi || 0;
+    const dosyaLabel = dosyaSayisi > 0 ? `📁 Dosya<span class="dosya-count">${dosyaSayisi}</span>` : '📁 Dosya';
 
     return `<tr class="${rowClass}">
       <td style="color:#888;text-align:center;">${i+1}</td>
-      <td><div class="td-name">${r.name||'–'}</div><div class="td-sub">${r.parentPhone}</div></td>
+      <td><div class="td-name">${r.name||'–'}</div><div class="td-sub">${r.parentPhone||''}</div></td>
       <td>${r.branch||'–'}</td>
       <td>${t.paket||'–'}</td>
       <td>${fmtDate(toDate(t.paketBaslangic))}</td>
@@ -492,6 +613,7 @@ function renderTable() {
       <td>${takBadge}</td>
       <td>${t.tahsil||'–'}</td>
       <td>${odeme}</td>
+      <td><button class="btn-dosya" onclick="openDrawer('${encKey}')">${dosyaLabel}</button></td>
       <td><button class="btn-edit" onclick="openEdit('${encKey}')">Düzenle</button></td>
     </tr>`;
   }).join('');
@@ -504,6 +626,7 @@ function setFilter(f, btn) {
   renderTable();
 }
 
+// ── EDIT MODAL ───────────────────────────────────────────────
 function openEdit(encKey) {
   const trackKey = decodeURIComponent(encKey);
   const r = allRows.find(x => x.trackKey === trackKey);
@@ -524,15 +647,12 @@ function openEdit(encKey) {
   document.getElementById('edit-not').value = t.not||'';
   document.getElementById('modal').classList.add('open');
 }
-
 function closeModal() { document.getElementById('modal').classList.remove('open'); }
-
 function dateToInput(val) {
   const d = toDate(val);
   if (!d) return '';
   return d.toISOString().split('T')[0];
 }
-
 function saveRecord() {
   const parentId = document.getElementById('edit-parent-id').value;
   const childId = document.getElementById('edit-child-id').value;
@@ -572,15 +692,169 @@ function saveRecord() {
 
   Promise.all([p1, p2]).then(() => {
     closeModal();
+    trackingMap[trackKey] = { ...trackingData, paketBaslangic: basTs, paketBitis: bitTs };
     const row = allRows.find(x => x.trackKey === trackKey);
-    if (row) row.tracking = { ...trackingData, paketBaslangic: basTs, paketBitis: bitTs };
+    if (row) row.tracking = trackingMap[trackKey];
     updateStats();
     renderTable();
   }).catch(e => alert('Kayıt hatası: ' + e.message));
 }
-
 document.getElementById('modal').addEventListener('click', e => {
   if (e.target === document.getElementById('modal')) closeModal();
+});
+
+// ── DOSYA DRAWER ─────────────────────────────────────────────
+function openDrawer(encKey) {
+  const trackKey = decodeURIComponent(encKey);
+  const r = allRows.find(x => x.trackKey === trackKey);
+  if (!r) return;
+  drawerTrackKey = trackKey;
+  document.getElementById('drawer-title').textContent = r.name || 'Öğrenci Dosyaları';
+  document.getElementById('drawer-sub').textContent = (r.branch || '') + (r.parentName ? ' — Veli: ' + r.parentName : '');
+  switchTab('fatura');
+  document.getElementById('dosya-backdrop').classList.add('open');
+  document.getElementById('dosya-drawer').classList.add('open');
+  loadFileList('fatura');
+  loadFileList('takvim');
+}
+
+function closeDrawer() {
+  document.getElementById('dosya-backdrop').classList.remove('open');
+  document.getElementById('dosya-drawer').classList.remove('open');
+  drawerTrackKey = null;
+}
+
+function switchTab(tab) {
+  activeTab = tab;
+  document.getElementById('panel-fatura').style.display = tab==='fatura' ? '' : 'none';
+  document.getElementById('panel-takvim').style.display = tab==='takvim' ? '' : 'none';
+  document.getElementById('tab-fatura').classList.toggle('active', tab==='fatura');
+  document.getElementById('tab-takvim').classList.toggle('active', tab==='takvim');
+}
+
+function storagePath(trackKey, tip) {
+  return 'ogrenci/' + trackKey + '/' + tip + '/';
+}
+
+function loadFileList(tip) {
+  if (!drawerTrackKey) return;
+  const listEl = document.getElementById('list-' + tip);
+  listEl.innerHTML = '<div class="file-loading">Yükleniyor...</div>';
+  const ref = storage.ref(storagePath(drawerTrackKey, tip));
+  ref.listAll().then(res => {
+    if (!res.items.length) {
+      listEl.innerHTML = '<div class="file-empty">Henüz dosya yüklenmemiş.</div>';
+      return;
+    }
+    return Promise.all(res.items.map(item =>
+      item.getMetadata().then(meta => ({ item, meta }))
+    )).then(files => {
+      files.sort((a, b) => (b.meta.timeCreated||'').localeCompare(a.meta.timeCreated||''));
+      listEl.innerHTML = '<div class="file-list">' + files.map(({item, meta}) => {
+        const name = item.name;
+        const size = fmtSize(meta.size);
+        const date = meta.timeCreated ? fmtTs(meta.timeCreated) : '';
+        const encPath = encodeURIComponent(item.fullPath);
+        return `<div class="file-item">
+          <div class="file-icon">${tip==='fatura'?'🧾':'📅'}</div>
+          <div class="file-info">
+            <div class="file-name" title="${name}">${name}</div>
+            <div class="file-meta">${date}${size?' · '+size:''}</div>
+          </div>
+          <div class="file-actions">
+            <a class="btn-view" id="view-${encPath}" href="#" onclick="viewFile('${encPath}'); return false;">Görüntüle</a>
+            <button class="btn-del" onclick="deleteFile('${tip}','${encPath}')">Sil</button>
+          </div>
+        </div>`;
+      }).join('') + '</div>';
+    });
+  }).catch(err => {
+    listEl.innerHTML = '<div class="file-empty" style="color:#c0392b;">Dosyalar yüklenemedi: ' + err.message + '</div>';
+  });
+}
+
+function viewFile(encPath) {
+  const fullPath = decodeURIComponent(encPath);
+  storage.ref(fullPath).getDownloadURL().then(url => {
+    window.open(url, '_blank');
+  }).catch(e => alert('Açılamadı: ' + e.message));
+}
+
+function deleteFile(tip, encPath) {
+  if (!confirm('Bu dosyayı silmek istediğinizden emin misiniz?')) return;
+  const fullPath = decodeURIComponent(encPath);
+  storage.ref(fullPath).delete().then(() => {
+    updateDosyaCount(drawerTrackKey);
+    loadFileList(tip);
+  }).catch(e => alert('Silinemedi: ' + e.message));
+}
+
+function uploadFile(tip, input) {
+  const file = input.files[0];
+  if (!file || !drawerTrackKey) return;
+  if (file.size > 20 * 1024 * 1024) { alert('Dosya 20 MB\'dan büyük olamaz.'); input.value=''; return; }
+
+  const ts = new Date().toISOString().replace(/[:.]/g,'-').slice(0,19);
+  const safeName = ts + '_' + file.name.replace(/[^a-zA-Z0-9ğüşöçıİĞÜŞÖÇ._\-]/g, '_');
+  const ref = storage.ref(storagePath(drawerTrackKey, tip) + safeName);
+
+  const progEl = document.getElementById('up-' + tip);
+  const barEl = document.getElementById('bar-' + tip);
+  const statusEl = document.getElementById('status-' + tip);
+  progEl.style.display = 'block';
+  barEl.style.width = '0%';
+  statusEl.textContent = 'Yükleniyor...';
+
+  const task = ref.put(file);
+  task.on('state_changed',
+    snap => {
+      const pct = Math.round(snap.bytesTransferred / snap.totalBytes * 100);
+      barEl.style.width = pct + '%';
+      statusEl.textContent = 'Yükleniyor... ' + pct + '%';
+    },
+    err => {
+      progEl.style.display = 'none';
+      input.value = '';
+      alert('Yükleme hatası: ' + err.message);
+    },
+    () => {
+      progEl.style.display = 'none';
+      input.value = '';
+      statusEl.textContent = 'Tamamlandı!';
+      updateDosyaCount(drawerTrackKey);
+      loadFileList(tip);
+    }
+  );
+}
+
+function updateDosyaCount(trackKey) {
+  const basePath = 'ogrenci/' + trackKey + '/';
+  Promise.all([
+    storage.ref(basePath + 'fatura/').listAll(),
+    storage.ref(basePath + 'takvim/').listAll()
+  ]).then(([fat, tak]) => {
+    const count = fat.items.length + tak.items.length;
+    db.collection('studentTracking').doc(trackKey).set({ dosyaSayisi: count }, { merge: true });
+    trackingMap[trackKey] = trackingMap[trackKey] || {};
+    trackingMap[trackKey].dosyaSayisi = count;
+    const row = allRows.find(x => x.trackKey === trackKey);
+    if (row) { row.tracking.dosyaSayisi = count; renderTable(); }
+  }).catch(() => {});
+}
+
+// drag-and-drop
+['uz-fatura','uz-takvim'].forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('dragover'); });
+  el.addEventListener('dragleave', () => el.classList.remove('dragover'));
+  el.addEventListener('drop', e => {
+    e.preventDefault();
+    el.classList.remove('dragover');
+    const tip = id.replace('uz-','');
+    const input = el.querySelector('input[type=file]');
+    input.files = e.dataTransfer.files;
+    if (input.files[0]) uploadFile(tip, input);
+  });
 });
 </script>
 </body>
