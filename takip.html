@@ -457,6 +457,8 @@ function startListeners() {
 
       if (children.length > 0) {
         children.forEach(child => {
+          const st = (child.status || '').toLowerCase();
+          if (st === 'inactive' || st === 'pasif' || st === 'deleted' || st === 'silindi') return;
           const childId = String(child.id || '');
           const trackKey = parentId + '_' + childId;
           const tracking = trackingMap[trackKey] || {};
