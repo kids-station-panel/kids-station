@@ -844,7 +844,9 @@ function renderLinks() {
           <div class="file-meta">${item.tarih||''}</div>
         </div>
         <div class="file-actions">
-          <a class="btn-view" href="${url}" target="_blank" rel="noopener">Görüntüle</a>
+          ${item.fileId
+            ? `<a class="btn-view" href="#" onclick="event.preventDefault();viewFile('${item.fileId}','${(item.fileName||'').replace(/'/g,"\\'")}')">İndir</a>`
+            : `<a class="btn-view" href="${viewUrl(item.url)}" target="_blank" rel="noopener">Görüntüle</a>`}
           <button class="btn-del" onclick="deleteLink('${tip}','${encId}')">Sil</button>
         </div>
       </div>`;
@@ -881,6 +883,8 @@ function deleteLink(tip, encId) {
   const tracking = trackingMap[drawerTrackKey] || {};
   const dosyalar = { faturalar: [...((tracking.dosyalar||{}).faturalar||[])], takvimler: [...((tracking.dosyalar||{}).takvimler||[])] };
   const key = tip === 'takvim' ? 'takvimler' : 'faturalar';
+  const item = dosyalar[key].find(x => x.id === id);
+  if (item && item.fileId) db.collection('studentFiles').doc(item.fileId).delete().catch(() => {});
   dosyalar[key] = dosyalar[key].filter(x => x.id !== id);
 
   db.collection('studentTracking').doc(drawerTrackKey).set({ dosyalar }, { merge: true }).then(() => {
@@ -903,9 +907,7 @@ function deleteLink(tip, encId) {
 document.addEventListener('dragover', e => e.preventDefault());
 document.addEventListener('drop', e => e.preventDefault());
 
-// ── DOSYA YÜKLEME (Cloudinary) ────────────────────────────────
-const CLOUDINARY_CLOUD = 'rgcd1f0u';
-const CLOUDINARY_PRESET = 'kids-station';
+// ── DOSYA YÜKLEME (Firestore base64) ─────────────────────────
 
 function handleDrop(event, tip) {
   event.preventDefault();
@@ -919,6 +921,19 @@ function handleFile(input, tip) {
   if (input.files[0]) { uploadFile(input.files[0], tip); input.value = ''; }
 }
 
+function viewFile(fileId, fileName) {
+  db.collection('studentFiles').doc(fileId).get().then(doc => {
+    if (!doc.exists) { alert('Dosya bulunamadı.'); return; }
+    const d = doc.data();
+    const a = document.createElement('a');
+    a.href = d.data;
+    a.download = fileName || d.name || 'dosya';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }).catch(() => alert('Dosya açılamadı.'));
+}
+
 function uploadFile(file, tip) {
   if (!drawerTrackKey) return;
   const prefix = tip === 'fatura' ? 'f' : 't';
@@ -928,8 +943,8 @@ function uploadFile(file, tip) {
   const status = document.getElementById(prefix + '-status');
   const labelInput = document.getElementById(prefix + '-label');
 
-  if (file.size > 20 * 1024 * 1024) {
-    alert('Dosya 20 MB\'dan büyük olamaz.');
+  if (file.size > 5 * 1024 * 1024) {
+    alert('Dosya 5 MB\'dan büyük olamaz.');
     return;
   }
 
@@ -939,34 +954,30 @@ function uploadFile(file, tip) {
   bar.style.width = '10%';
   status.style.display = 'none';
 
-  const formData = new FormData();
-  formData.append('file', file);
-  formData.append('upload_preset', CLOUDINARY_PRESET);
-  formData.append('folder', 'kids-station/' + drawerTrackKey + '/' + tip);
-
-  const xhr = new XMLHttpRequest();
-  const isImage = /\.(jpe?g|png|gif|webp|bmp|tiff?)$/i.test(file.name);
-  const resourceType = isImage ? 'image' : 'raw';
-  xhr.open('POST', 'https://api.cloudinary.com/v1_1/' + CLOUDINARY_CLOUD + '/' + resourceType + '/upload');
-
-  xhr.upload.onprogress = function(e) {
-    if (e.lengthComputable) bar.style.width = (10 + (e.loaded / e.total) * 85) + '%';
+  const reader = new FileReader();
+  reader.onprogress = e => {
+    if (e.lengthComputable) bar.style.width = (10 + (e.loaded / e.total) * 70) + '%';
   };
-
-  xhr.onload = function() {
+  reader.onerror = () => {
     zone.style.pointerEvents = '';
     zone.style.opacity = '';
-    if (xhr.status === 200) {
-      const data = JSON.parse(xhr.responseText);
+    progressWrap.style.display = 'none';
+    alert('Dosya okunamadı.');
+  };
+  reader.onload = e => {
+    bar.style.width = '80%';
+    const fileId = uid();
+    db.collection('studentFiles').doc(fileId).set({
+      data: e.target.result,
+      name: file.name,
+      type: file.type
+    }).then(() => {
       bar.style.width = '100%';
+      zone.style.pointerEvents = '';
+      zone.style.opacity = '';
       status.style.display = '';
-      setTimeout(() => {
-        progressWrap.style.display = 'none';
-        bar.style.width = '0%';
-        status.style.display = 'none';
-      }, 2000);
+      setTimeout(() => { progressWrap.style.display = 'none'; bar.style.width = '0%'; status.style.display = 'none'; }, 2000);
 
-      const url = data.secure_url;
       const label = labelInput.value.trim() || file.name;
       labelInput.value = '';
 
@@ -976,7 +987,7 @@ function uploadFile(file, tip) {
         takvimler: [...((tracking.dosyalar||{}).takvimler||[])]
       };
       const key = tip === 'takvim' ? 'takvimler' : 'faturalar';
-      dosyalar[key] = [...dosyalar[key], { id: uid(), label, url, tarih: nowStr(), cloudinaryId: data.public_id }];
+      dosyalar[key] = [...dosyalar[key], { id: uid(), label, fileId, fileName: file.name, tarih: nowStr() }];
 
       db.collection('studentTracking').doc(drawerTrackKey).set({ dosyalar }, { merge: true }).then(() => {
         trackingMap[drawerTrackKey] = { ...(trackingMap[drawerTrackKey]||{}), dosyalar };
@@ -985,21 +996,14 @@ function uploadFile(file, tip) {
         renderLinks();
         renderTable();
       }).catch(e => alert('Kayıt hatası: ' + e.message));
-    } else {
+    }).catch(e => {
+      zone.style.pointerEvents = '';
+      zone.style.opacity = '';
       progressWrap.style.display = 'none';
-      const err = JSON.parse(xhr.responseText);
-      alert('Yükleme hatası: ' + (err.error && err.error.message || xhr.status));
-    }
+      alert('Yükleme hatası: ' + e.message);
+    });
   };
-
-  xhr.onerror = function() {
-    zone.style.pointerEvents = '';
-    zone.style.opacity = '';
-    progressWrap.style.display = 'none';
-    alert('Bağlantı hatası. İnternet bağlantınızı kontrol edin.');
-  };
-
-  xhr.send(formData);
+  reader.readAsDataURL(file);
 }
 </script>
 </body>

@@ -144,6 +144,12 @@ service cloud.firestore {
       allow write: if isManager();
     }
 
+    // ── Öğrenci dosyaları (base64) ─────────────────────────
+    match /studentFiles/{doc} {
+      allow read: if isLoggedIn();
+      allow write: if isManager();
+    }
+
     // ── Bilgi güncelleme başvuruları (mevcut öğrenci formu) ─
     // Anonim auth dahil create edilebilir; okuma/güncelleme/silme manager+
     match /bilgiGuncelleme/{doc} {
