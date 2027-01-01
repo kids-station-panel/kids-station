@@ -7,7 +7,6 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
   <style>
     *{margin:0;padding:0;box-sizing:border-box;}
     html,body{height:100%;font-family:-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif;font-size:13px;color:#1a1a1a;background:#f0f2f5;}
@@ -882,11 +881,6 @@ function deleteLink(tip, encId) {
   const tracking = trackingMap[drawerTrackKey] || {};
   const dosyalar = { faturalar: [...((tracking.dosyalar||{}).faturalar||[])], takvimler: [...((tracking.dosyalar||{}).takvimler||[])] };
   const key = tip + 'lar';
-  // Storage'a yüklendiyse oradan da sil
-  const item = dosyalar[key].find(x => x.id === id);
-  if (item && item.storagePath) {
-    storage.ref(item.storagePath).delete().catch(() => {});
-  }
   dosyalar[key] = dosyalar[key].filter(x => x.id !== id);
 
   db.collection('studentTracking').doc(drawerTrackKey).set({ dosyalar }, { merge: true }).then(() => {
@@ -905,8 +899,9 @@ function deleteLink(tip, encId) {
   });
 });
 
-// ── DOSYA YÜKLEME ─────────────────────────────────────────────
-const storage = firebase.storage();
+// ── DOSYA YÜKLEME (Cloudinary) ────────────────────────────────
+const CLOUDINARY_CLOUD = 'rgcd1f0u';
+const CLOUDINARY_PRESET = 'kids-station';
 
 function handleDrop(event, tip) {
   event.preventDefault();
@@ -929,7 +924,6 @@ function uploadFile(file, tip) {
   const status = document.getElementById(prefix + '-status');
   const labelInput = document.getElementById(prefix + '-label');
 
-  // Dosya boyutu kontrolü (max 20 MB)
   if (file.size > 20 * 1024 * 1024) {
     alert('Dosya 20 MB\'dan büyük olamaz.');
     return;
@@ -938,58 +932,68 @@ function uploadFile(file, tip) {
   zone.style.pointerEvents = 'none';
   zone.style.opacity = '0.6';
   progressWrap.style.display = '';
-  bar.style.width = '0%';
+  bar.style.width = '10%';
   status.style.display = 'none';
 
-  const ts = Date.now();
-  const safeName = file.name.replace(/[^a-zA-Z0-9ğüşıöçĞÜŞİÖÇ._-]/g, '_');
-  const path = 'takip/' + drawerTrackKey + '/' + tip + '/' + ts + '_' + safeName;
-  const ref = storage.ref(path);
-  const task = ref.put(file);
+  const formData = new FormData();
+  formData.append('file', file);
+  formData.append('upload_preset', CLOUDINARY_PRESET);
+  formData.append('folder', 'kids-station/' + drawerTrackKey + '/' + tip);
 
-  task.on('state_changed',
-    snap => {
-      bar.style.width = ((snap.bytesTransferred / snap.totalBytes) * 100) + '%';
-    },
-    err => {
-      zone.style.pointerEvents = '';
-      zone.style.opacity = '';
+  const xhr = new XMLHttpRequest();
+  xhr.open('POST', 'https://api.cloudinary.com/v1_1/' + CLOUDINARY_CLOUD + '/auto/upload');
+
+  xhr.upload.onprogress = function(e) {
+    if (e.lengthComputable) bar.style.width = (10 + (e.loaded / e.total) * 85) + '%';
+  };
+
+  xhr.onload = function() {
+    zone.style.pointerEvents = '';
+    zone.style.opacity = '';
+    if (xhr.status === 200) {
+      const data = JSON.parse(xhr.responseText);
+      bar.style.width = '100%';
+      status.style.display = '';
+      setTimeout(() => {
+        progressWrap.style.display = 'none';
+        bar.style.width = '0%';
+        status.style.display = 'none';
+      }, 2000);
+
+      const url = data.secure_url;
+      const label = labelInput.value.trim() || file.name;
+      labelInput.value = '';
+
+      const tracking = trackingMap[drawerTrackKey] || {};
+      const dosyalar = {
+        faturalar: [...((tracking.dosyalar||{}).faturalar||[])],
+        takvimler: [...((tracking.dosyalar||{}).takvimler||[])]
+      };
+      const key = tip + 'lar';
+      dosyalar[key] = [...dosyalar[key], { id: uid(), label, url, tarih: nowStr(), cloudinaryId: data.public_id }];
+
+      db.collection('studentTracking').doc(drawerTrackKey).set({ dosyalar }, { merge: true }).then(() => {
+        trackingMap[drawerTrackKey] = { ...(trackingMap[drawerTrackKey]||{}), dosyalar };
+        const row = allRows.find(x => x.trackKey === drawerTrackKey);
+        if (row) row.tracking.dosyalar = dosyalar;
+        renderLinks();
+        renderTable();
+      }).catch(e => alert('Kayıt hatası: ' + e.message));
+    } else {
       progressWrap.style.display = 'none';
-      alert('Yükleme hatası: ' + err.message + '\n\nFirebase Storage kurallarını güncellemeniz gerekebilir.');
-    },
-    () => {
-      task.snapshot.ref.getDownloadURL().then(url => {
-        bar.style.width = '100%';
-        zone.style.pointerEvents = '';
-        zone.style.opacity = '';
-        status.style.display = '';
-        setTimeout(() => {
-          progressWrap.style.display = 'none';
-          bar.style.width = '0%';
-          status.style.display = 'none';
-        }, 2000);
-
-        const label = labelInput.value.trim() || file.name;
-        labelInput.value = '';
-
-        const tracking = trackingMap[drawerTrackKey] || {};
-        const dosyalar = {
-          faturalar: [...((tracking.dosyalar||{}).faturalar||[])],
-          takvimler: [...((tracking.dosyalar||{}).takvimler||[])]
-        };
-        const key = tip + 'lar';
-        dosyalar[key] = [...dosyalar[key], { id: uid(), label, url, tarih: nowStr(), storagePath: path }];
-
-        db.collection('studentTracking').doc(drawerTrackKey).set({ dosyalar }, { merge: true }).then(() => {
-          trackingMap[drawerTrackKey] = { ...(trackingMap[drawerTrackKey]||{}), dosyalar };
-          const row = allRows.find(x => x.trackKey === drawerTrackKey);
-          if (row) row.tracking.dosyalar = dosyalar;
-          renderLinks();
-          renderTable();
-        }).catch(e => alert('Kayıt hatası: ' + e.message));
-      });
+      const err = JSON.parse(xhr.responseText);
+      alert('Yükleme hatası: ' + (err.error && err.error.message || xhr.status));
     }
-  );
+  };
+
+  xhr.onerror = function() {
+    zone.style.pointerEvents = '';
+    zone.style.opacity = '';
+    progressWrap.style.display = 'none';
+    alert('Bağlantı hatası. İnternet bağlantınızı kontrol edin.');
+  };
+
+  xhr.send(formData);
 }
 </script>
 </body>
