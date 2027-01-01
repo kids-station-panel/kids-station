@@ -436,7 +436,17 @@ function startListeners() {
   if (trackingUnsub) trackingUnsub();
   trackingUnsub = db.collection('studentTracking').onSnapshot(snap => {
     snap.forEach(d => { trackingMap[d.id] = d.data(); });
-    allRows.forEach(r => { r.tracking = trackingMap[r.trackKey] || {}; });
+    allRows.forEach(r => {
+      const raw = trackingMap[r.trackKey] || {};
+      const pkg = r.activePkg || {};
+      r.tracking = {
+        paket:         raw.paket         || pkg.name       || '',
+        paketUcreti:   raw.paketUcreti   != null ? raw.paketUcreti : (pkg.amount || ''),
+        paketBaslangic:raw.paketBaslangic|| (pkg.startDate ? pkg.startDate : null),
+        paketBitis:    raw.paketBitis    || (pkg.endDate   ? pkg.endDate   : null),
+        ...raw
+      };
+    });
     if (allRows.length) { updateStats(); renderTable(); }
     if (drawerTrackKey) renderLinks();
   }, () => {});
@@ -461,12 +471,24 @@ function startListeners() {
           const tracking = trackingMap[trackKey] || {};
           const branch = child.sport || child.branch
             || (child.enrollments && child.enrollments[0] && child.enrollments[0].branchName) || '';
+          // Enrollment'tan aktif paket bilgisi (admin panelden gelen veri)
+          const activeEnroll = (child.enrollments || []).find(e => e.activePackage);
+          const activePkg = activeEnroll ? (activeEnroll.activePackage || {}) : {};
+          // Tracking verisi yoksa enrollment'tan doldur (admin→takip köprüsü)
+          const mergedTracking = {
+            paket:         tracking.paket         || activePkg.name       || '',
+            paketUcreti:   tracking.paketUcreti   != null ? tracking.paketUcreti : (activePkg.amount || ''),
+            paketBaslangic:tracking.paketBaslangic|| (activePkg.startDate ? activePkg.startDate : null),
+            paketBitis:    tracking.paketBitis    || (activePkg.endDate   ? activePkg.endDate   : null),
+            ...tracking
+          };
           allRows.push({ sira: sira++, parentId, childId, trackKey,
             name: child.name || child.childName || '',
             branch,
             parentName: parent.parent1Name || parent.parentName || '',
             parentPhone: parent.parent1Phone || parent.phone || '',
-            tracking });
+            activePkg,
+            tracking: mergedTracking });
         });
       } else {
         const trackKey = parentId + '_' + parentId;
@@ -683,10 +705,11 @@ function openEdit(encKey) {
   document.getElementById('edit-parent-id').value = r.parentId;
   document.getElementById('edit-child-id').value = r.childId;
   document.getElementById('edit-name').value = r.name + (r.parentName?' | Veli: '+r.parentName:'');
-  document.getElementById('edit-paket').value = t.paket||'';
-  document.getElementById('edit-ucret').value = t.paketUcreti||'';
-  document.getElementById('edit-baslangic').value = dateToInput(t.paketBaslangic);
-  document.getElementById('edit-bitis').value = dateToInput(t.paketBitis);
+  const pkg = r.activePkg || {};
+  document.getElementById('edit-paket').value = t.paket || pkg.name || '';
+  document.getElementById('edit-ucret').value = t.paketUcreti != null && t.paketUcreti !== '' ? t.paketUcreti : (pkg.amount || '');
+  document.getElementById('edit-baslangic').value = dateToInput(t.paketBaslangic) || (pkg.startDate ? pkg.startDate : '');
+  document.getElementById('edit-bitis').value = dateToInput(t.paketBitis) || (pkg.endDate ? pkg.endDate : '');
   document.getElementById('edit-tahsil').value = t.tahsil||'';
   document.getElementById('edit-odeme').value = t.odemeYontemi||'';
   document.getElementById('edit-talep').value = t.talep||'';
