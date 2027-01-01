@@ -438,13 +438,14 @@ function startListeners() {
     snap.forEach(d => { trackingMap[d.id] = d.data(); });
     allRows.forEach(r => {
       const raw = trackingMap[r.trackKey] || {};
+      const hasDoc = r.trackKey in trackingMap;
       const pkg = r.activePkg || {};
       r.tracking = {
-        paket:         raw.paket         || pkg.name       || '',
-        paketUcreti:   raw.paketUcreti   != null ? raw.paketUcreti : (pkg.amount || ''),
-        paketBaslangic:raw.paketBaslangic|| (pkg.startDate ? pkg.startDate : null),
-        paketBitis:    raw.paketBitis    || (pkg.endDate   ? pkg.endDate   : null),
-        ...raw
+        ...raw,
+        paket:          hasDoc && 'paket' in raw          ? raw.paket          : (raw.paket          || pkg.name      || ''),
+        paketUcreti:    hasDoc && 'paketUcreti' in raw    ? raw.paketUcreti    : (raw.paketUcreti    != null ? raw.paketUcreti : (pkg.amount || '')),
+        paketBaslangic: hasDoc && 'paketBaslangic' in raw ? raw.paketBaslangic : (raw.paketBaslangic || pkg.startDate || null),
+        paketBitis:     hasDoc && 'paketBitis' in raw     ? raw.paketBitis     : (raw.paketBitis     || pkg.endDate   || null),
       };
     });
     if (allRows.length) { updateStats(); renderTable(); }
@@ -475,12 +476,13 @@ function startListeners() {
           const activeEnroll = (child.enrollments || []).find(e => e.activePackage);
           const activePkg = activeEnroll ? (activeEnroll.activePackage || {}) : {};
           // Tracking verisi yoksa enrollment'tan doldur (admin→takip köprüsü)
+          const hasDoc = (trackingMap[trackKey] !== undefined);
           const mergedTracking = {
-            paket:         tracking.paket         || activePkg.name       || '',
-            paketUcreti:   tracking.paketUcreti   != null ? tracking.paketUcreti : (activePkg.amount || ''),
-            paketBaslangic:tracking.paketBaslangic|| (activePkg.startDate ? activePkg.startDate : null),
-            paketBitis:    tracking.paketBitis    || (activePkg.endDate   ? activePkg.endDate   : null),
-            ...tracking
+            ...tracking,
+            paket:          hasDoc && 'paket' in tracking          ? tracking.paket          : (tracking.paket          || activePkg.name      || ''),
+            paketUcreti:    hasDoc && 'paketUcreti' in tracking    ? tracking.paketUcreti    : (tracking.paketUcreti    != null ? tracking.paketUcreti : (activePkg.amount || '')),
+            paketBaslangic: hasDoc && 'paketBaslangic' in tracking ? tracking.paketBaslangic : (tracking.paketBaslangic || activePkg.startDate || null),
+            paketBitis:     hasDoc && 'paketBitis' in tracking     ? tracking.paketBitis     : (tracking.paketBitis     || activePkg.endDate   || null),
           };
           allRows.push({ sira: sira++, parentId, childId, trackKey,
             name: child.name || child.childName || '',
