@@ -945,7 +945,9 @@ function uploadFile(file, tip) {
   formData.append('folder', 'kids-station/' + drawerTrackKey + '/' + tip);
 
   const xhr = new XMLHttpRequest();
-  xhr.open('POST', 'https://api.cloudinary.com/v1_1/' + CLOUDINARY_CLOUD + '/auto/upload');
+  const isImage = /\.(jpe?g|png|gif|webp|bmp|tiff?)$/i.test(file.name);
+  const resourceType = isImage ? 'image' : 'raw';
+  xhr.open('POST', 'https://api.cloudinary.com/v1_1/' + CLOUDINARY_CLOUD + '/' + resourceType + '/upload');
 
   xhr.upload.onprogress = function(e) {
     if (e.lengthComputable) bar.style.width = (10 + (e.loaded / e.total) * 85) + '%';
