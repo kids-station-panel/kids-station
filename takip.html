@@ -828,7 +828,7 @@ function renderLinks() {
   const tracking = trackingMap[drawerTrackKey] || {};
   const dosyalar = tracking.dosyalar || {};
   ['fatura','takvim'].forEach(tip => {
-    const items = dosyalar[tip + 'lar'] || [];
+    const items = dosyalar[tip === 'takvim' ? 'takvimler' : 'faturalar'] || [];
     const el = document.getElementById('list-' + tip);
     if (!items.length) {
       el.innerHTML = '<div class="file-empty">Henüz ' + (tip==='fatura'?'fatura':'takvim') + ' eklenmemiş.</div>';
@@ -861,7 +861,7 @@ function addLink(tip) {
 
   const tracking = trackingMap[drawerTrackKey] || {};
   const dosyalar = { faturalar: [...((tracking.dosyalar||{}).faturalar||[])], takvimler: [...((tracking.dosyalar||{}).takvimler||[])] };
-  const key = tip + 'lar';
+  const key = tip === 'takvim' ? 'takvimler' : 'faturalar';
   dosyalar[key] = [...dosyalar[key], { id: uid(), label: label || (tip==='fatura'?'Fatura':'Takvim'), url, tarih: nowStr() }];
 
   db.collection('studentTracking').doc(drawerTrackKey).set({ dosyalar }, { merge: true }).then(() => {
@@ -880,7 +880,7 @@ function deleteLink(tip, encId) {
   const id = decodeURIComponent(encId);
   const tracking = trackingMap[drawerTrackKey] || {};
   const dosyalar = { faturalar: [...((tracking.dosyalar||{}).faturalar||[])], takvimler: [...((tracking.dosyalar||{}).takvimler||[])] };
-  const key = tip + 'lar';
+  const key = tip === 'takvim' ? 'takvimler' : 'faturalar';
   dosyalar[key] = dosyalar[key].filter(x => x.id !== id);
 
   db.collection('studentTracking').doc(drawerTrackKey).set({ dosyalar }, { merge: true }).then(() => {
@@ -973,7 +973,7 @@ function uploadFile(file, tip) {
         faturalar: [...((tracking.dosyalar||{}).faturalar||[])],
         takvimler: [...((tracking.dosyalar||{}).takvimler||[])]
       };
-      const key = tip + 'lar';
+      const key = tip === 'takvim' ? 'takvimler' : 'faturalar';
       dosyalar[key] = [...dosyalar[key], { id: uid(), label, url, tarih: nowStr(), cloudinaryId: data.public_id }];
 
       db.collection('studentTracking').doc(drawerTrackKey).set({ dosyalar }, { merge: true }).then(() => {
