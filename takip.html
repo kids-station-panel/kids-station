@@ -7,6 +7,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-storage-compat.js"></script>
   <style>
     *{margin:0;padding:0;box-sizing:border-box;}
     html,body{height:100%;font-family:-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif;font-size:13px;color:#1a1a1a;background:#f0f2f5;}
@@ -146,6 +147,15 @@
     .btn-link-ekle{padding:7px 16px;background:#148f77;color:#fff;border:1px solid #148f77;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;}
     .btn-link-ekle:hover{background:#0e6b5a;}
     .link-hint{font-size:10px;color:#888;line-height:1.4;}
+    .upload-zone{border:2px dashed #c0c8d4;border-radius:6px;padding:18px 12px;text-align:center;cursor:pointer;background:#fff;margin-bottom:10px;transition:all .15s;}
+    .upload-zone:hover,.upload-zone.drag-over{border-color:#148f77;background:#f0faf7;}
+    .upload-zone-icon{font-size:24px;margin-bottom:4px;}
+    .upload-zone-text{font-size:12px;color:#555;font-weight:600;}
+    .upload-zone-sub{font-size:10px;color:#999;margin-top:2px;}
+    .upload-progress-wrap{height:6px;background:#e0e6ed;border-radius:3px;margin-top:8px;display:none;overflow:hidden;}
+    .upload-progress-bar{height:100%;background:#148f77;border-radius:3px;width:0%;transition:width .1s;}
+    .upload-status{font-size:11px;color:#148f77;font-weight:700;margin-top:6px;display:none;text-align:center;}
+    .link-sep{text-align:center;font-size:10px;color:#aaa;margin:8px 0;letter-spacing:1px;}
 
     /* DOSYA LİSTESİ */
     .section-label{font-size:11px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;border-left:3px solid #1b4f72;padding-left:8px;}
@@ -358,15 +368,21 @@
     <!-- FATURA -->
     <div id="panel-fatura" class="drawer-section">
       <div class="link-add-box">
-        <div class="link-add-title">Fatura Linki Ekle</div>
-        <div class="link-add-row">
-          <input type="text" id="f-label" placeholder="Açıklama (ör: Ocak 2025 Fatura)" maxlength="80"/>
+        <div class="link-add-title">Fatura Ekle</div>
+        <input type="text" id="f-label" placeholder="Açıklama (ör: Ocak 2025 Fatura)" maxlength="80" style="width:100%;padding:7px 9px;border:1px solid #aab;font-size:12px;font-family:inherit;outline:none;margin-bottom:8px;"/>
+        <div class="upload-zone" id="f-zone" onclick="document.getElementById('f-file').click()" ondragover="ev.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="handleDrop(event,'fatura')">
+          <div class="upload-zone-icon">📤</div>
+          <div class="upload-zone-text">Dosya sürükle veya tıkla</div>
+          <div class="upload-zone-sub">PDF, JPG, PNG, Excel vb.</div>
         </div>
+        <input type="file" id="f-file" style="display:none" onchange="handleFile(this,'fatura')"/>
+        <div class="upload-progress-wrap" id="f-progress"><div class="upload-progress-bar" id="f-bar"></div></div>
+        <div class="upload-status" id="f-status">✓ Yüklendi!</div>
+        <div class="link-sep">— VEYA LİNK YAPIŞDIR —</div>
         <div class="link-add-row">
-          <input type="url" id="f-url" placeholder="Google Drive / Dropbox linki buraya yapıştırın"/>
+          <input type="url" id="f-url" placeholder="Google Drive / başka link buraya"/>
           <button class="btn-link-ekle" onclick="addLink('fatura')">Ekle</button>
         </div>
-        <div class="link-hint">💡 Google Drive'da dosyaya sağ tıklayın → "Paylaş" → "Bağlantıyı kopyala" → buraya yapıştırın</div>
       </div>
       <div class="section-label">Kayıtlı Faturalar</div>
       <div id="list-fatura"><div class="file-empty">Henüz fatura eklenmemiş.</div></div>
@@ -374,15 +390,21 @@
     <!-- TAKVİM -->
     <div id="panel-takvim" class="drawer-section" style="display:none">
       <div class="link-add-box">
-        <div class="link-add-title">Takvim Linki Ekle</div>
-        <div class="link-add-row">
-          <input type="text" id="t-label" placeholder="Açıklama (ör: Ocak 2025 Takvim)" maxlength="80"/>
+        <div class="link-add-title">Takvim Ekle</div>
+        <input type="text" id="t-label" placeholder="Açıklama (ör: Ocak 2025 Takvim)" maxlength="80" style="width:100%;padding:7px 9px;border:1px solid #aab;font-size:12px;font-family:inherit;outline:none;margin-bottom:8px;"/>
+        <div class="upload-zone" id="t-zone" onclick="document.getElementById('t-file').click()" ondragover="ev.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="handleDrop(event,'takvim')">
+          <div class="upload-zone-icon">📤</div>
+          <div class="upload-zone-text">Dosya sürükle veya tıkla</div>
+          <div class="upload-zone-sub">PDF, JPG, PNG, Excel vb.</div>
         </div>
+        <input type="file" id="t-file" style="display:none" onchange="handleFile(this,'takvim')"/>
+        <div class="upload-progress-wrap" id="t-progress"><div class="upload-progress-bar" id="t-bar"></div></div>
+        <div class="upload-status" id="t-status">✓ Yüklendi!</div>
+        <div class="link-sep">— VEYA LİNK YAPIŞDIR —</div>
         <div class="link-add-row">
-          <input type="url" id="t-url" placeholder="Google Drive / Dropbox linki buraya yapıştırın"/>
+          <input type="url" id="t-url" placeholder="Google Drive / başka link buraya"/>
           <button class="btn-link-ekle" onclick="addLink('takvim')">Ekle</button>
         </div>
-        <div class="link-hint">💡 Google Drive'da dosyaya sağ tıklayın → "Paylaş" → "Bağlantıyı kopyala" → buraya yapıştırın</div>
       </div>
       <div class="section-label">Kayıtlı Takvimler</div>
       <div id="list-takvim"><div class="file-empty">Henüz takvim eklenmemiş.</div></div>
@@ -860,6 +882,11 @@ function deleteLink(tip, encId) {
   const tracking = trackingMap[drawerTrackKey] || {};
   const dosyalar = { faturalar: [...((tracking.dosyalar||{}).faturalar||[])], takvimler: [...((tracking.dosyalar||{}).takvimler||[])] };
   const key = tip + 'lar';
+  // Storage'a yüklendiyse oradan da sil
+  const item = dosyalar[key].find(x => x.id === id);
+  if (item && item.storagePath) {
+    storage.ref(item.storagePath).delete().catch(() => {});
+  }
   dosyalar[key] = dosyalar[key].filter(x => x.id !== id);
 
   db.collection('studentTracking').doc(drawerTrackKey).set({ dosyalar }, { merge: true }).then(() => {
@@ -877,6 +904,93 @@ function deleteLink(tip, encId) {
     if (e.key==='Enter') addLink(id.startsWith('f')?'fatura':'takvim');
   });
 });
+
+// ── DOSYA YÜKLEME ─────────────────────────────────────────────
+const storage = firebase.storage();
+
+function handleDrop(event, tip) {
+  event.preventDefault();
+  const prefix = tip === 'fatura' ? 'f' : 't';
+  document.getElementById(prefix + '-zone').classList.remove('drag-over');
+  const file = event.dataTransfer.files[0];
+  if (file) uploadFile(file, tip);
+}
+
+function handleFile(input, tip) {
+  if (input.files[0]) { uploadFile(input.files[0], tip); input.value = ''; }
+}
+
+function uploadFile(file, tip) {
+  if (!drawerTrackKey) return;
+  const prefix = tip === 'fatura' ? 'f' : 't';
+  const zone = document.getElementById(prefix + '-zone');
+  const progressWrap = document.getElementById(prefix + '-progress');
+  const bar = document.getElementById(prefix + '-bar');
+  const status = document.getElementById(prefix + '-status');
+  const labelInput = document.getElementById(prefix + '-label');
+
+  // Dosya boyutu kontrolü (max 20 MB)
+  if (file.size > 20 * 1024 * 1024) {
+    alert('Dosya 20 MB\'dan büyük olamaz.');
+    return;
+  }
+
+  zone.style.pointerEvents = 'none';
+  zone.style.opacity = '0.6';
+  progressWrap.style.display = '';
+  bar.style.width = '0%';
+  status.style.display = 'none';
+
+  const ts = Date.now();
+  const safeName = file.name.replace(/[^a-zA-Z0-9ğüşıöçĞÜŞİÖÇ._-]/g, '_');
+  const path = 'takip/' + drawerTrackKey + '/' + tip + '/' + ts + '_' + safeName;
+  const ref = storage.ref(path);
+  const task = ref.put(file);
+
+  task.on('state_changed',
+    snap => {
+      bar.style.width = ((snap.bytesTransferred / snap.totalBytes) * 100) + '%';
+    },
+    err => {
+      zone.style.pointerEvents = '';
+      zone.style.opacity = '';
+      progressWrap.style.display = 'none';
+      alert('Yükleme hatası: ' + err.message + '\n\nFirebase Storage kurallarını güncellemeniz gerekebilir.');
+    },
+    () => {
+      task.snapshot.ref.getDownloadURL().then(url => {
+        bar.style.width = '100%';
+        zone.style.pointerEvents = '';
+        zone.style.opacity = '';
+        status.style.display = '';
+        setTimeout(() => {
+          progressWrap.style.display = 'none';
+          bar.style.width = '0%';
+          status.style.display = 'none';
+        }, 2000);
+
+        const label = labelInput.value.trim() || file.name;
+        labelInput.value = '';
+
+        const tracking = trackingMap[drawerTrackKey] || {};
+        const dosyalar = {
+          faturalar: [...((tracking.dosyalar||{}).faturalar||[])],
+          takvimler: [...((tracking.dosyalar||{}).takvimler||[])]
+        };
+        const key = tip + 'lar';
+        dosyalar[key] = [...dosyalar[key], { id: uid(), label, url, tarih: nowStr(), storagePath: path }];
+
+        db.collection('studentTracking').doc(drawerTrackKey).set({ dosyalar }, { merge: true }).then(() => {
+          trackingMap[drawerTrackKey] = { ...(trackingMap[drawerTrackKey]||{}), dosyalar };
+          const row = allRows.find(x => x.trackKey === drawerTrackKey);
+          if (row) row.tracking.dosyalar = dosyalar;
+          renderLinks();
+          renderTable();
+        }).catch(e => alert('Kayıt hatası: ' + e.message));
+      });
+    }
+  );
+}
 </script>
 </body>
 </html>
