@@ -845,7 +845,8 @@ function renderLinks() {
         </div>
         <div class="file-actions">
           ${item.fileId
-            ? `<a class="btn-view" href="#" onclick="event.preventDefault();viewFile('${item.fileId}','${(item.fileName||'').replace(/'/g,"\\'")}')">İndir</a>`
+            ? `<a class="btn-view" href="#" onclick="event.preventDefault();viewFile('${item.fileId}','${(item.fileName||'').replace(/'/g,"\\'")}',true)">Görüntüle</a>
+               <a class="btn-view" href="#" onclick="event.preventDefault();viewFile('${item.fileId}','${(item.fileName||'').replace(/'/g,"\\'")}',false)" style="margin-left:4px">İndir</a>`
             : `<a class="btn-view" href="${viewUrl(item.url)}" target="_blank" rel="noopener">Görüntüle</a>`}
           <button class="btn-del" onclick="deleteLink('${tip}','${encId}')">Sil</button>
         </div>
@@ -938,7 +939,7 @@ function handleFile(input, tip) {
   if (input.files[0]) { uploadFile(input.files[0], tip); input.value = ''; }
 }
 
-function viewFile(fileId, fileName) {
+function viewFile(fileId, fileName, openInTab) {
   db.collection('studentFiles').doc(fileId).get().then(meta => {
     if (!meta.exists) { alert('Dosya bulunamadı.'); return; }
     const { name, chunks } = meta.data();
@@ -947,13 +948,18 @@ function viewFile(fileId, fileName) {
       const fullData = docs.map(d => d.data().d).join('');
       const blob = dataURLtoBlob(fullData);
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = fileName || name || 'dosya';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      if (openInTab) {
+        window.open(url, '_blank');
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+      } else {
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName || name || 'dosya';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+      }
     });
   }).catch(() => alert('Dosya açılamadı.'));
 }
