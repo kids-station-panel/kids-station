@@ -940,16 +940,17 @@ function handleFile(input, tip) {
 }
 
 function viewFile(fileId, fileName, openInTab) {
+  const win = openInTab ? window.open('', '_blank') : null; // hemen aç — engellenmesin
   db.collection('studentFiles').doc(fileId).get().then(meta => {
-    if (!meta.exists) { alert('Dosya bulunamadı.'); return; }
+    if (!meta.exists) { if (win) win.close(); alert('Dosya bulunamadı.'); return; }
     const { name, chunks } = meta.data();
     const ids = Array.from({ length: chunks }, (_, i) => fileId + '_c' + i);
     Promise.all(ids.map(id => db.collection('studentFiles').doc(id).get())).then(docs => {
       const fullData = docs.map(d => d.data().d).join('');
       const blob = dataURLtoBlob(fullData);
       const url = URL.createObjectURL(blob);
-      if (openInTab) {
-        window.open(url, '_blank');
+      if (openInTab && win) {
+        win.location.href = url;
         setTimeout(() => URL.revokeObjectURL(url), 30000);
       } else {
         const a = document.createElement('a');
@@ -961,7 +962,7 @@ function viewFile(fileId, fileName, openInTab) {
         setTimeout(() => URL.revokeObjectURL(url), 5000);
       }
     });
-  }).catch(() => alert('Dosya açılamadı.'));
+  }).catch(() => { if (win) win.close(); alert('Dosya açılamadı.'); });
 }
 
 function uploadFile(file, tip) {
