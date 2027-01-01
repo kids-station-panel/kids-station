@@ -369,7 +369,7 @@
       <div class="link-add-box">
         <div class="link-add-title">Fatura Ekle</div>
         <input type="text" id="f-label" placeholder="Açıklama (ör: Ocak 2025 Fatura)" maxlength="80" style="width:100%;padding:7px 9px;border:1px solid #aab;font-size:12px;font-family:inherit;outline:none;margin-bottom:8px;"/>
-        <div class="upload-zone" id="f-zone" onclick="document.getElementById('f-file').click()" ondragover="ev.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="handleDrop(event,'fatura')">
+        <div class="upload-zone" id="f-zone" onclick="document.getElementById('f-file').click()" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="handleDrop(event,'fatura')">
           <div class="upload-zone-icon">📤</div>
           <div class="upload-zone-text">Dosya sürükle veya tıkla</div>
           <div class="upload-zone-sub">PDF, JPG, PNG, Excel vb.</div>
@@ -391,7 +391,7 @@
       <div class="link-add-box">
         <div class="link-add-title">Takvim Ekle</div>
         <input type="text" id="t-label" placeholder="Açıklama (ör: Ocak 2025 Takvim)" maxlength="80" style="width:100%;padding:7px 9px;border:1px solid #aab;font-size:12px;font-family:inherit;outline:none;margin-bottom:8px;"/>
-        <div class="upload-zone" id="t-zone" onclick="document.getElementById('t-file').click()" ondragover="ev.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="handleDrop(event,'takvim')">
+        <div class="upload-zone" id="t-zone" onclick="document.getElementById('t-file').click()" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="handleDrop(event,'takvim')">
           <div class="upload-zone-icon">📤</div>
           <div class="upload-zone-text">Dosya sürükle veya tıkla</div>
           <div class="upload-zone-sub">PDF, JPG, PNG, Excel vb.</div>
@@ -898,6 +898,10 @@ function deleteLink(tip, encId) {
     if (e.key==='Enter') addLink(id.startsWith('f')?'fatura':'takvim');
   });
 });
+
+// Tarayıcının dosyaları açmasını engelle
+document.addEventListener('dragover', e => e.preventDefault());
+document.addEventListener('drop', e => e.preventDefault());
 
 // ── DOSYA YÜKLEME (Cloudinary) ────────────────────────────────
 const CLOUDINARY_CLOUD = 'rgcd1f0u';
