@@ -884,7 +884,14 @@ function deleteLink(tip, encId) {
   const dosyalar = { faturalar: [...((tracking.dosyalar||{}).faturalar||[])], takvimler: [...((tracking.dosyalar||{}).takvimler||[])] };
   const key = tip === 'takvim' ? 'takvimler' : 'faturalar';
   const item = dosyalar[key].find(x => x.id === id);
-  if (item && item.fileId) db.collection('studentFiles').doc(item.fileId).delete().catch(() => {});
+  if (item && item.fileId) {
+    db.collection('studentFiles').doc(item.fileId).get().then(meta => {
+      if (!meta.exists) return;
+      const cnt = meta.data().chunks || 0;
+      meta.ref.delete();
+      for (let i = 0; i < cnt; i++) db.collection('studentFiles').doc(item.fileId + '_c' + i).delete();
+    }).catch(() => {});
+  }
   dosyalar[key] = dosyalar[key].filter(x => x.id !== id);
 
   db.collection('studentTracking').doc(drawerTrackKey).set({ dosyalar }, { merge: true }).then(() => {
@@ -907,7 +914,17 @@ function deleteLink(tip, encId) {
 document.addEventListener('dragover', e => e.preventDefault());
 document.addEventListener('drop', e => e.preventDefault());
 
-// ── DOSYA YÜKLEME (Firestore base64) ─────────────────────────
+// ── DOSYA YÜKLEME (Firestore chunked base64) ──────────────────
+const CHUNK = 700 * 1024; // 700KB/parça — Firestore 1MB limitinin altında
+
+function dataURLtoBlob(dataURL) {
+  const [header, b64] = dataURL.split(',');
+  const mime = header.match(/:(.*?);/)[1];
+  const bin = atob(b64);
+  const arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return new Blob([arr], { type: mime });
+}
 
 function handleDrop(event, tip) {
   event.preventDefault();
@@ -922,15 +939,22 @@ function handleFile(input, tip) {
 }
 
 function viewFile(fileId, fileName) {
-  db.collection('studentFiles').doc(fileId).get().then(doc => {
-    if (!doc.exists) { alert('Dosya bulunamadı.'); return; }
-    const d = doc.data();
-    const a = document.createElement('a');
-    a.href = d.data;
-    a.download = fileName || d.name || 'dosya';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
+  db.collection('studentFiles').doc(fileId).get().then(meta => {
+    if (!meta.exists) { alert('Dosya bulunamadı.'); return; }
+    const { name, chunks } = meta.data();
+    const ids = Array.from({ length: chunks }, (_, i) => fileId + '_c' + i);
+    Promise.all(ids.map(id => db.collection('studentFiles').doc(id).get())).then(docs => {
+      const fullData = docs.map(d => d.data().d).join('');
+      const blob = dataURLtoBlob(fullData);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName || name || 'dosya';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    });
   }).catch(() => alert('Dosya açılamadı.'));
 }
 
@@ -943,21 +967,18 @@ function uploadFile(file, tip) {
   const status = document.getElementById(prefix + '-status');
   const labelInput = document.getElementById(prefix + '-label');
 
-  if (file.size > 5 * 1024 * 1024) {
-    alert('Dosya 5 MB\'dan büyük olamaz.');
+  if (file.size > 20 * 1024 * 1024) {
+    alert('Dosya 20 MB\'dan büyük olamaz.');
     return;
   }
 
   zone.style.pointerEvents = 'none';
   zone.style.opacity = '0.6';
   progressWrap.style.display = '';
-  bar.style.width = '10%';
+  bar.style.width = '5%';
   status.style.display = 'none';
 
   const reader = new FileReader();
-  reader.onprogress = e => {
-    if (e.lengthComputable) bar.style.width = (10 + (e.loaded / e.total) * 70) + '%';
-  };
   reader.onerror = () => {
     zone.style.pointerEvents = '';
     zone.style.opacity = '';
@@ -965,13 +986,20 @@ function uploadFile(file, tip) {
     alert('Dosya okunamadı.');
   };
   reader.onload = e => {
-    bar.style.width = '80%';
+    bar.style.width = '30%';
+    const dataUrl = e.target.result;
+    const chunks = [];
+    for (let i = 0; i < dataUrl.length; i += CHUNK) chunks.push(dataUrl.slice(i, i + CHUNK));
+
     const fileId = uid();
-    db.collection('studentFiles').doc(fileId).set({
-      data: e.target.result,
-      name: file.name,
-      type: file.type
-    }).then(() => {
+    const metaRef = db.collection('studentFiles').doc(fileId);
+    const saves = [metaRef.set({ name: file.name, type: file.type, chunks: chunks.length })];
+    chunks.forEach((c, i) => saves.push(db.collection('studentFiles').doc(fileId + '_c' + i).set({ d: c })));
+
+    let done = 0;
+    saves.forEach(p => p.then(() => { done++; bar.style.width = (30 + (done / saves.length) * 65) + '%'; }));
+
+    Promise.all(saves).then(() => {
       bar.style.width = '100%';
       zone.style.pointerEvents = '';
       zone.style.opacity = '';
